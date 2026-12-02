@@ -21,35 +21,35 @@ const TEXTURE = '/fabric-texture.jpg'
 
 const STORY: Beat[] = [
   {
-    text: 'Every unicorn once started in a studio.',
+    text: 'Every firm you trust started with one referral.',
     img: '/images/story-studio.jpg',
     alt: 'A drafting table and brass lamp in an empty studio, morning light',
     rot: -7,
     side: 'right',
   },
   {
-    text: 'A few people, and one relentless idea.',
+    text: 'A few people, and work good enough to be passed on.',
     img: '/images/story-team.jpg',
     alt: 'Four people standing around a table in a bare neoclassical room',
     rot: 6,
     side: 'left',
   },
   {
-    text: 'But buyers no longer search. They ask.',
+    text: 'Then markets move, and buyers start asking machines.',
     img: '/images/story-ask.jpg',
     alt: 'A hand resting beside a vintage brass microphone on a dark desk',
     rot: -11,
     side: 'right',
   },
   {
-    text: 'And if the answer never names you, you do not exist.',
+    text: 'Good work alone no longer gets you chosen.',
     img: '/images/story-absent.jpg',
     alt: 'An empty leather chair beside a bare desk with a blank brass nameplate',
     rot: 9,
     side: 'left',
   },
   {
-    text: 'Let us make you the one it recommends.',
+    text: 'We build the engine that does.',
     img: '/images/story-recommend.jpg',
     alt: 'An open bronze door in a neoclassical facade, light spilling onto the steps',
     rot: -5,
@@ -85,7 +85,7 @@ export function StoryScroll() {
             <h2
               key={i}
               className="font-display text-canvas"
-              style={{ fontSize: 'clamp(1.9rem, 4vw, 3.4rem)', fontWeight: 300, lineHeight: 1.15 }}
+              style={{ fontSize: 'var(--fs-display-md)', fontWeight: 300, lineHeight: 1.15 }}
             >
               {s.text}
             </h2>
@@ -99,7 +99,7 @@ export function StoryScroll() {
     <section
       ref={ref}
       className="relative"
-      style={{ height: `${STORY.length * 100}svh` }}
+      style={{ height: `${STORY.length * 78}svh` }}
     >
       <div
         className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden text-canvas"
@@ -202,7 +202,10 @@ function Beat({
             height={853}
             className="h-full w-full bg-night object-cover"
             style={{ filter: 'grayscale(1) contrast(1.05) brightness(0.95)' }}
-            loading="lazy"
+            // Eager: the medallions sit inside a sticky stage, so a lazy
+            // image would pop in mid-scroll. They are small (640px, shown
+            // at 240px or less, so already sharp on 2x screens).
+            loading="eager"
             decoding="async"
           />
         </div>
@@ -212,7 +215,7 @@ function Beat({
       <motion.h2
         style={{
           y: textY,
-          fontSize: 'clamp(2rem, 5vw, 4.25rem)',
+          fontSize: 'var(--fs-display-lg)',
           fontWeight: 300,
           lineHeight: 1.12,
           letterSpacing: '-0.02em',

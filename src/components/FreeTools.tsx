@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { Container, Eyebrow, Reveal } from './site'
+import { RiseText } from './RiseText'
 
 /* ------------------------------------------------------------------ */
 /*  Rothenhall's free tools: one source of truth for the hub page, the  */
@@ -87,8 +88,8 @@ function OpenkitPreview() {
       <div className="mt-4 grid grid-cols-4 gap-2">
         {scores.map((s) => (
           <div key={s.k} className="rounded-lg border border-night-line px-2 py-2 text-center">
-            <div className="font-display text-xl text-canvas">{s.v}<span className="text-canvas/40">/10</span></div>
-            <div className="mt-0.5 font-sans text-[0.7rem] text-canvas/55">{s.k}</div>
+            <div className="font-display text-xl text-canvas">{s.v}<span className="text-canvas/55">/10</span></div>
+            <div className="mt-0.5 font-sans text-micro text-canvas/55">{s.k}</div>
           </div>
         ))}
       </div>
@@ -138,7 +139,7 @@ export function ToolCard({ tool, placement, index = 0 }: { tool: (typeof TOOLS)[
               </span>
             ))}
           </div>
-          <h3 className="mt-5 font-display text-ink" style={{ fontSize: 'clamp(1.7rem, 3vw, 2.3rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05 }}>
+          <h3 className="mt-5 font-display text-ink" style={{ fontSize: 'var(--fs-display-md)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05 }}>
             {tool.name}
             <span className="block text-ink-60" style={{ fontSize: '0.62em', fontWeight: 400, letterSpacing: 0 }}>
               {tool.tagline}
@@ -176,7 +177,7 @@ export function FreeToolsBlock({ placement, tone = 'light' }: { placement: Exclu
             <div className="max-w-2xl">
               <Eyebrow>Also from Rothenhall · Free tools</Eyebrow>
               <h2 id={`free-tools-${placement}`} className="text-display-md mt-5">
-                Two things we built for founders. Use them free, no account.
+                <RiseText>Two things we built for founders. Use them free, no account.</RiseText>
               </h2>
             </div>
             <Link to="/tools" className="link-line font-sans text-caption text-ink">
@@ -193,7 +194,7 @@ export function FreeToolsBlock({ placement, tone = 'light' }: { placement: Exclu
                 className="group flex h-full flex-col rounded-2xl border border-line bg-paper p-6 transition-colors duration-200 hover:border-brass sm:p-7"
               >
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-ink" style={{ fontSize: '1.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
+                  <h3 className="font-display text-ink" style={{ fontSize: 'var(--text-title)', fontWeight: 500, letterSpacing: '-0.01em' }}>
                     {tool.name} <span className="text-ink-60" style={{ fontWeight: 400 }}>· {tool.tagline}</span>
                   </h3>
                   <span aria-hidden className="shrink-0 text-brass transition-transform duration-200 motion-safe:group-hover:translate-x-1">→</span>

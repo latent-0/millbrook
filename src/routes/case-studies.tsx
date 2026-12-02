@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
+import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/case-studies')({
   head: () =>
@@ -136,7 +137,7 @@ function CaseStudies() {
           <Reveal>
             <Eyebrow>Case studies</Eyebrow>
             <h1 className="text-display-lg mt-8 max-w-4xl">
-              Proof, not claims.
+              <RiseText>Proof, not claims.</RiseText>
             </h1>
             <p className="text-lead mt-8 max-w-2xl text-ink-60">
               Credibility with funds and founders is earned through demonstrated
@@ -155,7 +156,7 @@ function CaseStudies() {
             <Reveal>
               <Eyebrow>The anatomy of a case study</Eyebrow>
               <h2 className="text-display-md mt-6">
-                What every documented engagement captures.
+                <RiseText>What every documented engagement captures.</RiseText>
               </h2>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
                 A case study is only proof if it can be checked. Ours follow the
@@ -169,7 +170,7 @@ function CaseStudies() {
               <Reveal key={a.n} delay={i * 70} className="bg-canvas">
                 <div className="h-full p-8">
                   <span className="font-display text-3xl text-brass">{a.n}</span>
-                  <h3 className="mt-5 font-display" style={{ fontSize: '1.4rem' }}>
+                  <h3 className="mt-5 font-display" style={{ fontSize: 'var(--text-title)' }}>
                     {a.title}
                   </h3>
                   <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
@@ -190,7 +191,7 @@ function CaseStudies() {
               <Reveal>
                 <Eyebrow>What we move</Eyebrow>
                 <h2 className="text-display-md mt-6">
-                  The dimensions each engagement is built to change.
+                  <RiseText>The dimensions each engagement is built to change.</RiseText>
                 </h2>
                 <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
                   These are the measures we baseline on day one and report against
@@ -203,7 +204,7 @@ function CaseStudies() {
                 {METRICS.map((m, i) => (
                   <Reveal key={m.v} delay={i * 70} className="bg-canvas">
                     <div className="h-full p-8">
-                      <p className="font-display text-brass-deep" style={{ fontSize: '1.3rem' }}>
+                      <p className="font-display text-brass-deep" style={{ fontSize: 'var(--text-title)' }}>
                         {m.v}
                       </p>
                       <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
@@ -224,7 +225,7 @@ function CaseStudies() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>Documented engagements</Eyebrow>
-              <h2 className="text-display-md mt-6">The proof, client by client.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>The proof, client by client.</RiseText></h2>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
                 Every engagement opens with the same diagnostic: a measured AI
                 Visibility Score and the specific, reproducible reasons an
@@ -243,7 +244,7 @@ function CaseStudies() {
                     <span aria-hidden="true" className="h-px flex-1 bg-line" />
                   </div>
                   <Eyebrow>{cs.tag}</Eyebrow>
-                  <h3 className="mt-4 font-display" style={{ fontSize: '1.7rem' }}>
+                  <h3 className="mt-4 font-display" style={{ fontSize: 'var(--text-subhead)' }}>
                     {cs.client}
                   </h3>
                   <div className="mt-5 flex items-baseline gap-3">
@@ -297,7 +298,7 @@ function CaseStudies() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>In their words</Eyebrow>
-              <h2 className="text-display-md mt-6">What clients say.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>What clients say.</RiseText></h2>
             </Reveal>
           </div>
           <div className="mt-14 grid items-stretch gap-6 md:grid-cols-2">
@@ -307,13 +308,13 @@ function CaseStudies() {
                   <span
                     aria-hidden="true"
                     className="font-display text-brass-soft"
-                    style={{ fontSize: '3rem', lineHeight: 0.7 }}
+                    style={{ fontSize: 'var(--fs-display-md)', lineHeight: 0.7 }}
                   >
                     &ldquo;
                   </span>
                   <blockquote
                     className="mt-3 font-display text-ink"
-                    style={{ fontSize: 'clamp(1.3rem,2.1vw,1.6rem)', lineHeight: 1.3 }}
+                    style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.3 }}
                   >
                     {t.quote}
                   </blockquote>
@@ -363,7 +364,7 @@ function CaseStudies() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>A competitive scan</Eyebrow>
-              <h2 className="text-display-md mt-6">The same method, run across a market.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>The same method, run across a market.</RiseText></h2>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
                 To show the framework in the wild, we ran the AI Visibility
                 diagnostic, unprompted, across seven Irish and global creative
@@ -383,7 +384,7 @@ function CaseStudies() {
                   style={{ borderTop: i === 0 ? 'none' : '1px solid var(--color-line)' }}
                 >
                   <div className="sm:col-span-4">
-                    <h3 className="font-display text-ink" style={{ fontSize: '1.35rem' }}>
+                    <h3 className="font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>
                       {a.name}
                     </h3>
                     <p className="eyebrow mt-1">{a.tag}</p>
@@ -434,22 +435,21 @@ function CaseStudies() {
           <Reveal>
             <Eyebrow className="justify-center inline-flex">Working with Rothenhall</Eyebrow>
             <h2 className="text-display-md mt-8">
-              Your company could be the next brief.
+              <RiseText>Your company could be the next brief.</RiseText>
             </h2>
             <p className="mx-auto mt-6 max-w-xl font-sans text-body leading-relaxed text-ink-60">
               Rothenhall works with a small number of startups and growing
               companies at a time, so each gets a senior operator’s full
-              attention, and every engagement is documented as proof. A few
-              places are open in the Founding Partner Programme: 30% off for
-              the first three months of a quarterly or yearly plan, in return for a documented case study.
-              If you want in, the capacity is worth taking.
+              attention, and every engagement is documented as proof. A small
+              number of founding mandates are open to companies willing to
+              have their results documented as a case study.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
-              <Link to="/pricing" className="btn btn-primary">
-                See pricing
+              <Link to="/contact" className="btn btn-primary">
+                Discuss a mandate
               </Link>
-              <Link to="/services" className="btn btn-ghost">
-                See how we work
+              <Link to="/cores" className="btn btn-ghost">
+                The Cores
               </Link>
             </div>
           </Reveal>

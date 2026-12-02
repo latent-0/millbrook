@@ -6,6 +6,7 @@ import { HeroProduct, ProductTour } from '../components/CailyxShowcase'
 import { CapabilityVisual, EngineStrip, ProofVisual } from '../components/CailyxVisuals'
 import { seo, SITE } from '../lib/seo'
 import { joinWaitlist, type WaitlistInput, SOURCE_OPTIONS } from '../server/inquiry'
+import { RiseText } from '../components/RiseText'
 
 const CAPABILITIES = [
   {
@@ -135,7 +136,7 @@ function Cailyx() {
             <Eyebrow className="eyebrow-light">Cailyx · Our engine</Eyebrow>
             <h1
               className="mt-8 max-w-4xl font-display"
-              style={{ fontSize: 'clamp(2.6rem, 6.4vw, 5.4rem)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.02 }}
+              style={{ fontSize: 'var(--fs-display-lg)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.02 }}
             >
               Know how AI recommends you.{' '}
               <span style={{ color: 'var(--color-cognac-soft)' }}>Then change it.</span>
@@ -154,11 +155,11 @@ function Cailyx() {
               <Link to="/contact" className="btn btn-light">
                 Talk to us
               </Link>
-              <Link to="/pricing" className="btn btn-ghost-light">
-                See pricing
+              <Link to="/cores" hash="visibility" className="btn btn-ghost-light">
+                The Visibility Core
               </Link>
             </div>
-            <p className="mt-4 font-sans text-caption text-canvas/45">
+            <p className="mt-4 font-sans text-caption text-canvas/55">
               Our team runs Cailyx for you today, and direct client access will
               follow. No card on this page.
             </p>
@@ -178,7 +179,7 @@ function Cailyx() {
               <Reveal>
                 <Eyebrow>The problem</Eyebrow>
                 <h2 className="text-display-md mt-6">
-                  Buyers shortlist inside an AI answer now. Most companies cannot see theirs.
+                  <RiseText>Buyers shortlist inside an AI answer now. Most companies cannot see theirs.</RiseText>
                 </h2>
               </Reveal>
             </div>
@@ -195,7 +196,7 @@ function Cailyx() {
                   there. Nobody shows you how often you are actually named, which
                   competitors the model prefers, or what to build to change it.
                 </p>
-                <p className="mt-6 font-display text-ink" style={{ fontSize: '1.3rem' }}>
+                <p className="mt-6 font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>
                   There is a measured way.
                 </p>
               </Reveal>
@@ -210,7 +211,7 @@ function Cailyx() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>Inside Cailyx</Eyebrow>
-              <h2 className="text-display-md mt-6">What your team will see, screen by screen.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>What your team will see, screen by screen.</RiseText></h2>
               <p className="text-lead mt-6 text-ink-80">
                 Not a slide of promises. These are the surfaces Cailyx puts in front
                 of you: the measurement, the competitors, the technical evidence, and
@@ -232,7 +233,7 @@ function Cailyx() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>Capabilities</Eyebrow>
-              <h2 className="text-display-lg mt-6">One engine for the whole AI-visibility loop.</h2>
+              <h2 className="text-display-lg mt-6"><RiseText>One engine for the whole AI-visibility loop.</RiseText></h2>
             </Reveal>
           </div>
           <div className="mt-12 divide-y divide-line border-y border-line">
@@ -240,8 +241,8 @@ function Cailyx() {
               <Reveal key={c.n} delay={i * 40}>
                 <div className="grid items-center gap-8 py-12 lg:grid-cols-12 lg:gap-14 lg:py-14">
                   <div className={`lg:col-span-5 ${i % 2 ? 'lg:order-2' : ''}`}>
-                    <span className="font-display text-cognac" style={{ fontSize: '2.4rem', lineHeight: 1 }}>{c.n}</span>
-                    <h3 className="mt-4 font-display text-ink" style={{ fontSize: '1.7rem', lineHeight: 1.12 }}>
+                    <span className="font-display text-cognac" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1 }}>{c.n}</span>
+                    <h3 className="mt-4 font-display text-ink" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.12 }}>
                       {c.title}
                     </h3>
                     <p className="mt-4 font-sans text-body leading-relaxed text-ink-60">
@@ -264,15 +265,15 @@ function Cailyx() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>How it runs</Eyebrow>
-              <h2 className="text-display-md mt-6">From invisible to measured to moved, in five steps.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>From invisible to measured to moved, in five steps.</RiseText></h2>
             </Reveal>
           </div>
           <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-5">
             {PIPELINE.map((s, i) => (
               <Reveal key={s.n} delay={i * 60} className="bg-canvas">
                 <div className="h-full p-6 sm:p-7">
-                  <span className="font-display text-brass" style={{ fontSize: '2rem', lineHeight: 1 }}>{s.n}</span>
-                  <h3 className="mt-4 font-display text-ink" style={{ fontSize: '1.2rem' }}>{s.title}</h3>
+                  <span className="font-display text-brass" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1 }}>{s.n}</span>
+                  <h3 className="mt-4 font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>{s.title}</h3>
                   <p className="mt-2 font-sans text-caption leading-relaxed text-ink-60">{s.body}</p>
                   <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-canvas-2 px-3 py-1 font-sans text-label text-ink-80">
                     <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cognac" />
@@ -290,7 +291,7 @@ function Cailyx() {
         <Container width="narrow" className="py-24 sm:py-32">
           <Reveal>
             <Eyebrow className="eyebrow-light justify-center inline-flex">Why the number holds up</Eyebrow>
-            <h2 className="mt-6 text-center font-display text-canvas" style={{ fontSize: 'clamp(1.7rem,3.2vw,2.6rem)', lineHeight: 1.12 }}>
+            <h2 className="mt-6 text-center font-display text-canvas" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1.12 }}>
               Measured like research, not like a screenshot.
             </h2>
           </Reveal>
@@ -320,7 +321,7 @@ function Cailyx() {
             <div className="md:col-span-4">
               <Reveal>
                 <Eyebrow>What we will not tell you</Eyebrow>
-                <h2 className="text-display-md mt-6">No one can guarantee an AI answer. We do not pretend to.</h2>
+                <h2 className="text-display-md mt-6"><RiseText>No one can guarantee an AI answer. We do not pretend to.</RiseText></h2>
               </Reveal>
             </div>
             <div className="md:col-span-7 md:col-start-6">
@@ -328,7 +329,7 @@ function Cailyx() {
                 {GUARDRAILS.map((g, i) => (
                   <Reveal key={g.q} delay={i * 40}>
                     <div className="py-7">
-                      <h3 className="font-display text-ink" style={{ fontSize: '1.25rem' }}>{g.q}</h3>
+                      <h3 className="font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>{g.q}</h3>
                       <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">{g.a}</p>
                     </div>
                   </Reveal>
@@ -345,14 +346,14 @@ function Cailyx() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>Proof, not claims</Eyebrow>
-              <h2 className="text-display-md mt-6">Engagements run on the engine, baselines captured at kickoff.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>Engagements run on the engine, baselines captured at kickoff.</RiseText></h2>
             </Reveal>
           </div>
           <div className="mt-14 grid gap-6 lg:grid-cols-3">
             <Reveal delay={0}>
               <div className="convex-light flex h-full flex-col rounded-2xl p-8">
                 <ProofVisual kind="delta" />
-                <p className="font-display text-brass-deep" style={{ fontSize: '3rem', lineHeight: 1 }}>55 → 62</p>
+                <p className="font-display text-brass-deep" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1 }}>55 → 62</p>
                 <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
                   DayOne Technologies, +7 points on the AI Visibility Score in the first
                   remediation phase, with 3 new qualified leads.
@@ -362,7 +363,7 @@ function Cailyx() {
             <Reveal delay={80}>
               <div className="convex-light flex h-full flex-col rounded-2xl p-8">
                 <ProofVisual kind="ring" />
-                <p className="font-display text-brass-deep" style={{ fontSize: '3rem', lineHeight: 1 }}>43<span className="text-body-lg text-ink-45"> / 100</span></p>
+                <p className="font-display text-brass-deep" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1 }}>43<span className="text-body-lg text-ink-45"> / 100</span></p>
                 <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
                   Napkin, a baseline the owner could not have seen alone, after the
                   engine surfaced a silent CDN block on AI crawlers.
@@ -372,7 +373,7 @@ function Cailyx() {
             <Reveal delay={160}>
               <div className="convex-light flex h-full flex-col rounded-2xl p-8">
                 <ProofVisual kind="field" />
-                <p className="font-display text-brass-deep" style={{ fontSize: '3rem', lineHeight: 1 }}>90k</p>
+                <p className="font-display text-brass-deep" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1 }}>90k</p>
                 <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
                   AI answers across 15+ industries in Rothenhall’s field study, the
                   ground under the rubric and the method.
@@ -397,7 +398,7 @@ function Cailyx() {
       <section className="border-t border-line bg-night text-canvas">
         <Container width="narrow" className="py-24 sm:py-32 text-center">
           <Reveal>
-            <h2 className="mx-auto max-w-3xl font-display text-canvas" style={{ fontSize: 'clamp(1.9rem,4vw,3rem)', lineHeight: 1.08, fontWeight: 300 }}>
+            <h2 className="mx-auto max-w-3xl font-display text-canvas" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1.08, fontWeight: 300 }}>
               Your buyers are asking AI who to trust. See exactly what it says about you.
             </h2>
             <p className="mx-auto mt-6 max-w-xl font-sans text-body leading-relaxed text-canvas/70">
@@ -406,7 +407,7 @@ function Cailyx() {
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
               <Link to="/contact" className="btn btn-light">Talk to us</Link>
-              <Link to="/pricing" className="btn btn-ghost-light">See pricing</Link>
+              <Link to="/cores" hash="visibility" className="btn btn-ghost-light">The Visibility Core</Link>
             </div>
           </Reveal>
         </Container>
@@ -418,7 +419,7 @@ function Cailyx() {
           <div className="mx-auto max-w-xl text-center">
             <Reveal>
               <Eyebrow className="justify-center inline-flex">Cailyx MCP</Eyebrow>
-              <h2 className="text-display-md mt-6">Be first to the Cailyx MCP.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>Be first to the Cailyx MCP.</RiseText></h2>
               <p className="mt-5 font-sans text-body leading-relaxed text-ink-60">
                 A Cailyx MCP, so it can plug into your own AI workflows, is on the
                 roadmap. Join the list and we will reach out when early access opens.

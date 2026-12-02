@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
 import { getPublishedBlogs, type PublicBlogCard } from '../server/blog/queries'
+import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/blogs')({
   head: () =>
@@ -93,7 +94,7 @@ function BentoTile({
     <Link
       to="/blog/$slug"
       params={{ slug: post.slug }}
-      className={`group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-paper transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_34px_64px_-44px_rgba(26,23,18,0.5)] ${span}`}
+      className={`group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-paper transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_34px_64px_-44px_rgba(26,23,18,0.5)] ${span}`}
     >
       {/* Cover fills the frame (object-cover) and flex-grows to absorb any slack
           so there is never empty space between image and copy. */}
@@ -106,7 +107,7 @@ function BentoTile({
             height={1000}
             decoding="async"
             loading={isFeature ? 'eager' : 'lazy'}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+            className="wipe absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
           />
         ) : (
           <div
@@ -155,9 +156,9 @@ function BentoTile({
 
 function EmptyState() {
   return (
-    <div className="convex-light rounded-[2rem] p-12 text-center sm:p-16">
+    <div className="convex-light rounded-3xl p-12 text-center sm:p-16">
       <p className="eyebrow justify-center inline-flex">Coming soon</p>
-      <h2 className="text-display-md mt-6">The first dispatches are being written.</h2>
+      <h2 className="text-display-md mt-6"><RiseText>The first dispatches are being written.</RiseText></h2>
       <p className="mx-auto mt-5 max-w-lg font-sans text-body leading-relaxed text-ink-60">
         Playbooks on AEO, GTM, and RevOps are on the way. In the meantime, the
         Founders Circle is where the sharpest of it happens first.
@@ -194,7 +195,7 @@ function BlogIndexPending() {
               return (
                 <div
                   key={i}
-                  className={`animate-pulse rounded-[1.5rem] border border-line bg-canvas-2 ${h} ${l.span}`}
+                  className={`animate-pulse rounded-3xl border border-line bg-canvas-2 ${h} ${l.span}`}
                 />
               )
             })}
@@ -216,8 +217,8 @@ function BlogIndex() {
           <Reveal>
             <Eyebrow>The Journal</Eyebrow>
             <h1 className="text-display-lg mt-7 max-w-4xl">
-              Notes on becoming the company{' '}
-              <span className="text-cognac">the AI recommends.</span>
+              <RiseText>Notes on becoming the company{' '}
+              <span className="text-cognac">the AI recommends.</span></RiseText>
             </h1>
             <p className="mt-7 max-w-2xl font-sans text-body-lg leading-relaxed text-ink-60">
               Field notes on Answer Engine Optimization, go-to-market, and revenue
@@ -248,9 +249,9 @@ function BlogIndex() {
       {/* CTA band */}
       <section className="border-t border-line bg-canvas-2">
         <Container width="wide" className="py-16 sm:py-20">
-          <div className="convex-light flex flex-col items-start justify-between gap-6 rounded-[2rem] rounded-tl-[4rem] p-8 sm:flex-row sm:items-center sm:p-12">
+          <div className="convex-light flex flex-col items-start justify-between gap-6 rounded-3xl rounded-tl-[4rem] p-8 sm:flex-row sm:items-center sm:p-12">
             <div className="max-w-xl">
-              <h2 className="font-display" style={{ fontSize: 'clamp(1.5rem, 2.6vw, 2.1rem)', lineHeight: 1.2 }}>
+              <h2 className="font-display" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.2 }}>
                 Want this run for your company, not just read?
               </h2>
               <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">

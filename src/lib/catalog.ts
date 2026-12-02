@@ -30,10 +30,13 @@ export const TERMS: {
   tag: string
   line: string
 }[] = [
-  { key: 'quarterly', label: 'Quarterly', months: 3, off: 0.1, tag: 'Three months', line: 'A focused sprint with a clear baseline and a clear result.' },
+  { key: 'quarterly', label: 'Quarterly', months: 3, off: 0, tag: 'Three months', line: 'A focused sprint with a clear baseline and a clear result.' },
   { key: 'half-yearly', label: 'Half-yearly', months: 6, off: 0.15, tag: 'Six months', line: 'Time for the work to compound and for the numbers to show it.' },
   { key: 'annual', label: 'Annual', months: 12, off: 0.25, tag: 'Twelve months', line: 'A full year of one operator’s attention, at the best monthly rate.' },
 ]
+
+/** The headline monthly rate for a quarterly engagement; longer lengths take their discount off it. */
+export const BASE_MONTHLY: Money = { usd: 1500, eur: 1400 }
 
 export const isTerm = (v: unknown): v is TermKey => TERMS.some((t) => t.key === v)
 
@@ -66,7 +69,7 @@ export const UMBRELLAS: { id: UmbrellaId; name: string; tagline: string }[] = [
   { id: 'aeo', name: 'Answer engine optimization', tagline: 'Be named and cited when buyers ask an AI who to trust.' },
   { id: 'geo', name: 'Generative engine optimization', tagline: 'Make your company readable, resolvable and quotable by models.' },
   { id: 'content', name: 'Content marketing and thought leadership', tagline: 'Publish the work that earns trust before the first call.' },
-  { id: 'paid', name: 'Performance marketing and paid media', tagline: 'Buy attention carefully, and prove what each pound or dollar returns.' },
+  { id: 'paid', name: 'Performance marketing and paid media', tagline: 'Buy attention carefully, and prove what each dollar or euro returns.' },
   { id: 'social', name: 'Social media marketing and management', tagline: 'A steady, considered presence on the channels that matter.' },
   { id: 'leadgen', name: 'Lead generation and demand generation', tagline: 'Create demand, then capture it with a system that runs.' },
   { id: 'crm', name: 'CRM, email marketing and marketing automation', tagline: 'Know every lead, and follow up without dropping one.' },
@@ -84,6 +87,8 @@ export const PRESETS: {
   name: string
   who: string
   term: TermKey
+  /** Monthly rate at the base (quarterly) level; its own length's discount comes off this. */
+  base: Money
   ids: string[]
 }[] = [
   {
@@ -91,6 +96,7 @@ export const PRESETS: {
     name: 'AI visibility sprint',
     who: 'For a company that wants to know how AI describes it, and fix what is wrong first.',
     term: 'quarterly',
+    base: BASE_MONTHLY,
     ids: ['aeo-baseline', 'aeo-measure', 'geo-crawl', 'geo-entity', 'seo-onpage'],
   },
   {
@@ -98,6 +104,7 @@ export const PRESETS: {
     name: 'Visibility and content engine',
     who: 'For a team that needs a steady rhythm of content that search and AI can quote.',
     term: 'half-yearly',
+    base: { usd: 2000, eur: 1850 },
     ids: ['aeo-measure', 'aeo-content', 'content-blog', 'seo-onpage', 'content-casestudy'],
   },
   {
@@ -105,6 +112,7 @@ export const PRESETS: {
     name: 'Demand engine',
     who: 'For a company that has traffic and needs it turned into qualified conversations.',
     term: 'half-yearly',
+    base: { usd: 2500, eur: 2300 },
     ids: ['lead-funnel', 'lead-outbound', 'crm-setup', 'crm-email', 'an-tracking'],
   },
   {
@@ -112,6 +120,7 @@ export const PRESETS: {
     name: 'Full growth system',
     who: 'For a founder or fund that wants one accountable owner across the whole system.',
     term: 'annual',
+    base: { usd: 4500, eur: 4150 },
     ids: ['growth-operator', 'aeo-measure', 'seo-onpage', 'content-thought', 'paid-manage', 'an-kpi'],
   },
 ]

@@ -6,10 +6,11 @@ import {
   type InquiryInput,
   SOURCE_OPTIONS,
   COMPANY_SIZE_OPTIONS,
-  BUDGET_OPTIONS,
 } from '../server/inquiry'
+import { CORES } from '../lib/cores'
 import { seo } from '../lib/seo'
 import { metaTrack } from '../lib/track'
+import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/contact')({
   head: () =>
@@ -26,10 +27,13 @@ export const Route = createFileRoute('/contact')({
   component: Contact,
 })
 
+/* What the inquiry is about. The Core options come from lib/cores, so the
+   form always lists the same seven Cores as the rest of the site. */
 const TYPES = [
-  { value: 'diagnostic', label: 'A free read: know where we stand' },
-  { value: 'other', label: 'An engagement: help me choose my services' },
-  { value: 'fund', label: 'A fund or portfolio-wide programme' },
+  { value: 'diagnostic', label: 'A first read' },
+  ...CORES.map((c) => ({ value: c.id, label: c.name })),
+  { value: 'other', label: 'Several Cores, under one mandate' },
+  { value: 'fund', label: 'A fund or portfolio-wide mandate' },
   { value: 'general', label: 'Something else' },
 ]
 
@@ -37,7 +41,7 @@ const EXPECT = [
   'A reply from a senior operator, not a sales sequence.',
   'A short, honest read on where the biggest gains likely are.',
   'A proposal and Statement of Work only if it’s a genuine fit.',
-  'An engagement built from the services you choose, with the price shown before you commit.',
+  'One partner accountable for every Core you engage.',
 ]
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
@@ -82,7 +86,7 @@ function Contact() {
   const [form, setForm] = useState<InquiryInput>(() => ({
     ...empty,
     type: TYPES.some((o) => o.value === planType) ? (planType as string) : empty.type,
-    // An estimate built on the pricing page arrives already written down.
+    // A short note carried in the link (for example from a campaign) prefills the message.
     message: note ? `I would like a proposal for: ${note}.` : '',
   }))
   const [status, setStatus] = useState<Status>('idle')
@@ -144,7 +148,7 @@ function Contact() {
           <div className="md:col-span-5">
             <Reveal>
               <Eyebrow>Contact</Eyebrow>
-              <h1 className="text-display-lg mt-8">Start a conversation.</h1>
+              <h1 className="text-display-lg mt-8"><RiseText>Start a conversation.</RiseText></h1>
               <p className="text-lead mt-6 text-ink-60">
                 Tell us where you are and what you’re trying to move. If Rothenhall
                 is the right fit, you’ll know quickly, and so will we.
@@ -322,26 +326,18 @@ function Contact() {
                           <ChevronDown />
                         </div>
                       </Field>
-                      <Field
-                        label="Monthly budget (USD)"
-                        htmlFor="budget"
-                        error={errorField === 'budget' ? error : undefined}
-                      >
+                      <Field label="Where do you need us" htmlFor="type">
                         <div className="relative">
                           <select
-                            id="budget"
-                            name="budget"
-                            required
-                            aria-invalid={invalid('budget')}
-                            aria-describedby={describedBy('budget')}
-                            value={form.budget}
-                            onChange={set('budget')}
-                            className={`${cls('budget')} appearance-none pr-10`}
+                            id="type"
+                            name="type"
+                            value={form.type}
+                            onChange={set('type')}
+                            className={`${inputCls} appearance-none pr-10`}
                           >
-                            <option value="">Select one</option>
-                            {BUDGET_OPTIONS.map((b) => (
-                              <option key={b} value={b}>
-                                {b}
+                            {TYPES.map((t) => (
+                              <option key={t.value} value={t.value}>
+                                {t.label}
                               </option>
                             ))}
                           </select>
@@ -349,25 +345,6 @@ function Contact() {
                         </div>
                       </Field>
                     </div>
-
-                    <Field label="What brings you here" htmlFor="type">
-                      <div className="relative">
-                        <select
-                          id="type"
-                          name="type"
-                          value={form.type}
-                          onChange={set('type')}
-                          className={`${inputCls} appearance-none pr-10`}
-                        >
-                          {TYPES.map((t) => (
-                            <option key={t.value} value={t.value}>
-                              {t.label}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown />
-                      </div>
-                    </Field>
 
                     <Field
                       label="What are you trying to move"
@@ -505,7 +482,7 @@ function SuccessState({ onReset }: { onReset: () => void }) {
           />
         </svg>
       </div>
-      <h2 className="mt-6 font-display" style={{ fontSize: '1.9rem' }}>
+      <h2 className="mt-6 font-display" style={{ fontSize: 'var(--text-subhead)' }}>
         Thank you. It’s in.
       </h2>
       <p className="mx-auto mt-3 max-w-sm font-sans text-body leading-relaxed text-ink-60">

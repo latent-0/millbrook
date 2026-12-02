@@ -9,6 +9,7 @@ import {
   StaggerItem,
 } from '../components/ResearchMotion'
 import { seo } from '../lib/seo'
+import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/research')({
   head: () =>
@@ -176,7 +177,7 @@ function SectionHead({
     <div className="max-w-3xl">
       <Reveal>
         <Eyebrow>{kicker}</Eyebrow>
-        <h2 className="text-display-md mt-6">{title}</h2>
+        <h2 className="text-display-md mt-6"><RiseText>{title}</RiseText></h2>
         {lead ? (
           <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
             {lead}
@@ -206,7 +207,7 @@ function Research() {
                 <div className="h-full p-9">
                   <div
                     className="font-display text-ink"
-                    style={{ fontSize: 'clamp(3rem, 6vw, 4.6rem)', lineHeight: 0.9, letterSpacing: '-0.03em' }}
+                    style={{ fontSize: 'var(--fs-display-lg)', lineHeight: 0.9, letterSpacing: '-0.03em' }}
                   >
                     {s.static ?? (
                       <CountUp to={s.to!} decimals={s.decimals ?? 0} suffix={s.suffix ?? ''} />
@@ -277,10 +278,10 @@ function Research() {
                 <Reveal key={r.metric}>
                   <div className="grid grid-cols-[1.4fr_0.7fr_0.7fr_1.6fr] items-baseline gap-4 border-b border-line py-5">
                     <div className="font-sans text-body text-ink-80">{r.metric}</div>
-                    <div className="font-display text-ink-45" style={{ fontSize: '1.5rem' }}>
+                    <div className="font-display text-ink-45" style={{ fontSize: 'var(--text-title)' }}>
                       {r.chatgpt}
                     </div>
-                    <div className="font-display text-cognac" style={{ fontSize: '1.7rem' }}>
+                    <div className="font-display text-cognac" style={{ fontSize: 'var(--text-subhead)' }}>
                       {r.claude}
                     </div>
                     <div className="font-sans text-caption leading-relaxed text-ink-60">
@@ -312,7 +313,7 @@ function Research() {
                   <div className="flex-1">
                     <GrowBar pct={row.pct} className="bg-brass/85" delay={i * 0.06} />
                   </div>
-                  <div className="w-16 shrink-0 text-right font-display text-ink" style={{ fontSize: '1.4rem' }}>
+                  <div className="w-16 shrink-0 text-right font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>
                     <CountUp to={row.pct} suffix="%" duration={1.2} />
                   </div>
                 </div>
@@ -337,14 +338,14 @@ function Research() {
             {QUESTION_TYPES.map((r) => (
               <Reveal key={r.q}>
                 <div className="flex flex-wrap items-baseline justify-between gap-4 py-6">
-                  <div className="font-display text-ink" style={{ fontSize: '1.5rem' }}>
+                  <div className="font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>
                     {r.q}
                   </div>
                   <div className="flex items-baseline gap-5">
                     <span className="eyebrow">
                       {r.tag}
                     </span>
-                    <span className="font-display text-cognac" style={{ fontSize: '2rem' }}>
+                    <span className="font-display text-cognac" style={{ fontSize: 'var(--text-subhead)' }}>
                       {r.pct}
                     </span>
                   </div>
@@ -386,9 +387,9 @@ function Research() {
                     <div className={`font-sans text-body ${i === 0 ? 'text-ink font-medium' : 'text-ink-80'}`}>
                       {r.industry}
                     </div>
-                    <div className="font-display text-ink-60" style={{ fontSize: '1.2rem' }}>{r.reads}</div>
-                    <div className="font-display text-ink-60" style={{ fontSize: '1.2rem' }}>{r.quotes}</div>
-                    <div className="font-display text-cognac" style={{ fontSize: '1.2rem' }}>{r.ratio}</div>
+                    <div className="font-display text-ink-60" style={{ fontSize: 'var(--text-title-sm)' }}>{r.reads}</div>
+                    <div className="font-display text-ink-60" style={{ fontSize: 'var(--text-title-sm)' }}>{r.quotes}</div>
+                    <div className="font-display text-cognac" style={{ fontSize: 'var(--text-title-sm)' }}>{r.ratio}</div>
                   </div>
                 </Reveal>
               ))}
@@ -403,7 +404,7 @@ function Research() {
           <Reveal>
             <Eyebrow className="eyebrow-light">Part two · What shapes the memory</Eyebrow>
             <h2 className="text-display-md mt-6 text-canvas">
-              The shortlist forms before the search starts.
+              <RiseText>The shortlist forms before the search starts.</RiseText>
             </h2>
             <p className="mt-8 font-sans text-body-lg leading-relaxed text-canvas/75">
               Take a thousand unbranded buying questions and read the internal queries
@@ -415,7 +416,7 @@ function Research() {
           <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-night-line bg-night-line sm:grid-cols-2">
             <Reveal className="bg-night-2">
               <div className="p-9">
-                <div className="font-display text-canvas" style={{ fontSize: 'clamp(3rem,6vw,4.5rem)', lineHeight: 0.9 }}>
+                <div className="font-display text-canvas" style={{ fontSize: 'var(--fs-display-lg)', lineHeight: 0.9 }}>
                   <CountUp to={74.7} decimals={1} suffix="%" />
                 </div>
                 <p className="mt-5 font-sans text-body leading-relaxed text-canvas/70">
@@ -426,7 +427,7 @@ function Research() {
             </Reveal>
             <Reveal className="bg-night-2" delay={80}>
               <div className="p-9">
-                <div className="font-display text-canvas" style={{ fontSize: 'clamp(3rem,6vw,4.5rem)', lineHeight: 0.9 }}>
+                <div className="font-display text-canvas" style={{ fontSize: 'var(--fs-display-lg)', lineHeight: 0.9 }}>
                   1 in 6
                 </div>
                 <p className="mt-5 font-sans text-body leading-relaxed text-canvas/70">
@@ -457,7 +458,7 @@ function Research() {
                     ['Fast-movers', 'A new product, a pivot, a reputation you have already fixed. The memory has not caught up yet.'],
                   ].map(([k, v]) => (
                     <li key={k} className="py-5">
-                      <p className="font-display text-ink" style={{ fontSize: '1.2rem' }}>{k}</p>
+                      <p className="font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>{k}</p>
                       <p className="mt-2 font-sans text-body leading-relaxed text-ink-60">{v}</p>
                     </li>
                   ))}
@@ -518,7 +519,7 @@ function Research() {
               <Reveal key={s.cat}>
                 <div className="grid gap-4 py-7 md:grid-cols-12">
                   <div className="md:col-span-3">
-                    <p className="font-display text-ink" style={{ fontSize: '1.25rem' }}>{s.cat}</p>
+                    <p className="font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>{s.cat}</p>
                   </div>
                   <div className="md:col-span-4">
                     <p className="eyebrow mb-2">Get into</p>
@@ -548,13 +549,13 @@ function Research() {
               <div className="rounded-2xl border border-line bg-canvas p-9">
                 <div className="flex items-end justify-between">
                   <div>
-                    <div className="font-display text-cognac" style={{ fontSize: 'clamp(3rem,6vw,4.6rem)', lineHeight: 0.9 }}>
+                    <div className="font-display text-cognac" style={{ fontSize: 'var(--fs-display-lg)', lineHeight: 0.9 }}>
                       <CountUp to={63} suffix="%" />
                     </div>
                     <p className="mt-3 font-sans text-label text-ink-60">in Brave’s top ten</p>
                   </div>
                   <div className="text-right">
-                    <div className="font-display text-ink-45" style={{ fontSize: 'clamp(2rem,4vw,3rem)', lineHeight: 0.9 }}>
+                    <div className="font-display text-ink-45" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 0.9 }}>
                       <CountUp to={34} suffix="%" />
                     </div>
                     <p className="mt-3 font-sans text-label text-ink-60">in Google’s top ten</p>
@@ -597,13 +598,13 @@ function Research() {
             </p>
             <div className="mx-auto mt-10 flex max-w-md items-stretch justify-center gap-4">
               <div className="flex-1 rounded-xl border border-line bg-canvas-2 p-6">
-                <div className="font-display text-ink-45" style={{ fontSize: '2.4rem', lineHeight: 1 }}>
+                <div className="font-display text-ink-45" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1 }}>
                   <CountUp to={61} suffix="%" />
                 </div>
                 <p className="mt-2 font-sans text-label text-ink-60">ChatGPT uses your own site</p>
               </div>
               <div className="flex-1 rounded-xl border border-line bg-canvas-2 p-6">
-                <div className="font-display text-cognac" style={{ fontSize: '2.4rem', lineHeight: 1 }}>
+                <div className="font-display text-cognac" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1 }}>
                   <CountUp to={32} suffix="%" />
                 </div>
                 <p className="mt-2 font-sans text-label text-ink-60">Claude uses your own site</p>
@@ -632,7 +633,7 @@ function Research() {
             ].map(([t, b], i) => (
               <Reveal key={t} delay={i * 70}>
                 <div className="h-full rounded-2xl border border-line bg-canvas-2 p-8">
-                  <p className="font-display text-ink" style={{ fontSize: '1.35rem' }}>{t}</p>
+                  <p className="font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>{t}</p>
                   <p className="mt-4 font-sans text-body leading-relaxed text-ink-60">{b}</p>
                 </div>
               </Reveal>
@@ -653,7 +654,7 @@ function Research() {
             {DEPRIORITISE.map((r) => (
               <Reveal key={r.habit}>
                 <div className="grid gap-4 py-6 md:grid-cols-12">
-                  <div className="md:col-span-3 font-display text-ink" style={{ fontSize: '1.25rem' }}>
+                  <div className="md:col-span-3 font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>
                     {r.habit}
                   </div>
                   <div className="md:col-span-4 font-sans text-body leading-relaxed text-ink-45">
@@ -681,7 +682,7 @@ function Research() {
             {FIELD_NOTES.map((n, i) => (
               <Reveal key={n.t} delay={(i % 2) * 70} className="bg-canvas">
                 <div className="h-full p-8">
-                  <p className="font-display text-brass-deep" style={{ fontSize: '1.3rem', lineHeight: 1.2 }}>
+                  <p className="font-display text-brass-deep" style={{ fontSize: 'var(--text-title)', lineHeight: 1.2 }}>
                     {n.t}
                   </p>
                   <p className="mt-4 font-sans text-body leading-relaxed text-ink-60">
@@ -715,11 +716,11 @@ function Research() {
                     ['Weight it 90 / 10', 'Track mostly unbranded prompts (around 90%), a few branded (around 10%). Branded prompts always surface you; unbranded prompts tell you the truth.'],
                   ].map(([t, b], i) => (
                     <li key={t} className="flex gap-5">
-                      <span className="font-display text-brass shrink-0" style={{ fontSize: '1.8rem', lineHeight: 1 }}>
+                      <span className="font-display text-brass shrink-0" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1 }}>
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <div>
-                        <p className="font-display text-ink" style={{ fontSize: '1.25rem' }}>{t}</p>
+                        <p className="font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>{t}</p>
                         <p className="mt-2 font-sans text-body leading-relaxed text-ink-60">{b}</p>
                       </div>
                     </li>
@@ -774,7 +775,7 @@ function Research() {
         <Container className="py-24 sm:py-32 text-center">
           <Reveal>
             <h2 className="text-display-md mx-auto max-w-3xl text-canvas">
-              On Google you earn a ranking. On Claude you earn a reputation.
+              <RiseText>On Google you earn a ranking. On Claude you earn a reputation.</RiseText>
             </h2>
             <p className="mx-auto mt-6 max-w-xl font-sans text-body leading-relaxed text-canvas/70">
               We run the diagnostic on your brand and tell you exactly where you stand

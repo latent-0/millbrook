@@ -407,12 +407,12 @@ export function EngineStrip() {
       <p className="eyebrow eyebrow-light text-center">Measured across the engines buyers ask</p>
       <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-9 gap-y-3">
         {ENGINES.map((e) => (
-          <li key={e} className="font-display text-canvas/70" style={{ fontSize: '1.05rem', letterSpacing: '-0.005em' }}>
+          <li key={e} className="font-display text-canvas/70" style={{ fontSize: 'var(--text-title-sm)', letterSpacing: '-0.005em' }}>
             {e}
           </li>
         ))}
       </ul>
-      <p className="mt-5 text-center font-sans text-label text-canvas/45">
+      <p className="mt-5 text-center font-sans text-label text-canvas/55">
         Next: {NEXT_ENGINES.join(' and ')}
       </p>
     </div>

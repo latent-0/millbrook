@@ -13,6 +13,9 @@
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
   --font-display: "Jost", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Instrument labels only: readings, scales and figure captions in the
+     observatory pieces. Never body copy. */
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Paper & ink */
   --color-canvas: #f7f3ea;
@@ -21,7 +24,9 @@
   --color-ink: #1a1712;
   --color-ink-80: #3a352c;
   --color-ink-60: #5c5648;
-  --color-ink-45: #857d6c;
+  /* Was #857d6c (3.7:1 on canvas, 3.4:1 on canvas-2). Darkened so the
+     quietest text still passes WCAG AA (4.5:1) on every paper surface. */
+  --color-ink-45: #6e6757;
   --color-line: #ddd5c4;
   --color-line-strong: #cbc0a9;
 
@@ -56,9 +61,109 @@
   --text-body-lg: 1.12rem;
   --text-body-lg--line-height: 1.55;
 
+  /* The steps between body and display. Every inline font size on the site
+     maps onto one of these, so there are about ten sizes in total rather
+     than sixty. micro is for tracked uppercase labels and badges only. */
+  --text-micro: 0.72rem;
+  --text-micro--line-height: 1.4;
+  --text-title-sm: 1.15rem;
+  --text-title-sm--line-height: 1.25;
+  --text-title: 1.4rem;
+  --text-title--line-height: 1.2;
+  --text-subhead: clamp(1.5rem, 2.4vw, 2rem);
+  --text-subhead--line-height: 1.15;
+
   /* Editorial rhythm */
   --tracking-eyebrow: 0.24em;
   --spacing-gutter: 1.5rem;
+
+  /* Motion curves. The lokesh feel profile, moulded to the brand: the brand
+     allows no bounce and no ease-in, so the profile's pop and leave curves
+     are dropped and exits use the standard curve instead.
+     These also become Tailwind utilities: ease-settle, ease-draw, ease-sheet. */
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-draw: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Tailwind's own ease-out and the bare `transition` utilities resolve to the
+     settle curve, so the ~120 existing transition classes inherit the feel. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Motion spec (cinematic-motion-design skill, lokesh profile)        */
+/*  Tier T1 site-wide; the existing hero and research pieces keep      */
+/*  their own motion. One language: settle/draw curves, the duration   */
+/*  tiers below, exits at 0.7x their entrance, no bounce, no ease-in.  */
+/*  Signature: pointer-origin hover in the Products menu.              */
+/*  Page swaps crossfade with a 6px rise; the header stays put.        */
+/*  Reduced motion keeps every state change and drops the movement.    */
+/* ------------------------------------------------------------------ */
+:root {
+  --dur-instant: 120ms;
+  --dur-quick: 200ms;
+  --dur-standard: 320ms;
+  --dur-expressive: 550ms;
+  --dur-draw: 800ms;
+  --dur-reveal: 1000ms;
+  --dur-reveal-fade: 850ms;
+  --rise-reveal: 28px;
+  --dur-exit-quick: 140ms;
+  --dur-exit-standard: 220ms;
+  --intent: 40ms;
+  --grace: 180ms;
+  --stagger-list: 27ms;
+  --stagger-detail: 22ms;
+  --stagger-word: 45ms;
+  --detail-delay: 80ms;
+  --rise-frame: 6px;
+  --rise-text: 12px;
+  --press-scale: 0.97;
+  --hover-seed: 18px;
+  --hover-inset: 5px;
+  --hover-grow: 500ms;
+
+  /* Display sizes, shared by the .text-display-* classes and inline styles. */
+  --fs-display-xl: clamp(3rem, 8vw, 7.5rem);
+  --fs-display-lg: clamp(2.4rem, 5vw, 4.6rem);
+  --fs-display-md: clamp(1.9rem, 3.4vw, 3rem);
+
+  /* Paper grain: a fixed-seed fractal noise tile, printed into the light
+     surfaces at a few percent so flat colour reads as stock, not screen. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.10  0 0 0 0 0.09  0 0 0 0 0.07  0 0 0 0.085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* The grain rides on the surface colour itself, so it scrolls with the page
+   and costs nothing per frame (no fixed overlay, no blend mode). */
+.bg-canvas,
+.bg-canvas-2,
+.bg-paper,
+body {
+  background-image: var(--grain);
+  background-size: 160px 160px;
+}
+
+/* Hairlines. On high-density screens a 0.5px rule is one device pixel:
+   engraved rather than drawn. Only the paper-coloured rules thin out;
+   control borders keep their full weight. */
+@media (min-resolution: 2dppx) {
+  .border:is(.border-line, .border-night-line) { border-width: 0.5px; }
+  .border-y:is(.border-line, .border-night-line) { border-top-width: 0.5px; border-bottom-width: 0.5px; }
+  .border-t:is(.border-line, .border-night-line) { border-top-width: 0.5px; }
+  .border-b:is(.border-line, .border-night-line) { border-bottom-width: 0.5px; }
+  .border-l:is(.border-line, .border-night-line) { border-left-width: 0.5px; }
+  .border-r:is(.border-line, .border-night-line) { border-right-width: 0.5px; }
+  .divide-y.divide-line > :not(:last-child) { border-bottom-width: 0.5px; }
+}
+
+/* Off-screen sections skip layout and paint until they come near the
+   viewport, which keeps the smooth scroll smooth on long pages. Sticky,
+   scroll-linked set-pieces and the first section are left alone. */
+main section:not(:first-of-type):not(:has([class*="sticky"])):not(section section) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 @layer base {
@@ -74,16 +179,45 @@
 
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
+    /* No CSS smooth scrolling. Lenis eases the wheel and anchor links; a CSS
+       smooth scroll also caught the router's scroll restoration on reload
+       and glided the page down to where you had been. */
+    scroll-behavior: auto;
     /* The header is sticky and 4.75rem tall. Without this, every in-page
        anchor jump lands its heading underneath it. One value here replaces
        the per-section scroll-mt patches scattered across the routes. */
     scroll-padding-top: 5.5rem;
   }
+  /* The rules from lenis/dist/lenis.css, kept here so they ship in the one
+     server-rendered stylesheet. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+  .lenis [data-lenis-prevent],
+  .lenis [data-lenis-prevent-wheel],
+  .lenis [data-lenis-prevent-touch] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
 
   /* Keyboard focus. The site defined no :focus-visible rule at all, and five
      inputs set outline-none, so the tab order was effectively invisible.
      One ring everywhere, in the cognac accent rather than a browser blue. */
+  /* The ring settles in rather than popping: every focusable element carries
+     a transparent ring a few pixels out, and focus draws it in to 2px. */
+  :where(a, button, input, select, textarea, summary, [tabindex]) {
+    outline: 2px solid transparent;
+    outline-offset: 5px;
+    transition:
+      outline-color var(--dur-quick) var(--ease-settle),
+      outline-offset var(--dur-standard) var(--ease-settle);
+  }
   :focus-visible {
     outline: 2px solid var(--color-cognac-soft);
     outline-offset: 2px;
@@ -164,6 +298,41 @@
       animation-duration: 0.001ms !important;
       transition-duration: 0.001ms !important;
     }
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Page transitions (View Transitions API, set up in router.tsx)       */
+/*  The old page leaves in 140ms; the new one arrives over 320ms with   */
+/*  a 6px rise. The header has its own name, so it holds still.         */
+/* ------------------------------------------------------------------ */
+::view-transition-old(root) {
+  animation: vt-leave var(--dur-exit-quick) var(--ease-standard) both;
+}
+::view-transition-new(root) {
+  animation: vt-arrive var(--dur-standard) var(--ease-settle) both;
+}
+::view-transition-group(site-header) {
+  animation: none;
+}
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation-duration: var(--dur-quick);
+}
+@keyframes vt-leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-frame));
   }
 }
 
@@ -198,8 +367,14 @@
     letter-spacing: 0.01em;
     padding: 0.95rem 1.8rem;
     border-radius: 999px;
-    transition: background-color 0.3s ease, color 0.3s ease,
-      border-color 0.3s ease, transform 0.3s ease;
+    /* Colour answers fast; the lift settles a beat slower. */
+    transition:
+      background-color var(--dur-quick) var(--ease-settle),
+      color var(--dur-quick) var(--ease-settle),
+      border-color var(--dur-quick) var(--ease-settle),
+      outline-color var(--dur-quick) var(--ease-settle),
+      outline-offset var(--dur-standard) var(--ease-settle),
+      transform var(--dur-standard) var(--ease-settle);
     cursor: pointer;
     line-height: 1;
     /* 44px floor so the tight !py overrides used in the header still clear
@@ -260,8 +435,8 @@
     transform: translateY(-1px);
   }
   .btn:not(:disabled):not([aria-disabled="true"]):active {
-    transform: translateY(0) scale(0.985);
-    transition-duration: 0.08s;
+    transform: translateY(0) scale(var(--press-scale));
+    transition-duration: var(--dur-instant);
   }
   .btn:disabled,
   .btn[aria-disabled="true"] {
@@ -290,11 +465,16 @@
     width: 100%;
     background: currentColor;
     transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Draws in from the left, leaves to the right, and leaves faster than it
+       arrived, so the line never retraces itself. */
+    transform-origin: right;
+    transition: transform var(--dur-exit-standard) var(--ease-standard);
   }
-  .link-line:hover::after {
+  .link-line:hover::after,
+  .link-line:focus-visible::after {
     transform: scaleX(1);
+    transform-origin: left;
+    transition: transform var(--dur-standard) var(--ease-draw);
   }
 
   /* Drop cap for editorial lead paragraphs */
@@ -312,18 +492,202 @@
      the hidden state is scoped to html.js, so server-rendered HTML, no-JS
      crawlers, prerender snapshots, and screenshotting models all get fully
      visible copy. The class is set by a one-line script in the document head. */
+  /* Scroll reveals are the page's slowest, softest motion: a long, low rise
+     that is still settling as the next block arrives. Short reveals made
+     scrolling feel hard, so these sit at the top of the brand's 0.7 to 1s. */
   .reveal {
-    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      opacity var(--dur-reveal-fade) var(--ease-settle),
+      transform var(--dur-reveal) var(--ease-settle);
   }
   html.js .reveal:not(.is-in) {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(var(--rise-reveal));
     will-change: opacity, transform;
   }
   .reveal.is-in {
     opacity: 1;
     transform: none;
+  }
+
+  /* Headline rise (components/RiseText.tsx). Each word sits in its own mask
+     and rises out of it, a beat after the one before. The mask is padded
+     and pulled back by the same amount, so ascenders, descenders and italic
+     overhang are never clipped and the line box does not change. */
+  .rise .rw {
+    display: inline-block;
+    overflow: clip;
+    vertical-align: top;
+    padding: 0.14em 0.08em;
+    margin: -0.14em -0.08em;
+  }
+  .rise .rw-i {
+    display: inline-block;
+    transition:
+      transform var(--dur-reveal) var(--ease-draw),
+      opacity var(--dur-reveal-fade) var(--ease-settle);
+    transition-delay: calc(var(--detail-delay) + var(--i, 0) * var(--stagger-word));
+  }
+  html.js .rise:not(.is-in) .rw-i {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+
+  /* Cursor light (useCursorLights in lib/feel.ts): a soft brass glow under
+     the pointer on dark surfaces. It fades in slowly and never moves on its
+     own. The glow sits above the surface colour and beneath the content. */
+  .cursor-light {
+    position: relative;
+    isolation: isolate;
+  }
+  .cursor-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(183 154 107 / 0.13),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity var(--dur-expressive) var(--ease-settle);
+  }
+  .cursor-light[data-lit="true"]::before {
+    opacity: 1;
+  }
+
+  /* FAQ disclosure (components/FaqItem.tsx). Native <details>: opens on the
+     draw curve, closes in under half the time, and the answer fades in a
+     beat after the space for it opens. Browsers without ::details-content
+     simply open and close instantly. */
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--dur-exit-standard) var(--ease-standard),
+      content-visibility var(--dur-exit-standard) allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+    transition:
+      block-size var(--dur-expressive) var(--ease-draw),
+      content-visibility var(--dur-expressive) allow-discrete;
+  }
+  .faq-item .faq-a {
+    opacity: 0;
+    transition: opacity var(--dur-exit-quick) var(--ease-standard);
+  }
+  .faq-item[open] .faq-a {
+    opacity: 1;
+    transition: opacity var(--dur-standard) var(--ease-settle) var(--detail-delay);
+  }
+  /* Plus that settles into a minus. */
+  .faq-icon {
+    position: relative;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-top: 0.55em;
+    color: var(--color-brass-deep);
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6.5px;
+    width: 14px;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--dur-standard) var(--ease-settle);
+  }
+  .faq-icon::after {
+    transform: rotate(90deg);
+  }
+  .faq-item[open] .faq-icon::after {
+    transform: rotate(0deg);
+  }
+  .faq-item summary:hover .faq-icon {
+    color: var(--color-cognac);
+  }
+
+  /* Products menu. Grows down from its trigger; its contents follow a beat
+     later, one after another; the whole thing leaves faster than it came.
+     Hidden with visibility, never removed, so its links stay crawlable. */
+  .nav-panel {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px) scale(0.985);
+    transform-origin: 50% 0;
+    transition:
+      opacity var(--dur-exit-standard) var(--ease-standard),
+      transform var(--dur-exit-standard) var(--ease-standard),
+      visibility 0s linear var(--dur-exit-standard);
+  }
+  .nav-panel[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity var(--dur-quick) var(--ease-settle),
+      transform var(--dur-expressive) var(--ease-draw),
+      visibility 0s;
+  }
+
+  /* Staggered details inside an opening surface. Set --i on each item. */
+  .stagger-item {
+    opacity: 0;
+    transform: translateY(var(--rise-frame));
+    transition:
+      opacity var(--dur-exit-quick) var(--ease-standard),
+      transform var(--dur-exit-quick) var(--ease-standard);
+  }
+  [data-open="true"] .stagger-item {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-standard) var(--ease-settle),
+      transform var(--dur-expressive) var(--ease-draw);
+    transition-delay: calc(var(--detail-delay) + var(--i, 0) * var(--stagger));
+  }
+  .nav-panel {
+    --stagger: var(--stagger-detail);
+  }
+  .mobile-nav {
+    --stagger: var(--stagger-list);
+  }
+
+  /* Pointer-origin hover (wired by usePointerHover in lib/feel.ts): the fill
+     starts as a sliver under the cursor and opens to the whole row, then
+     fades out in place when the pointer leaves. Keyboard focus shows it too. */
+  .feel-row {
+    position: relative;
+    isolation: isolate;
+  }
+  .feel-fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--feel-fill, var(--color-paper));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .feel-row:focus-visible > .feel-fill {
+    opacity: 1;
   }
 }
 
@@ -552,7 +916,7 @@
 .blog-prose pre {
   background: var(--color-night);
   color: #ece5d6;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 1.3rem 1.5rem;
   overflow-x: auto;
   font-size: 0.92rem;
@@ -579,7 +943,7 @@
 .blog-prose .table-scroll {
   overflow-x: auto;
   border: 1px solid var(--color-line-strong);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--color-paper);
   -webkit-overflow-scrolling: touch;
 }
@@ -667,17 +1031,17 @@ html.js .reveal-blur:not(.is-in) {
 
 /* Fluid display type scale */
 .text-display-xl {
-  font-size: clamp(3rem, 8vw, 7.5rem);
+  font-size: var(--fs-display-xl);
   line-height: 0.96;
   letter-spacing: -0.025em;
 }
 .text-display-lg {
-  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-size: var(--fs-display-lg);
   line-height: 1.01;
   letter-spacing: -0.018em;
 }
 .text-display-md {
-  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  font-size: var(--fs-display-md);
   line-height: 1.06;
   letter-spacing: -0.012em;
 }
@@ -859,4 +1223,161 @@ html.js .reveal-blur:not(.is-in) {
 }
 @media (prefers-reduced-motion: reduce) {
   .tl-bar, .tl-pop { animation: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Image wipe. Photos open upward out of their frame as they scroll   */
+/*  in, scrubbed by the scroll itself (a CSS view timeline), so the    */
+/*  smooth scroll drives them. Without view timelines, or with         */
+/*  reduced motion, the image is simply there.                         */
+/* ------------------------------------------------------------------ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wipe {
+      animation: wipe-up both;
+      animation-timing-function: var(--ease-settle);
+      animation-timeline: view();
+      animation-range: entry 5% entry 95%;
+    }
+  }
+}
+@keyframes wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  The observatory: precision-instrument detail wherever the site     */
+/*  shows data. Engraved hairlines, a tick ruler that plots itself in, */
+/*  monospaced readings, and the dial (components/InstrumentDial.tsx). */
+/* ------------------------------------------------------------------ */
+
+.instrument-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* An engraved grid behind a data section, fading out toward its edges. */
+.instrument-field {
+  position: relative;
+  isolation: isolate;
+}
+.instrument-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(26 23 18 / 0.05) 0.5px, transparent 0.5px),
+    linear-gradient(to bottom, rgb(26 23 18 / 0.05) 0.5px, transparent 0.5px);
+  background-size: 56px 56px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 30%, transparent 80%);
+}
+
+/* A measuring scale: fine ticks every 8px, major ticks every 64px. It plots
+   itself in from the left, scrubbed by the scroll. */
+.tick-ruler {
+  height: 14px;
+  color: var(--color-line-strong);
+  background-image:
+    repeating-linear-gradient(to right, currentColor 0 0.5px, transparent 0.5px 64px),
+    repeating-linear-gradient(to right, currentColor 0 0.5px, transparent 0.5px 8px);
+  background-size: 100% 14px, 100% 6px;
+  background-position: left bottom, left bottom;
+  background-repeat: no-repeat;
+  border-bottom: 0.5px solid currentColor;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tick-ruler {
+      animation: plot-in both;
+      animation-timing-function: var(--ease-draw);
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+@keyframes plot-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The dial. Hairline ticks, a brass reading, a needle that swings up from
+   zero. Drawn on view; finished without JS. */
+.dial {
+  overflow: visible;
+  --dial-ink: var(--color-ink-45);
+  --dial-line: var(--color-line-strong);
+  --dial-brass: var(--color-brass-deep);
+}
+.dial-dark {
+  --dial-ink: rgb(247 243 234 / 0.55);
+  --dial-line: rgb(247 243 234 / 0.25);
+  --dial-brass: var(--color-brass-soft);
+}
+.dial-tick,
+.dial-tick-major {
+  stroke: var(--dial-line);
+  stroke-width: 1;
+  /* Engraved lines stay one pixel at any dial size. */
+  vector-effect: non-scaling-stroke;
+}
+.dial-tick-major {
+  stroke: var(--dial-ink);
+  stroke-width: 1.25;
+}
+.dial-num {
+  fill: var(--dial-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.dial-track {
+  fill: none;
+  stroke: var(--dial-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.dial-arc {
+  fill: none;
+  stroke: var(--dial-brass);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.6s var(--ease-draw) 0.15s;
+}
+.dial-needle {
+  transform-origin: 100px 100px;
+  transform: rotate(var(--a));
+  transition: transform 1.6s var(--ease-draw) 0.15s;
+}
+.dial-needle line {
+  stroke: var(--dial-brass);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.dial-pivot {
+  fill: var(--dial-brass);
+}
+html.js .dial:not(.is-in) .dial-arc {
+  stroke-dashoffset: 1;
+}
+html.js .dial:not(.is-in) .dial-needle {
+  transform: rotate(135deg);
 }

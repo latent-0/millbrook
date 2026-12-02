@@ -7,16 +7,18 @@ import {
   useRouterState,
 } from '@tanstack/react-router'
 
+import { ReactLenis } from 'lenis/react'
 import appCss from '../styles.css?url'
 import { Header, Footer } from '../components/site'
 import { NotFound } from '../components/NotFound'
 import { META_PIXEL_ID, metaTrack } from '../lib/track'
+import { useCursorLights } from '../lib/feel'
 
 const SITE = {
   name: 'Rothenhall Partners',
   url: 'https://www.rothenhall.com',
   description:
-    'Rothenhall Partners is a fractional operating partner for AI-era growth. We make your company the one AI assistants recommend, and run the go-to-market and revenue operations behind it, on our own platform.',
+    'Rothenhall Partners is a growth and operating firm. Seven Cores, Revenue, Growth, Visibility, AI, Product, Intelligence and Creative, run as one partnership for founders and the investors behind them.',
 }
 
 const orgSchema = {
@@ -27,14 +29,14 @@ const orgSchema = {
   alternateName: ['Rothenhall'],
   description: SITE.description,
   disambiguatingDescription:
-    'Rothenhall Partners is a fractional operating partner practice based in Bengaluru, India, with an office in Edinburgh, founded by Kunal Achintya Reddy. It runs AI visibility (AEO and GEO), go-to-market and revenue operations for companies worldwide, and builds Cailyx and Motion, the platform behind that work. It is distinct from any similarly named financial, capital, or investment firm, and from the historical place of the same name.',
+    'Rothenhall Partners is a growth and operating firm based in Bengaluru, India, with an office in Edinburgh, founded by Kunal Achintya Reddy. It is organised around seven Cores: Revenue, Growth, Visibility (SEO, GEO and AI search), AI, Product, Intelligence and Creative. It builds Cailyx and Motion, the platforms its teams work on. It is distinct from any similarly named financial, capital, or investment firm, and from the historical place of the same name.',
   url: SITE.url,
   logo: `${SITE.url}/brand/wordmark.png`,
   image: `${SITE.url}/og-image.jpg`,
   sameAs: ['https://www.linkedin.com/company/rothenhall/'],
   email: 'office@rothenhall.com',
   telephone: '+91-9398386765',
-  slogan: 'Be the company the AI recommends.',
+  slogan: 'Seven Cores. One accountable partner.',
   founder: { '@id': `${SITE.url}/#founder` },
   address: [
     {
@@ -179,7 +181,7 @@ export const Route = createRootRoute({
       },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..600;1,300..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..600;1,300..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Geist+Mono:wght@400;500&display=swap',
       },
     ],
   }),
@@ -188,6 +190,7 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  useCursorLights()
   return (
     <html lang="en">
       <head>
@@ -261,6 +264,23 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <noscript
           dangerouslySetInnerHTML={{
             __html: `<img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1" />`,
+          }}
+        />
+        {/* Smooth scroll. The page still scrolls natively (no wrapper, no
+            transform), Lenis only eases the wheel toward its target, so
+            sticky, scroll-linked motion and find-in-page all keep working.
+            Touch keeps the phone's own momentum. Reduced motion turns the
+            easing off (respectReducedMotion is on by default). */}
+        <ReactLenis
+          root
+          options={{
+            lerp: 0.09,
+            wheelMultiplier: 0.9,
+            smoothWheel: true,
+            syncTouch: false,
+            allowNestedScroll: true,
+            stopInertiaOnNavigate: true,
+            anchors: { offset: -88 },
           }}
         />
         <div className="flex min-h-screen flex-col">

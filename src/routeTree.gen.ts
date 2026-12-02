@@ -19,6 +19,7 @@ import { Route as CareersRouteImport } from './routes/careers'
 import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as ClaimDiagnosticRouteImport } from './routes/claim-diagnostic'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CoresRouteImport } from './routes/cores'
 import { Route as EngageRouteImport } from './routes/engage'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FoundersRouteImport } from './routes/founders'
@@ -85,6 +86,11 @@ const ClaimDiagnosticRoute = ClaimDiagnosticRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoresRoute = CoresRouteImport.update({
+  id: '/cores',
+  path: '/cores',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EngageRoute = EngageRouteImport.update({
@@ -184,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/case-studies': typeof CaseStudiesRoute
   '/claim-diagnostic': typeof ClaimDiagnosticRoute
   '/contact': typeof ContactRoute
+  '/cores': typeof CoresRoute
   '/engage': typeof EngageRoute
   '/faq': typeof FaqRoute
   '/founders': typeof FoundersRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/case-studies': typeof CaseStudiesRoute
   '/claim-diagnostic': typeof ClaimDiagnosticRoute
   '/contact': typeof ContactRoute
+  '/cores': typeof CoresRoute
   '/engage': typeof EngageRoute
   '/faq': typeof FaqRoute
   '/founders': typeof FoundersRoute
@@ -243,6 +251,7 @@ export interface FileRoutesById {
   '/case-studies': typeof CaseStudiesRoute
   '/claim-diagnostic': typeof ClaimDiagnosticRoute
   '/contact': typeof ContactRoute
+  '/cores': typeof CoresRoute
   '/engage': typeof EngageRoute
   '/faq': typeof FaqRoute
   '/founders': typeof FoundersRoute
@@ -274,6 +283,7 @@ export interface FileRouteTypes {
     | '/case-studies'
     | '/claim-diagnostic'
     | '/contact'
+    | '/cores'
     | '/engage'
     | '/faq'
     | '/founders'
@@ -303,6 +313,7 @@ export interface FileRouteTypes {
     | '/case-studies'
     | '/claim-diagnostic'
     | '/contact'
+    | '/cores'
     | '/engage'
     | '/faq'
     | '/founders'
@@ -332,6 +343,7 @@ export interface FileRouteTypes {
     | '/case-studies'
     | '/claim-diagnostic'
     | '/contact'
+    | '/cores'
     | '/engage'
     | '/faq'
     | '/founders'
@@ -362,6 +374,7 @@ export interface RootRouteChildren {
   CaseStudiesRoute: typeof CaseStudiesRoute
   ClaimDiagnosticRoute: typeof ClaimDiagnosticRoute
   ContactRoute: typeof ContactRoute
+  CoresRoute: typeof CoresRoute
   EngageRoute: typeof EngageRoute
   FaqRoute: typeof FaqRoute
   FoundersRoute: typeof FoundersRoute
@@ -451,6 +464,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cores': {
+      id: '/cores'
+      path: '/cores'
+      fullPath: '/cores'
+      preLoaderRoute: typeof CoresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/engage': {
@@ -586,6 +606,7 @@ const rootRouteChildren: RootRouteChildren = {
   CaseStudiesRoute: CaseStudiesRoute,
   ClaimDiagnosticRoute: ClaimDiagnosticRoute,
   ContactRoute: ContactRoute,
+  CoresRoute: CoresRoute,
   EngageRoute: EngageRoute,
   FaqRoute: FaqRoute,
   FoundersRoute: FoundersRoute,

@@ -58,7 +58,8 @@ export const COMPANY_SIZE_OPTIONS = [
   'More than 200 people',
 ] as const
 
-/** Monthly budget bands in USD, set around the monthly tiers on /pricing. */
+/** Budget bands. No longer asked on the contact form (the site publishes no
+    prices); kept so older submissions and the forms sheet still validate. */
 export const BUDGET_OPTIONS = [
   'Under $500',
   '$500 to $1,000',
@@ -109,8 +110,9 @@ function validate(data: unknown): InquiryInput {
   if (!(COMPANY_SIZE_OPTIONS as readonly string[]).includes(size)) {
     throw new Error('Please choose your company size.')
   }
-  if (!(BUDGET_OPTIONS as readonly string[]).includes(budget)) {
-    throw new Error('Please choose a monthly budget range.')
+  // Budget is optional: the contact form no longer asks for it.
+  if (budget && !(BUDGET_OPTIONS as readonly string[]).includes(budget)) {
+    throw new Error('Please choose a budget range.')
   }
   if (message.length < 10) {
     throw new Error('Please tell us a little more about what you need.')

@@ -101,7 +101,7 @@ const INK_TILE = 'radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.08), tr
 export function Tile({ children, ink, className = '', style }: { children: ReactNode; ink?: boolean; className?: string; style?: CSSProperties }) {
   return (
     <div
-      className={`relative rounded-[14px] p-4 ${className}`}
+      className={`relative rounded-2xl p-4 ${className}`}
       style={{
         background: ink ? INK_TILE : G.surface,
         color: ink ? '#f4f4f5' : G.ink,
@@ -853,7 +853,7 @@ export function HeroProduct() {
           <ProductFrame screen="dashboard" label="Cailyx project dashboard for a sample company, showing AI visibility, technical health, the Fix Plan, rivals and what needs attention." />
         </div>
       </div>
-      <p className="relative mt-3 text-center font-sans text-label text-canvas/40 sm:-mt-6">
+      <p className="relative mt-3 text-center font-sans text-label text-canvas/55 sm:-mt-6">
         The Cailyx client workspace, shown with a fictional sample company. Figures are illustrative.
       </p>
     </div>
@@ -937,7 +937,7 @@ export function ProductTour() {
                     <span className="eyebrow block" style={{ color: on ? 'var(--color-cognac)' : undefined }}>
                       {String(n + 1).padStart(2, '0')} · {t.kicker}
                     </span>
-                    <span className="mt-1 block font-display text-ink" style={{ fontSize: '1.15rem', lineHeight: 1.15 }}>
+                    <span className="mt-1 block font-display text-ink" style={{ fontSize: 'var(--text-title-sm)', lineHeight: 1.15 }}>
                       {t.title}
                     </span>
                     <span className="hidden overflow-hidden font-sans text-caption leading-relaxed text-ink-60 lg:block" style={{ maxHeight: on ? 120 : 0, opacity: on ? 1 : 0, marginTop: on ? 8 : 0, transition: 'all .35s ease' }}>
@@ -952,13 +952,13 @@ export function ProductTour() {
           <p className="mt-3 font-sans text-caption leading-relaxed text-ink-60 lg:hidden">{cur.body}</p>
         </div>
         <div className="min-w-0 lg:col-span-8" role="tabpanel" id="tour-panel" aria-labelledby={`tour-tab-${cur.key}`}>
-          <div className="rounded-[1.6rem] p-3 sm:p-5" style={{ background: '#1d1c1a', boxShadow: 'inset 0 0 0 1px var(--color-night-line)' }}>
+          <div className="rounded-3xl p-3 sm:p-5" style={{ background: '#1d1c1a', boxShadow: 'inset 0 0 0 1px var(--color-night-line)' }}>
             <ProductFrame screen={cur.key} label={`${cur.title}. ${cur.body}`} />
           </div>
           <ol className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {cur.notes.map((n, k) => (
               <li key={n} className="flex items-start gap-3 font-sans text-caption leading-snug text-ink-80">
-                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-cognac text-[0.68rem] font-semibold text-white">{k + 1}</span>
+                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-cognac text-micro font-semibold text-white">{k + 1}</span>
                 {n}
               </li>
             ))}

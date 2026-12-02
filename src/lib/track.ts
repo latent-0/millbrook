@@ -18,6 +18,7 @@ export type FunnelEvent =
   | 'checkout_start'
   | 'checkout_paid'
   | 'call_request'
+  | 'cta_cores'
 
 export function track(event: FunnelEvent, params: Record<string, string | number | boolean> = {}) {
   try {

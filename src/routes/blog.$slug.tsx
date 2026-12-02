@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { Container, Eyebrow } from '../components/site'
 import { seo, SITE } from '../lib/seo'
 import { getPublishedBlog } from '../server/blog/queries'
+import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/blog/$slug')({
   loader: async ({ params }) => {
@@ -133,7 +134,7 @@ function BlogPost() {
               </span>
             </div>
             <h1 className="text-display-lg mt-6 max-w-4xl">
-              {post.title}
+              <RiseText>{post.title}</RiseText>
             </h1>
             <p className="mt-6 max-w-2xl font-sans text-body-lg leading-relaxed text-ink-60">
               {post.excerpt}
@@ -167,7 +168,7 @@ function BlogPost() {
         {/* Cover */}
         {post.coverImage?.url && (
           <Container width="wide" className="pt-10 sm:pt-14">
-            <figure className="blog-cover group relative overflow-hidden rounded-[2.5rem] rounded-br-[5.5rem] shadow-[0_50px_100px_-60px_rgba(26,23,18,0.6)]">
+            <figure className="blog-cover group relative overflow-hidden rounded-3xl rounded-br-[5.5rem] shadow-[0_50px_100px_-60px_rgba(26,23,18,0.6)]">
               <img
                 src={post.coverImage.url}
                 alt={post.coverImage.alt || post.title}
@@ -215,7 +216,7 @@ function BlogPost() {
         <Container width="default" className="py-16 text-center sm:py-20">
           <Eyebrow className="justify-center inline-flex">Rothenhall Partners</Eyebrow>
           <h2 className="text-display-md mx-auto mt-6 max-w-2xl">
-            Be the company the AI recommends.
+            <RiseText>Be the company the AI recommends.</RiseText>
           </h2>
           <p className="mx-auto mt-5 max-w-lg font-sans text-body leading-relaxed text-ink-60">
             We own AEO, GTM, and RevOps as one accountable engine. See what that

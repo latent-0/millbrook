@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
+import { RiseText } from '../components/RiseText'
+import { FaqItem } from '../components/FaqItem'
 
 export const Route = createFileRoute('/faq')({
   head: () =>
@@ -37,6 +39,10 @@ const GROUPS: Group[] = [
         a: 'No. Classic SEO still helps, and the pages that rank often become the sources AI cites. But ranking is no longer enough. AEO adds the work of being the answer, not just a link in a list.',
       },
       {
+        q: 'Is llms.txt the fix?',
+        a: 'No. It is free to ship, so we ship it, but it does not decide whether an assistant names you.',
+      },
+      {
         q: 'Why doesn’t ChatGPT or Perplexity mention my company?',
         a: 'Usually because the model has little or conflicting information about you, few credible third-party citations, and content that is hard to quote. Cailyx diagnoses which of these is holding you back and fixes the ones that move citations.',
       },
@@ -46,8 +52,12 @@ const GROUPS: Group[] = [
     title: 'For founders',
     items: [
       {
-        q: 'How do I get my startup discovered when buyers ask AI?',
+        q: 'How do I get my firm named when a buyer asks an AI who to hire?',
         a: 'By building the entities, content and citations that answer engines trust. Cailyx finds what is missing, tells you what to fix first, and builds it, so the demand you create is actually found.',
+      },
+      {
+        q: 'We already have an SEO agency. Do we need you?',
+        a: 'Probably both. They own your site. We work on the pages models read about you and on the entity itself, and we brief them on any fix that belongs on your site.',
       },
       {
         q: 'I have no marketing team. Can Cailyx run this for us?',
@@ -75,8 +85,8 @@ const GROUPS: Group[] = [
         a: 'No. Trackers stop at the score and hand the work back to you. Cailyx closes the loop: it diagnoses the causes and builds the fixes, so the number actually moves.',
       },
       {
-        q: 'How do plans work?',
-        a: 'Start with a free AI Visibility Score, or go straight to an engagement. Choose a three, six or twelve month length, then curate the services you need from our catalogue, or enter your website and we suggest them. Longer engagements save more on monthly fees.',
+        q: 'How does an engagement begin?',
+        a: 'With a first read on the evidence: where you stand, who you compete with and where the largest gains are. From there we agree a mandate covering one Core or several, set out in a Statement of Work, with one partner accountable for the whole.',
       },
     ],
   },
@@ -85,19 +95,19 @@ const GROUPS: Group[] = [
     items: [
       {
         q: 'What do you actually deliver?',
-        a: 'A named set of documents and work for each stage: an onboarding brief, an AI visibility baseline, a site structure review with a tracked Fix Plan, a competitor analysis, positioning and ICP, a funnel plan, then weekly reports and a monthly review. Each has a written definition of done. The services page lists them.',
+        a: 'A named set of documents and work for each stage: an onboarding brief, an AI visibility baseline, a site structure review with a tracked Fix Plan, a competitor analysis, positioning and ICP, a funnel plan, then weekly reports and a monthly review. Each has a written definition of done. The Cores page sets out what each Core covers.',
       },
       {
-        q: 'Do we need to take everything?',
-        a: 'No. You build your engagement from the services you need, and some clients take a single project. Every company is different, so we adapt the deliverables to your business, industry and stage.',
+        q: 'Do we need to engage every Core?',
+        a: 'No. Many clients begin with one Core and add others as the work proves itself. Every company is different, so each mandate is shaped to your business, industry and stage.',
       },
       {
         q: 'What do you need from us?',
-        a: 'Facts about your business that only you hold: products, customers, pricing and proof, plus platform access given by permission. We research your market first, then ask only for what we cannot find, and we never ask for shared passwords.',
+        a: 'Facts about your business that only you hold: products, customers and proof, plus platform access given by permission. We research your market first, then ask only for what we cannot find, and we never ask for shared passwords.',
       },
       {
         q: 'What are the contract terms?',
-        a: 'A fixed engagement of three, six or twelve months, then 30 days written notice. Prices are starting points and the real price is agreed with you after a call. Once you agree a written proposal, the first month is paid to begin and the rest is invoiced monthly in advance, payable within 30 days. Project work is paid half to begin and half on delivery. Prices are in US dollars or euros and exclude VAT or GST, with one Master Services Agreement and a Statement of Work for each engagement. A data processing agreement is available under GDPR.',
+        a: 'Each mandate is set out in a Statement of Work under one Master Services Agreement, with its scope, term and commercial terms agreed with you directly. A data processing agreement is available under GDPR.',
       },
     ],
   },
@@ -143,7 +153,7 @@ function Faq() {
           <Reveal>
             <Eyebrow>Frequently asked</Eyebrow>
             <h1 className="text-display-lg mt-8 max-w-3xl">
-              AI visibility, answered plainly.
+              <RiseText>AI visibility, answered plainly.</RiseText>
             </h1>
             <p className="text-lead mt-8 max-w-2xl text-ink-60">
               What AEO and GEO are, why an AI might not mention you yet, and how
@@ -159,8 +169,8 @@ function Faq() {
             <div className="grid gap-10 md:grid-cols-12">
               <div className="md:col-span-4">
                 <Reveal>
-                  <h2 className="text-display-md" style={{ fontSize: 'clamp(1.5rem,2.4vw,2rem)' }}>
-                    {group.title}
+                  <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+                    <RiseText>{group.title}</RiseText>
                   </h2>
                 </Reveal>
               </div>
@@ -168,14 +178,7 @@ function Faq() {
                 <div className="divide-y divide-line border-y border-line">
                   {group.items.map((item, i) => (
                     <Reveal key={item.q} delay={i * 40}>
-                      <div className="py-6">
-                        <h3 className="font-display text-ink" style={{ fontSize: '1.3rem' }}>
-                          {item.q}
-                        </h3>
-                        <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
-                          {item.a}
-                        </p>
-                      </div>
+                      <FaqItem q={item.q} a={item.a} pad="py-6" open={i === 0} />
                     </Reveal>
                   ))}
                 </div>
@@ -189,7 +192,7 @@ function Faq() {
         <Container className="py-24 sm:py-32 text-center">
           <Reveal>
             <h2 className="text-display-md mx-auto max-w-2xl text-canvas">
-              Still deciding where you stand in the answers?
+              <RiseText>Still deciding where you stand in the answers?</RiseText>
             </h2>
             <div className="mt-9 flex justify-center">
               <Link to="/contact" className="btn btn-light">

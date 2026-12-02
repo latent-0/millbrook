@@ -2,6 +2,8 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { FoundersPhoto } from '../components/FoundersPhoto'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
+import { CORES } from '../lib/cores'
+import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/about')({
   head: () => ({
@@ -9,7 +11,7 @@ export const Route = createFileRoute('/about')({
       path: '/about',
       title: 'About · The Founders and the Operating Model · Rothenhall Partners',
       description:
-        'Rothenhall Partners is an India-first fractional operating partner for the AI era, run by its four founders: Kunal Achintya Reddy (CEO), Lokesh Yarramallu (COO and CPO), Madan Gopal (CTO) and Nitish Reddy Yatham (CFO).',
+        'Rothenhall Partners is an India-first growth and operating firm, organised around seven Cores and run by its four founders: Kunal Achintya Reddy (CEO), Lokesh Yarramallu (COO and CPO), Madan Gopal (CTO) and Nitish Reddy Yatham (CFO).',
     }),
     scripts: PEOPLE.filter((p) => p.schema).map((p) => ({
       type: 'application/ld+json',
@@ -28,63 +30,25 @@ export const Route = createFileRoute('/about')({
   component: About,
 })
 
-const DISCIPLINES = [
-  {
-    n: '01',
-    tag: 'AEO · GEO',
-    title: 'AI Visibility',
-    lead: 'Making you the company answer engines name and cite.',
-    points: [
-      'Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) built on how ChatGPT, Perplexity, and Google AI Overviews actually select and cite sources.',
-      'Entity and content architecture: the structured, quotable, well-attributed material that models pull into answers.',
-      'Citation tracking that shows where and how you appear across engines over time, not vanity keyword ranks.',
-    ],
-  },
-  {
-    n: '02',
-    tag: 'GTM Operations',
-    title: 'Go-to-Market',
-    lead: 'A sharp story and the cadence to run it.',
-    points: [
-      'Positioning and messaging that give the market a clear reason to choose you, and give answer engines something specific to cite.',
-      'Launch planning and execution, coordinated across channels rather than scattered across vendors.',
-      'A GTM operating rhythm the team can actually sustain after the sprint ends.',
-    ],
-  },
-  {
-    n: '03',
-    tag: 'RevOps',
-    title: 'Revenue Operations',
-    lead: 'The plumbing that makes growth measurable.',
-    points: [
-      'CRM configured to reflect how you actually sell: clean stages, clean data, no guesswork.',
-      'Attribution that connects demand back to source, including AI-driven discovery, so spend is defensible.',
-      'Reporting a founder or a fund can read in a glance and trust.',
-    ],
-  },
-  {
-    n: '04',
-    tag: 'Acquisition & Conversion',
-    title: 'Growth Operating',
-    lead: 'The engine that turns visibility into revenue.',
-    points: [
-      'The running acquisition and conversion work, owned, iterated, and reported week over week.',
-      'Experiments prioritized by expected impact, not by what is easy to ship.',
-      'A conversion path that compounds: every improvement makes the next one worth more.',
-    ],
-  },
-]
+/* The model: the seven Rothenhall Cores, in the same words as /cores. */
+const DISCIPLINES = CORES.map((c) => ({
+  n: c.n,
+  tag: c.scope,
+  title: c.name,
+  lead: c.headline,
+  points: c.capabilities,
+}))
 
 const STEPS = [
   {
     n: 'I',
     title: 'Diagnose',
-    body: 'A full read of where you stand across AI visibility, GTM, and RevOps, and where revenue is leaking between them.',
+    body: 'A full read of where you stand across the Cores that matter to you, and where growth is leaking between them.',
   },
   {
     n: 'II',
     title: 'Build',
-    body: 'Fix the infrastructure and ship the visibility work, in the sequence that produces measurable movement fastest.',
+    body: 'Fix the foundations and ship the first work, in the sequence that produces measurable movement fastest.',
   },
   {
     n: 'III',
@@ -123,16 +87,16 @@ const PRINCIPLES = [
 
 const FOR = [
   {
-    k: 'Early-stage startups',
-    v: 'That need a defined, senior push: real momentum without the cost or risk of a full-time hire.',
+    k: 'Consulting, advisory and AI-services firms',
+    v: 'Founder-led, 5 to 80 people, winning work by referral, whose buyers now ask an AI who to hire before they call anyone.',
   },
   {
-    k: 'Growing, founder-led companies',
-    v: 'Lean by design, with no in-house marketing or RevOps depth, that need an operator to own growth.',
+    k: 'B2B software companies, Series A to B',
+    v: 'A growth lead who knows SEO and now has to report AI visibility as a rate, with a partner who does the work.',
   },
   {
     k: 'Funds and portfolios',
-    v: 'Taken on request: one operating standard applied across a portfolio, backed by playbooks proven inside it.',
+    v: 'On request, and only with documented before and after results from comparable companies to show you first.',
   },
 ]
 
@@ -286,7 +250,7 @@ function PersonRow({ p, flip, index }: { p: Person; flip: boolean; index: number
               width={800}
               height={1000}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-center grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03] motion-reduce:transition-none"
+              className="wipe absolute inset-0 h-full w-full object-cover object-center grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03] motion-reduce:transition-none"
             />
           </div>
         </Reveal>
@@ -334,17 +298,17 @@ function About() {
               <Reveal>
                 <Eyebrow>About &amp; approach</Eyebrow>
                 <h1 className="text-display-lg mt-8">
-                  Built for the bottleneck the AI boom created.
+                  <RiseText>A firm built for how companies grow now.</RiseText>
                 </h1>
               </Reveal>
             </div>
             <div className="md:col-span-6 md:col-start-7 flex items-end">
               <Reveal delay={100}>
                 <p className="text-lead text-ink-80 dropcap">
-                  The technology that changed how buyers discover companies did
-                  not hand those companies a way to be found. That gap, between a
-                  new front page made of AI answers and the lean teams with no
-                  strategy for appearing in them, is the reason Rothenhall exists.
+                  Growth used to run in sequence: build, then sell, then market.
+                  It now runs on seven fronts at once, and most founders are left
+                  to coordinate them alone. Rothenhall exists to take that work on
+                  as one firm, with one partner accountable for the whole.
                 </p>
               </Reveal>
             </div>
@@ -362,7 +326,7 @@ function About() {
               <figcaption className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p id="founders-photo" className="eyebrow eyebrow-light">The founders</p>
-                  <p className="mt-3 font-display text-canvas" style={{ fontSize: 'clamp(1.5rem,2.6vw,2.1rem)', lineHeight: 1.15 }}>
+                  <p className="mt-3 font-display text-canvas" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.15 }}>
                     Four founders, each accountable for a part of the company.
                   </p>
                 </div>
@@ -380,13 +344,12 @@ function About() {
             <Reveal>
               <Eyebrow>The model</Eyebrow>
               <h2 className="text-display-md mt-6">
-                Four disciplines. One operator. A single accountable engine.
+                <RiseText>Seven Cores. One accountable partner.</RiseText>
               </h2>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
-                Most companies buy these separately and hope they add up.
-                Rothenhall runs them as one system, because AI visibility without
-                RevOps is unmeasurable, and RevOps without a growth engine has
-                nothing to measure.
+                Most companies assemble these one hire and one outside firm at a
+                time, and hope they add up. Rothenhall runs them as one firm,
+                because each Core is stronger when the others are moving with it.
               </p>
             </Reveal>
           </div>
@@ -427,9 +390,9 @@ function About() {
         <Container className="py-24 sm:py-32">
           <div className="max-w-3xl">
             <Reveal>
-              <Eyebrow>How an engagement runs</Eyebrow>
+              <Eyebrow>How a mandate runs</Eyebrow>
               <h2 className="text-display-lg mt-6">
-                Diagnose, build, operate, compound.
+                <RiseText>Diagnose, build, operate, compound.</RiseText>
               </h2>
             </Reveal>
           </div>
@@ -438,7 +401,7 @@ function About() {
               <Reveal key={s.n} delay={i * 70} className="bg-canvas">
                 <div className="h-full p-8">
                   <span className="font-display text-3xl text-brass">{s.n}</span>
-                  <h3 className="mt-5 font-display" style={{ fontSize: '1.5rem' }}>
+                  <h3 className="mt-5 font-display" style={{ fontSize: 'var(--text-title)' }}>
                     {s.title}
                   </h3>
                   <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
@@ -459,7 +422,7 @@ function About() {
               <Reveal>
                 <Eyebrow>Where Rothenhall fits</Eyebrow>
                 <h2 className="text-display-md mt-6">
-                  The specialists do one thing. We own how they add up.
+                  <RiseText>The specialists do one thing. We own how they add up.</RiseText>
                 </h2>
                 <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
                   There are excellent point solutions in the market. What none of
@@ -513,7 +476,7 @@ function About() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>Operating principles</Eyebrow>
-              <h2 className="text-display-lg mt-6">How Rothenhall works.</h2>
+              <h2 className="text-display-lg mt-6"><RiseText>How Rothenhall works.</RiseText></h2>
             </Reveal>
           </div>
           <div className="mt-16 grid items-stretch gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
@@ -521,7 +484,7 @@ function About() {
               <Reveal key={p.n} delay={i * 70} className="bg-canvas">
                 <div className="h-full p-8 sm:p-10">
                   <span className="font-display text-3xl text-brass">{p.n}</span>
-                  <h3 className="mt-5 font-display" style={{ fontSize: '1.6rem' }}>
+                  <h3 className="mt-5 font-display" style={{ fontSize: 'var(--text-subhead)' }}>
                     {p.title}
                   </h3>
                   <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
@@ -542,7 +505,7 @@ function About() {
               <Reveal>
                 <Eyebrow>Who it’s for</Eyebrow>
                 <h2 className="text-display-md mt-6">
-                  Lean teams that still have to win.
+                  <RiseText>Lean teams that still have to win.</RiseText>
                 </h2>
               </Reveal>
             </div>
@@ -570,7 +533,7 @@ function About() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>The team</Eyebrow>
-              <h2 className="text-display-md mt-6">Four founders, one standard.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>Four founders, one standard.</RiseText></h2>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
                 Rothenhall is run by its four founders. Each owns a part of the
                 company, so there is always one person accountable for it, and
@@ -595,7 +558,7 @@ function About() {
               <Reveal>
                 <Eyebrow className="eyebrow-light">The compounding library</Eyebrow>
                 <h2 className="text-display-md mt-6 text-canvas">
-                  The closest thing to intellectual property this work can have.
+                  <RiseText>The closest thing to intellectual property this work can have.</RiseText>
                 </h2>
               </Reveal>
             </div>
@@ -624,7 +587,7 @@ function About() {
       <section className="border-t border-line">
         <Container width="narrow" className="py-24 sm:py-32 text-center">
           <Reveal>
-            <h2 className="text-display-md">If the gap is yours, let’s close it.</h2>
+            <h2 className="text-display-md"><RiseText>If the gap is yours, let’s close it.</RiseText></h2>
             <p className="mx-auto mt-6 max-w-xl font-sans text-body leading-relaxed text-ink-60">
               See where you stand across the stack. We run the diagnostic and hand
               you the number, the reasons, and the sequence to move it.

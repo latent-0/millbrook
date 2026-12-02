@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo, SITE } from '../lib/seo'
+import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/aeo-vs-seo')({
   head: () =>
@@ -112,7 +113,7 @@ function AeoVsSeo() {
           <Reveal>
             <Eyebrow>Guide</Eyebrow>
             <h1 className="text-display-lg mt-8">
-              AEO vs SEO: what’s the difference, and do you need both?
+              <RiseText>AEO vs SEO: what’s the difference, and do you need both?</RiseText>
             </h1>
           </Reveal>
           <Reveal delay={100}>
@@ -120,7 +121,7 @@ function AeoVsSeo() {
               <p className="eyebrow">
                 Short answer
               </p>
-              <p className="mt-3 font-display text-ink" style={{ fontSize: 'clamp(1.15rem,1.8vw,1.5rem)', lineHeight: 1.4 }}>
+              <p className="mt-3 font-display text-ink" style={{ fontSize: 'var(--text-title)', lineHeight: 1.4 }}>
                 AEO (Answer Engine Optimization) is the work of being named and
                 cited inside AI-generated answers from ChatGPT, Perplexity, and
                 Google AI Overviews. SEO (Search Engine Optimization) is the work
@@ -137,8 +138,8 @@ function AeoVsSeo() {
           <article className="space-y-12">
             <Reveal>
               <div>
-                <h2 className="text-display-md" style={{ fontSize: 'clamp(1.5rem,2.4vw,2rem)' }}>
-                  The difference at a glance
+                <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+                  <RiseText>The difference at a glance</RiseText>
                 </h2>
                 <div className="mt-6 overflow-x-auto rounded-xl border border-line">
                   <table className="w-full border-collapse text-left font-sans text-body">
@@ -180,8 +181,8 @@ function AeoVsSeo() {
 
             <Reveal>
               <div>
-                <h2 className="text-display-md" style={{ fontSize: 'clamp(1.4rem,2.2vw,1.9rem)' }}>
-                  Glossary: AEO, GEO, AI SEO, LLM SEO
+                <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+                  <RiseText>Glossary: AEO, GEO, AI SEO, LLM SEO</RiseText>
                 </h2>
                 <p className="mt-4 font-sans text-body leading-relaxed text-ink-60">
                   These terms get used loosely and interchangeably across the
@@ -191,7 +192,7 @@ function AeoVsSeo() {
                 <dl className="mt-6 space-y-5">
                   {GLOSSARY.map((g) => (
                     <div key={g.term}>
-                      <dt className="font-display text-ink" style={{ fontSize: '1.1rem' }}>
+                      <dt className="font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>
                         {g.term}
                       </dt>
                       <dd className="mt-1 font-sans text-body leading-relaxed text-ink-60">
@@ -220,8 +221,8 @@ function AeoVsSeo() {
 
             <Reveal>
               <div>
-                <h2 className="text-display-md" style={{ fontSize: 'clamp(1.4rem,2.2vw,1.9rem)' }}>
-                  How to measure AEO progress
+                <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+                  <RiseText>How to measure AEO progress</RiseText>
                 </h2>
                 <p className="mt-4 font-sans text-body leading-relaxed text-ink-60">
                   Unlike SEO, there is no standard rank tracker for AI answers.
@@ -272,14 +273,14 @@ function AeoVsSeo() {
       <section className="border-t border-line">
         <Container width="narrow" className="py-16 sm:py-20">
           <Reveal>
-            <h2 className="text-display-md" style={{ fontSize: 'clamp(1.5rem,2.4vw,2rem)' }}>
-              FAQ
+            <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+              <RiseText>FAQ</RiseText>
             </h2>
             <div className="mt-8 divide-y divide-line border-y border-line">
               {FAQ_ITEMS.map((item, i) => (
                 <Reveal key={item.q} delay={i * 30}>
                   <div className="py-6">
-                    <h3 className="font-display text-ink" style={{ fontSize: '1.2rem' }}>
+                    <h3 className="font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>
                       {item.q}
                     </h3>
                     <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
@@ -299,8 +300,8 @@ function AeoVsSeo() {
             <p className="eyebrow eyebrow-light">
               One accountable owner
             </p>
-            <h2 className="text-display-md mt-5 text-canvas" style={{ fontSize: 'clamp(1.6rem,3vw,2.4rem)' }}>
-              Rothenhall runs AEO, GEO, GTM, and RevOps as one engine.
+            <h2 className="text-display-md mt-5 text-canvas" style={{ fontSize: 'var(--fs-display-md)' }}>
+              <RiseText>Rothenhall runs AEO, GEO, GTM, and RevOps as one engine.</RiseText>
             </h2>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link to="/contact" className="btn btn-light">Start a conversation</Link>
@@ -321,8 +322,8 @@ function GuideBlock({ title, children }: { title: string; children: React.ReactN
   return (
     <Reveal>
       <div>
-        <h2 className="text-display-md" style={{ fontSize: 'clamp(1.4rem,2.2vw,1.9rem)' }}>
-          {title}
+        <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+          <RiseText>{title}</RiseText>
         </h2>
         <p className="mt-4 font-sans text-body leading-relaxed text-ink-60">
           {children}

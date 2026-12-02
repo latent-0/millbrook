@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
+import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/terms')({
   head: () =>
@@ -8,7 +9,7 @@ export const Route = createFileRoute('/terms')({
       path: '/terms',
       title: 'Terms and Conditions · Rothenhall Partners',
       description:
-        'The terms for working with Rothenhall Partners: engagements and Statements of Work, fees and tax, the Founding Partner Programme, data protection and liability, plus the terms for the free diagnostic.',
+        'The terms for working with Rothenhall Partners: mandates and Statements of Work, invoicing and tax, case studies, data protection and liability, plus the terms for the free diagnostic.',
     }),
   component: Terms,
 })
@@ -21,32 +22,32 @@ const mail = (
   </a>
 )
 
-/* Part A: the commercial terms for paid engagements. The pricing page shows
-   the same terms in plain words; keep the two in step. */
+/* Part A: the terms for paid mandates. Fees are never published on the site:
+   they are agreed with each client and written into the Statement of Work. */
 const SERVICES: Section[] = [
   {
     h: '1. What these terms cover',
-    body: 'These terms apply when you buy an engagement of three, six or twelve months, or a one-off project, from Rothenhall Partners. They sit alongside a Master Services Agreement and a Statement of Work for each engagement. If a Statement of Work says something different, the Statement of Work applies to that engagement.',
+    body: 'These terms apply when you engage Rothenhall Partners on a mandate covering one or more of the Rothenhall Cores. They sit alongside a Master Services Agreement and a Statement of Work for each mandate. If a Statement of Work says something different, the Statement of Work applies to that mandate.',
   },
   {
-    h: '2. Engagements and Statements of Work',
-    body: 'Each engagement is set out in a Statement of Work that names the engagement length, the services, the deliverables, who owns each action, the start date and the fees. Anything outside it is a change request, which we quote before any work starts.',
+    h: '2. Mandates and Statements of Work',
+    body: 'Each mandate is set out in a Statement of Work that names the Cores engaged, the scope, the outputs, who owns each action, the term, the start date and the fees. Anything outside it is a change request, which we agree with you in writing before any work starts.',
   },
   {
-    h: '3. Engagement lengths',
-    body: 'An engagement runs for three, six or twelve months, chosen when you confirm it. The length sets the discount on every monthly fee: 10% for three months, 15% for six months and 25% for twelve months. The monthly fee is fixed for the whole term. After the term, either of us can end the engagement or change the services at the end of any month with 30 days written notice.',
+    h: '3. Term and notice',
+    body: 'A mandate runs for the term set out in its Statement of Work. After that term, either of us can end the mandate or change its scope at the end of any month with 30 days written notice.',
   },
   {
-    h: '4. Services, projects and payment',
-    body: 'You build an engagement from the services in our catalogue, each with a starting price; the final price is agreed with you and written into your proposal. Monthly services recur for the whole term. One-off projects are paid once, with half due to begin and half on delivery, and are not discounted. Once you agree the proposal, you pay the first month of your monthly services plus the deposit on any projects, and we invoice the remaining months monthly in advance. Paid media spend, where it applies, is billed at cost and separately.',
+    h: '4. Commercial terms',
+    body: 'Fees and the payment schedule are agreed with you directly and written into your Statement of Work. Third-party costs, such as paid media spend, are billed at cost and separately where they apply.',
   },
   {
-    h: '5. The Founding Partner Programme',
-    body: 'Founding Partners receive 30% off their monthly fees for the first three months of an engagement, in place of the engagement-length discount for that period. One-off items are not discounted. In return, Rothenhall may document the work as a before-and-after case study with a testimonial from you. We will show you the case study and the testimonial before they are published, and we will not name you or your figures without your written approval. Places are limited and we may close the programme at any time for new clients.',
+    h: '5. Case studies',
+    body: 'Where agreed in a Statement of Work, Rothenhall may document the work as a before-and-after case study with a testimonial from you. We will show you the case study and the testimonial before they are published, and we will not name you or your figures without your written approval.',
   },
   {
-    h: '6. Fees, invoicing and tax',
-    body: 'Fees are set in US dollars, or in euros for customers in Europe, and are stated in your Statement of Work. We invoice monthly in advance and payment is due within 30 days. Prices exclude VAT, GST and any sales or use tax, which we add where the law requires it. Where the EU reverse-charge applies to a cross-border business customer, we invoice accordingly. If an invoice is paid late we may charge interest as the applicable law allows. We review prices once a year and give 30 days notice of any change.',
+    h: '6. Invoicing and tax',
+    body: 'We invoice as set out in your Statement of Work, and payment is due within 30 days of an invoice unless it says otherwise. Fees exclude VAT, GST and any sales or use tax, which we add where the law requires it. Where the EU reverse-charge applies to a cross-border business customer, we invoice accordingly. If an invoice is paid late we may charge interest as the applicable law allows.',
   },
   {
     h: '7. Your responsibilities',
@@ -137,22 +138,18 @@ function Terms() {
         <Container width="narrow" className="pt-20 pb-16 sm:pt-28 sm:pb-20">
           <Reveal>
             <Eyebrow>Terms</Eyebrow>
-            <h1 className="text-display-lg mt-8">Terms and Conditions</h1>
+            <h1 className="text-display-lg mt-8"><RiseText>Terms and Conditions</RiseText></h1>
             <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
-              How we work together, in two parts: the terms for paid engagements,
-              and the terms for the free diagnostic. The pricing page shows the
-              same commercial terms in plain words.
+              How we work together, in two parts: the terms for paid mandates,
+              and the terms for the free diagnostic.
             </p>
             <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-sans text-caption">
               <a href="#services" className="link-line text-ink-80">
-                Part A. Paid engagements
+                Part A. Paid mandates
               </a>
               <a href="#diagnostic" className="link-line text-ink-80">
                 Part B. The free diagnostic
               </a>
-              <Link to="/pricing" className="link-line text-ink-80">
-                Pricing
-              </Link>
             </p>
           </Reveal>
         </Container>
@@ -162,7 +159,7 @@ function Terms() {
         <Container width="narrow" className="pt-16 sm:pt-20">
           <Reveal>
             <Eyebrow>Part A</Eyebrow>
-            <h2 className="text-display-md mt-6">Paid engagements</h2>
+            <h2 className="text-display-md mt-6"><RiseText>Paid mandates</RiseText></h2>
           </Reveal>
           <div className="mt-8">
             <SectionList items={SERVICES} />
@@ -174,22 +171,22 @@ function Terms() {
         <Container width="narrow" className="py-16 sm:py-20">
           <Reveal>
             <Eyebrow>Part B</Eyebrow>
-            <h2 className="text-display-md mt-6">The free diagnostic</h2>
+            <h2 className="text-display-md mt-6"><RiseText>The free diagnostic</RiseText></h2>
           </Reveal>
           <div className="mt-8">
             <SectionList items={DIAGNOSTIC} />
           </div>
 
           <p className="mt-10 font-sans text-caption text-ink-45">
-            Last updated 11 October 2026. Questions? Email {mail}.
+            Last updated 3 December 2026. Questions? Email {mail}.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
             <Link to="/claim-diagnostic" className="link-line font-sans text-body">
               ← Back to the diagnostic
             </Link>
-            <Link to="/pricing" className="link-line font-sans text-body">
-              See pricing →
+            <Link to="/cores" className="link-line font-sans text-body">
+              The Cores →
             </Link>
           </div>
         </Container>

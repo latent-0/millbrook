@@ -273,10 +273,10 @@ function ClaimForm() {
   if (status === 'success') {
     return (
       <div
-        className="flex min-h-[24rem] flex-col justify-center rounded-[1.75rem] border border-line p-8 sm:p-10"
+        className="flex min-h-[24rem] flex-col justify-center rounded-3xl border border-line p-8 sm:p-10"
         style={cardBg}
       >
-        <p className="font-display text-ink" style={{ fontSize: '2rem', lineHeight: 1.1 }}>
+        <p className="font-display text-ink" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.1 }}>
           Your diagnostic is claimed.
         </p>
         <p className="mt-4 max-w-sm font-sans text-body leading-relaxed text-ink-60">
@@ -291,7 +291,7 @@ function ClaimForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="group relative overflow-hidden rounded-[1.75rem] p-7 transition-shadow duration-500 hover:shadow-[0_40px_90px_-46px_rgba(120,60,25,0.5)] sm:p-9"
+      className="group relative overflow-hidden rounded-3xl p-7 transition-shadow duration-500 hover:shadow-[0_40px_90px_-46px_rgba(120,60,25,0.5)] sm:p-9"
       style={cardBg}
     >
       {/* glass specular highlight, top-left */}

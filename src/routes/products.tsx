@@ -3,6 +3,7 @@ import { Container, Eyebrow, Reveal, StatusBadge } from '../components/site'
 import { Glyph } from '../components/ProductVisuals'
 import { PRODUCTS } from '../lib/products'
 import { seo, SITE } from '../lib/seo'
+import { RiseText } from '../components/RiseText'
 
 const platform = PRODUCTS.filter((p) => p.group === 'platform')
 const tools = PRODUCTS.filter((p) => p.group === 'tool')
@@ -55,8 +56,8 @@ function Products() {
               <Reveal>
                 <Eyebrow>Products</Eyebrow>
                 <h1 className="text-display-lg mt-8 max-w-3xl">
-                  The platform behind the work,{' '}
-                  <span style={{ color: 'var(--color-cognac)' }}>and two tools.</span>
+                  <RiseText>The platform behind the work,{' '}
+                  <span style={{ color: 'var(--color-cognac)' }}>and two tools.</span></RiseText>
                 </h1>
               </Reveal>
             </div>
@@ -76,7 +77,7 @@ function Products() {
         <Container className="py-20 sm:py-24">
           <Reveal>
             <Eyebrow>The platform</Eyebrow>
-            <h2 className="text-display-md mt-6 max-w-2xl">Built for our own engagements first.</h2>
+            <h2 className="text-display-md mt-6 max-w-2xl"><RiseText>Built for our own engagements first.</RiseText></h2>
           </Reveal>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {platform.map((p, i) => (
@@ -86,7 +87,7 @@ function Products() {
                     <Glyph k={p.key} size={56} />
                     <StatusBadge p={p} dark />
                   </div>
-                  <h3 className="mt-6 font-display text-canvas" style={{ fontSize: '2rem', lineHeight: 1.05 }}>
+                  <h3 className="mt-6 font-display text-canvas" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.05 }}>
                     {p.name}
                   </h3>
                   <p className="mt-3 font-sans text-body leading-relaxed text-canvas/70">{p.line}</p>
@@ -116,7 +117,7 @@ function Products() {
         <Container className="py-20 sm:py-24">
           <Reveal>
             <Eyebrow>Tools</Eyebrow>
-            <h2 className="text-display-md mt-6 max-w-2xl">Two small tools, open to anyone.</h2>
+            <h2 className="text-display-md mt-6 max-w-2xl"><RiseText>Two small tools, open to anyone.</RiseText></h2>
             <p className="text-lead mt-5 max-w-2xl text-ink-60">No account and no card. They exist to be useful, and to show how we think.</p>
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
@@ -130,7 +131,7 @@ function Products() {
                     <Glyph k={p.key} size={52} />
                     <StatusBadge p={p} />
                   </div>
-                  <h3 className="mt-6 font-display text-ink" style={{ fontSize: '1.7rem', lineHeight: 1.05 }}>
+                  <h3 className="mt-6 font-display text-ink" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.05 }}>
                     {p.name}
                   </h3>
                   <p className="mt-2 font-sans text-caption text-ink-45">{p.short}</p>
@@ -149,19 +150,19 @@ function Products() {
         <Container width="narrow" className="py-24 text-center sm:py-28">
           <Reveal>
             <Eyebrow className="eyebrow-light inline-flex justify-center">How it fits together</Eyebrow>
-            <h2 className="mt-8 font-display text-canvas" style={{ fontSize: 'clamp(1.9rem,4vw,2.8rem)', lineHeight: 1.1, fontWeight: 300 }}>
-              You buy the work. The platform is how we do it.
+            <h2 className="mt-8 font-display text-canvas" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1.1, fontWeight: 300 }}>
+              Clients engage the firm. The platforms are how we work.
             </h2>
             <p className="mx-auto mt-6 max-w-xl font-sans text-body leading-relaxed text-canvas/70">
-              Every engagement runs on Cailyx. Choose your length and curate
-              the services you need.
+              Our products were built inside Rothenhall for the Cores that use
+              them. Every mandate draws on them.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
-              <Link to="/pricing" className="btn btn-light">
-                See pricing
+              <Link to="/cores" className="btn btn-light">
+                The Cores
               </Link>
-              <Link to="/services" className="btn btn-ghost-light">
-                How we work
+              <Link to="/contact" className="btn btn-ghost-light">
+                Discuss a mandate
               </Link>
             </div>
           </Reveal>

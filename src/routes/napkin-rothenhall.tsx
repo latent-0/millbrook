@@ -391,7 +391,7 @@ function DimBar({ label, q, value, weight }: { label: string; q: string; value: 
         </div>
       </div>
       <div className="sm:col-span-2">
-        <span className="font-display tabular-nums text-ink" style={{ fontSize: '1.15rem' }}>{value}</span>
+        <span className="font-display tabular-nums text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>{value}</span>
         <span className="font-sans text-label text-ink-45"> / 100</span>
       </div>
     </div>
@@ -421,7 +421,7 @@ function Report({ a }: { a: Agency }) {
       <div className="grid gap-8 md:grid-cols-12 md:items-center">
         <div className="md:col-span-7">
           <Eyebrow>{a.region}</Eyebrow>
-          <h2 className="mt-3 font-display text-ink" style={{ fontSize: 'clamp(1.7rem,3.2vw,2.5rem)', lineHeight: 1.08 }}>
+          <h2 className="mt-3 font-display text-ink" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1.08 }}>
             {a.verdict}
           </h2>
           <p className="mt-4 max-w-xl font-sans text-body leading-relaxed text-ink-60">{a.sub}</p>
@@ -478,8 +478,8 @@ function Report({ a }: { a: Agency }) {
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {a.findings.map((f, i) => (
             <div key={i} className="flex h-full flex-col rounded-2xl border border-line bg-paper p-6">
-              <span className="font-display text-brass" style={{ fontSize: '1.5rem', lineHeight: 1 }}>{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="mt-3 font-display text-ink" style={{ fontSize: '1.15rem', lineHeight: 1.2 }}>{f.title}</h3>
+              <span className="font-display text-brass" style={{ fontSize: 'var(--text-title)', lineHeight: 1 }}>{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="mt-3 font-display text-ink" style={{ fontSize: 'var(--text-title-sm)', lineHeight: 1.2 }}>{f.title}</h3>
               <p className="mt-2 font-sans text-caption leading-relaxed text-ink-60">{f.detail}</p>
               <div className="mt-auto pt-4">
                 <p className="font-sans text-label uppercase tracking-[0.16em] text-cognac-deep">What it costs</p>
@@ -501,10 +501,10 @@ function Report({ a }: { a: Agency }) {
               style={{ borderTop: i === 0 ? 'none' : '1px solid var(--color-line)' }}
             >
               <div className="sm:col-span-1">
-                <span className="font-display text-brass" style={{ fontSize: '1.3rem' }}>{i + 1}</span>
+                <span className="font-display text-brass" style={{ fontSize: 'var(--text-title)' }}>{i + 1}</span>
               </div>
               <div className="sm:col-span-7">
-                <h3 className="font-display text-ink" style={{ fontSize: '1.12rem' }}>{fx.action}</h3>
+                <h3 className="font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>{fx.action}</h3>
                 <p className="mt-1 font-sans text-caption leading-relaxed text-ink-60">{fx.detail}</p>
               </div>
               <div className="sm:col-span-4 flex gap-2 sm:justify-end">
@@ -567,7 +567,7 @@ function Overview({ onPick }: { onPick: (slug: string) => void }) {
     <div>
       <div className="grid gap-8 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">
-          <h2 className="font-display text-ink" style={{ fontSize: 'clamp(1.7rem,3.2vw,2.4rem)' }}>
+          <h2 className="font-display text-ink" style={{ fontSize: 'var(--fs-display-md)' }}>
             Seven agencies, one measure.
           </h2>
           <p className="mt-4 max-w-2xl font-sans text-body leading-relaxed text-ink-60">
@@ -580,7 +580,7 @@ function Overview({ onPick }: { onPick: (slug: string) => void }) {
         </div>
         <div className="md:col-span-4">
           <div className="rounded-2xl border border-line bg-paper p-6">
-            <p className="font-display text-brass-deep" style={{ fontSize: '2.6rem', lineHeight: 1 }}>0 / 7</p>
+            <p className="font-display text-brass-deep" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1 }}>0 / 7</p>
             <p className="mt-2 font-sans text-caption leading-relaxed text-ink-60">
               named in the six Dublin agency lists AI assistants cite for that query.
             </p>
@@ -599,8 +599,8 @@ function Overview({ onPick }: { onPick: (slug: string) => void }) {
               className="grid w-full grid-cols-[2rem_1fr_auto] items-center gap-4 bg-paper p-4 text-left transition-colors hover:bg-canvas-2 sm:grid-cols-[2.5rem_11rem_1fr_5rem_6rem] sm:px-6"
               style={{ borderTop: i === 0 ? 'none' : '1px solid var(--color-line)' }}
             >
-              <span className="font-display text-brass tabular-nums" style={{ fontSize: '1.4rem' }}>{i + 1}</span>
-              <span className="font-display text-ink" style={{ fontSize: '1.15rem' }}>
+              <span className="font-display text-brass tabular-nums" style={{ fontSize: 'var(--text-title)' }}>{i + 1}</span>
+              <span className="font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>
                 {a.name}
                 <span className="block font-sans text-label text-ink-45">{a.domain}</span>
               </span>
@@ -609,7 +609,7 @@ function Overview({ onPick }: { onPick: (slug: string) => void }) {
                   <span className="block h-full rounded-full" style={{ width: `${a.score}%`, background: fill(a.score) }} />
                 </span>
               </span>
-              <span className="hidden text-right font-display tabular-nums text-ink sm:block" style={{ fontSize: '1.4rem' }}>{a.score}</span>
+              <span className="hidden text-right font-display tabular-nums text-ink sm:block" style={{ fontSize: 'var(--text-title)' }}>{a.score}</span>
               <span className="hidden text-right font-sans text-label uppercase tracking-[0.1em] text-ink-45 sm:block">{band.name}</span>
             </button>
           )
@@ -619,11 +619,11 @@ function Overview({ onPick }: { onPick: (slug: string) => void }) {
       {/* framework */}
       <div className="mt-16">
         <Eyebrow>The framework</Eyebrow>
-        <h3 className="mt-3 font-display text-ink" style={{ fontSize: '1.6rem' }}>Five weighted dimensions.</h3>
+        <h3 className="mt-3 font-display text-ink" style={{ fontSize: 'var(--text-subhead)' }}>Five weighted dimensions.</h3>
         <div className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {AXES.map((d) => (
             <div key={d.key} className="bg-paper p-6">
-              <p className="font-display text-brass" style={{ fontSize: '2rem', lineHeight: 1 }}>
+              <p className="font-display text-brass" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1 }}>
                 {d.w}<span className="ml-1 font-sans text-label text-ink-45">pts</span>
               </p>
               <h4 className="mt-3 font-sans text-body font-semibold text-ink">{d.label}</h4>
@@ -634,7 +634,7 @@ function Overview({ onPick }: { onPick: (slug: string) => void }) {
         <div className="mt-6 grid gap-4 sm:grid-cols-4">
           {BANDS.slice().reverse().map((b) => (
             <div key={b.name} className="rounded-xl border border-line bg-paper p-5">
-              <p className="font-display text-ink" style={{ fontSize: '1.15rem' }}>{b.name}</p>
+              <p className="font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>{b.name}</p>
               <p className="mt-1 font-sans text-caption leading-relaxed text-ink-60">{b.body}</p>
             </div>
           ))}
@@ -670,7 +670,7 @@ function Diagnostics() {
       <section className="border-b border-line bg-night text-canvas">
         <Container className="pt-20 pb-16 sm:pt-24 sm:pb-20">
           <Eyebrow className="eyebrow-light">Rothenhall × Napkin · Competitive diagnostic</Eyebrow>
-          <h1 className="mt-8 font-display text-canvas" style={{ fontSize: 'clamp(2.2rem,5vw,3.8rem)', fontWeight: 300, lineHeight: 1.02, letterSpacing: '-0.02em', maxWidth: '20ch' }}>
+          <h1 className="mt-8 font-display text-canvas" style={{ fontSize: 'var(--fs-display-lg)', fontWeight: 300, lineHeight: 1.02, letterSpacing: '-0.02em', maxWidth: '20ch' }}>
             Where seven creative agencies stand in the answer.
           </h1>
           <p className="mt-6 max-w-2xl font-sans text-body-lg leading-relaxed text-canvas/75">
@@ -726,7 +726,7 @@ function Diagnostics() {
       {/* CTA */}
       <section className="border-t border-line bg-night text-canvas">
         <Container className="py-20 sm:py-24 text-center">
-          <h2 className="mx-auto font-display text-canvas" style={{ fontSize: 'clamp(1.8rem,3.6vw,2.6rem)', fontWeight: 300, maxWidth: '22ch' }}>
+          <h2 className="mx-auto font-display text-canvas" style={{ fontSize: 'var(--fs-display-md)', fontWeight: 300, maxWidth: '22ch' }}>
             Great work is not the gap. Being readable is.
           </h2>
           <p className="mx-auto mt-5 max-w-xl font-sans text-body leading-relaxed text-canvas/75">

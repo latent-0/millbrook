@@ -52,7 +52,7 @@ function Motion() {
             <div className="mt-8" aria-hidden>
               <MotionWordmark size={46} dark />
             </div>
-            <h1 className="mt-8 max-w-4xl font-display" style={{ fontSize: 'clamp(2.6rem, 6.4vw, 5.4rem)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.02 }}>
+            <h1 className="mt-8 max-w-4xl font-display" style={{ fontSize: 'var(--fs-display-lg)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.02 }}>
               Motion is on the runway.
             </h1>
             <p className="text-lead mt-8 max-w-2xl text-canvas/70">
@@ -87,7 +87,7 @@ function Motion() {
       <section id="inside" className="scroll-mt-20 border-t border-night-line bg-night text-canvas">
         <Container width="wide" className="py-24 sm:py-32">
           <Reveal>
-            <h2 className="font-display text-canvas" style={{ fontSize: 'clamp(1.9rem,3.6vw,2.9rem)', lineHeight: 1.08 }}>
+            <h2 className="font-display text-canvas" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1.08 }}>
               A look inside the cockpit.
             </h2>
           </Reveal>
@@ -102,7 +102,7 @@ function Motion() {
           <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-2 md:items-center">
             <Reveal>
               <Eyebrow className="eyebrow-light">Early access</Eyebrow>
-              <h2 className="mt-5 font-display text-canvas" style={{ fontSize: 'clamp(1.8rem,3.4vw,2.7rem)', lineHeight: 1.06 }}>
+              <h2 className="mt-5 font-display text-canvas" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1.06 }}>
                 Be on the first flight.
               </h2>
               <p className="mt-4 font-sans text-body leading-relaxed text-canvas/65">

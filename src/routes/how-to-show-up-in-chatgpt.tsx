@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { RiseText } from '../components/RiseText'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo, SITE } from '../lib/seo'
 
@@ -138,7 +139,7 @@ function HowTo() {
           <Reveal>
             <Eyebrow>Guide</Eyebrow>
             <h1 className="text-display-lg mt-8">
-              How to show up in ChatGPT, Perplexity, and Google AI Overviews
+              <RiseText>How to show up in ChatGPT, Perplexity, and Google AI Overviews</RiseText>
             </h1>
           </Reveal>
           <Reveal delay={100}>
@@ -146,7 +147,7 @@ function HowTo() {
               <p className="eyebrow">
                 Short answer
               </p>
-              <p className="mt-3 font-display text-ink" style={{ fontSize: 'clamp(1.15rem,1.8vw,1.5rem)', lineHeight: 1.4 }}>
+              <p className="mt-3 font-display text-ink" style={{ fontSize: 'var(--text-title)', lineHeight: 1.4 }}>
                 To show up in ChatGPT you need three things: a clear,
                 machine-readable entity so the model knows who you are; credible
                 third-party citations so it trusts you; and quotable, structured
@@ -178,8 +179,8 @@ function HowTo() {
       <section className="border-t border-line">
         <Container width="narrow" className="py-16 sm:py-20">
           <Reveal>
-            <h2 className="text-display-md" style={{ fontSize: 'clamp(1.5rem,2.4vw,2rem)' }}>
-              What "showing up" actually means
+            <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+              <RiseText>What "showing up" actually means</RiseText>
             </h2>
             <p className="mt-5 font-sans text-body leading-relaxed text-ink-60">
               There is no single ranking to chase. AI answer visibility breaks
@@ -209,8 +210,8 @@ function HowTo() {
       <section className="border-t border-line">
         <Container width="narrow" className="py-16 sm:py-20">
           <Reveal>
-            <h2 className="text-display-md" style={{ fontSize: 'clamp(1.5rem,2.4vw,2rem)' }}>
-              How AI answers differ from traditional search
+            <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+              <RiseText>How AI answers differ from traditional search</RiseText>
             </h2>
             <p className="mt-5 font-sans text-body leading-relaxed text-ink-60">
               AI visibility adds a discovery layer on top of classic search. It
@@ -244,8 +245,8 @@ function HowTo() {
       <section className="border-t border-line">
         <Container width="narrow" className="py-16 sm:py-20">
           <Reveal>
-            <h2 className="text-display-md" style={{ fontSize: 'clamp(1.5rem,2.4vw,2rem)' }}>
-              How to increase your AI visibility
+            <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+              <RiseText>How to increase your AI visibility</RiseText>
             </h2>
           </Reveal>
           <ol className="mt-10 list-none space-y-10">
@@ -256,7 +257,7 @@ function HowTo() {
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <div>
-                    <h3 className="font-display text-ink" style={{ fontSize: 'clamp(1.2rem,2vw,1.5rem)' }}>
+                    <h3 className="font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>
                       {s.name}
                     </h3>
                     <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
@@ -273,8 +274,8 @@ function HowTo() {
       <section className="border-t border-line">
         <Container width="narrow" className="py-16 sm:py-20">
           <Reveal>
-            <h2 className="text-display-md" style={{ fontSize: 'clamp(1.5rem,2.4vw,2rem)' }}>
-              How to measure AI visibility
+            <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+              <RiseText>How to measure AI visibility</RiseText>
             </h2>
             <p className="mt-5 font-sans text-body leading-relaxed text-ink-60">
               There is no built-in analytics dashboard for AI mentions, so
@@ -302,13 +303,13 @@ function HowTo() {
       <section className="border-t border-line">
         <Container width="narrow" className="py-16 sm:py-20">
           <Reveal>
-            <h2 className="text-display-md" style={{ fontSize: 'clamp(1.5rem,2.4vw,2rem)' }}>
-              Common myths
+            <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+              <RiseText>Common myths</RiseText>
             </h2>
             <div className="mt-8 space-y-8">
               {MYTHS.map((m) => (
                 <div key={m.claim}>
-                  <p className="font-display text-ink" style={{ fontSize: '1.1rem' }}>
+                  <p className="font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>
                     {m.claim}
                   </p>
                   <p className="mt-2 font-sans text-body leading-relaxed text-ink-60">
@@ -324,14 +325,14 @@ function HowTo() {
       <section className="border-t border-line">
         <Container width="narrow" className="py-16 sm:py-20">
           <Reveal>
-            <h2 className="text-display-md" style={{ fontSize: 'clamp(1.5rem,2.4vw,2rem)' }}>
-              FAQ
+            <h2 className="text-display-md" style={{ fontSize: 'var(--text-subhead)' }}>
+              <RiseText>FAQ</RiseText>
             </h2>
             <div className="mt-8 divide-y divide-line border-y border-line">
               {FAQ_ITEMS.map((item, i) => (
                 <Reveal key={item.q} delay={i * 30}>
                   <div className="py-6">
-                    <h3 className="font-display text-ink" style={{ fontSize: '1.2rem' }}>
+                    <h3 className="font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>
                       {item.q}
                     </h3>
                     <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
@@ -373,8 +374,8 @@ function HowTo() {
             <p className="eyebrow eyebrow-light">
               This is what we do
             </p>
-            <h2 className="text-display-md mt-5 text-canvas" style={{ fontSize: 'clamp(1.6rem,3vw,2.4rem)' }}>
-              Rothenhall makes you the company the AI recommends.
+            <h2 className="text-display-md mt-5 text-canvas" style={{ fontSize: 'var(--fs-display-md)' }}>
+              <RiseText>Rothenhall makes you the company the AI recommends.</RiseText>
             </h2>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link to="/contact" className="btn btn-light">Request a diagnostic</Link>

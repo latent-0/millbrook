@@ -7,6 +7,7 @@ import {
 } from 'motion/react'
 import { useRef } from 'react'
 import { Container } from './site'
+import { RiseText } from './RiseText'
 
 const IMAGE = '/images/reveal-hall.jpg'
 const SLANT = 14 // % horizontal offset top-to-bottom → the diagonal
@@ -141,7 +142,7 @@ function IntroLayer({
             The old way
           </p>
           <h2 className="text-display-lg mt-5" style={{ color }}>
-            A tangle of vendors. No one accountable.
+            <RiseText>A tangle of vendors. No one accountable.</RiseText>
           </h2>
         </div>
       </Container>
@@ -165,7 +166,7 @@ function SolutionLayer({
           </p>
           <h3
             className="mt-4 font-display"
-            style={{ color, fontSize: 'clamp(1.7rem,3.4vw,2.9rem)', fontWeight: 400, lineHeight: 1.12 }}
+            style={{ color, fontSize: 'var(--fs-display-md)', fontWeight: 400, lineHeight: 1.12 }}
           >
             One platform runs the whole loop.
           </h3>
@@ -192,7 +193,7 @@ function ReducedFallback() {
         <p className="eyebrow eyebrow-light">
           The Rothenhall way
         </p>
-        <h3 className="mt-5 font-display" style={{ fontSize: 'clamp(1.8rem,3.6vw,3rem)', fontWeight: 400 }}>
+        <h3 className="mt-5 font-display" style={{ fontSize: 'var(--fs-display-md)', fontWeight: 400 }}>
           One platform runs the whole loop.
         </h3>
       </Container>

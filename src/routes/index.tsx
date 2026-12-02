@@ -5,66 +5,42 @@ import { seo } from '../lib/seo'
 import { track } from '../lib/track'
 import { Glyph } from '../components/ProductVisuals'
 import { PRODUCTS } from '../lib/products'
+import { CORES } from '../lib/cores'
 import { HomeHero } from '../components/HomeHero'
 import { StoryScroll } from '../components/StoryScroll'
 import { StatBlock } from '../components/StatBlock'
 import { DiagonalReveal } from '../components/DiagonalReveal'
+import { RiseText } from '../components/RiseText'
+import { FaqItem } from '../components/FaqItem'
 
 export const Route = createFileRoute('/')({
   head: () =>
     seo({
       path: '/',
-      title: 'Rothenhall · Fractional Operating Partner for AI-Era Growth',
+      title: 'Rothenhall Partners · The Growth and Operating Firm',
       description:
-        'Rothenhall is a fractional operating partner for AI-era growth. We make your company the one ChatGPT, Perplexity and Google AI Overviews recommend, and run the go-to-market and revenue operations behind it, on our own platform.',
+        'Rothenhall Partners is a growth and operating firm. Seven Cores, Revenue, Growth, Visibility, AI, Product, Intelligence and Creative, run as one partnership for founders and the investors behind them, from Bengaluru and Edinburgh.',
     }),
   component: Home,
 })
 
 /* ---------------------------------------------------------------- */
 
-const PILLARS = [
-  {
-    n: '01',
-    title: 'Track',
-    tag: 'Visibility',
-    body: 'See exactly how ChatGPT, Perplexity, Gemini and Google AI Overviews describe and rank you, scored and tracked over time across the prompts your buyers actually ask.',
-  },
-  {
-    n: '02',
-    title: 'Diagnose',
-    tag: 'Diagnosis',
-    body: 'Cailyx finds why you are missing: entity gaps, thin or unreadable content, and missing citations, then tells you what to fix first.',
-  },
-  {
-    n: '03',
-    title: 'Fix',
-    tag: 'Agentic execution',
-    body: 'Agentic workflows build the entities, content and citations that move the score. Cailyx does the work, not just the report.',
-  },
-  {
-    n: '04',
-    title: 'Prove',
-    tag: 'Outcomes',
-    body: 'Every change ties back to citation share, pipeline and revenue, so you can see what visibility is actually worth.',
-  },
-]
-
 const ENGAGEMENTS = [
   {
-    kicker: 'Know',
-    title: 'The AI Visibility Score',
-    body: 'Start with a free AI Visibility Score. Every change after it is measured against a real baseline.',
+    kicker: 'Assess',
+    title: 'A first read, on the evidence',
+    body: 'Every mandate begins with where you stand: your market, your competitors, how buyers and answer engines see you, and where the largest gains are.',
+  },
+  {
+    kicker: 'Mandate',
+    title: 'One Core, or several',
+    body: 'We take ownership of the Cores you need, under one partnership, one Statement of Work and one point of accountability.',
   },
   {
     kicker: 'Operate',
-    title: 'An engagement you curate',
-    body: 'Choose three, six or twelve months, then pick the services you need, from SEO and AEO to brand, content and growth strategy.',
-  },
-  {
-    kicker: 'Extend',
-    title: 'Add-ons and projects',
-    body: 'Add one module, such as social, a blog engine or motion video, or buy a single document at a fixed price, without moving up a tier.',
+    title: 'Run, report, compound',
+    body: 'Our teams operate alongside yours, report every week, and reset priorities each quarter against what moved.',
   },
 ]
 
@@ -80,8 +56,9 @@ function Home() {
       <DiagonalReveal />
       <TheModel />
       <Engagements />
-      <CommunityTeaser />
       <TheMoat />
+      <CommunityTeaser />
+      {/* Our own products sit after the firm story: the Cores lead. */}
       <PlatformBlock />
       <FreeToolsBlock placement="home" />
       <Faq />
@@ -102,24 +79,28 @@ function FirstStep() {
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
-              <p className="font-display text-ink" style={{ fontSize: 'clamp(1.25rem,2.2vw,1.6rem)', lineHeight: 1.2 }}>
-                Buyers are already asking AI who to trust. Find out what it says about you.
+              <p className="font-display text-ink" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.2 }}>
+                Seven Cores. One accountable partner.
               </p>
               <p className="mt-2 font-sans text-caption text-ink-60">
-                A free AI Visibility Score, no card and no call. Or see exactly what working with us costs.
+                Revenue, growth, visibility, AI, product, intelligence and brand, run as one firm.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
+                to="/cores"
+                onClick={() => track('cta_cores', { where: 'home' })}
+                className="btn btn-primary"
+              >
+                Explore the Cores
+              </Link>
+              <Link
                 to="/contact"
                 search={{ plan: 'diagnostic' }}
                 onClick={() => track('cta_free_score', { where: 'home' })}
-                className="btn btn-primary"
+                className="btn btn-ghost"
               >
-                Get your free score
-              </Link>
-              <Link to="/pricing" className="btn btn-ghost">
-                See pricing
+                Request a first read
               </Link>
             </div>
           </div>
@@ -158,41 +139,39 @@ function NetworkStrip() {
 
 function TheShift() {
   return (
-    <section className="border-t border-line bg-canvas-2">
+    <section className="border-t border-line bg-canvas">
       <Container className="py-24 sm:py-32">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-4">
             <Reveal>
               <Eyebrow>The shift</Eyebrow>
               <h2 className="text-display-md mt-6">
-                The AI boom created this problem. It has not solved it.
+                <RiseText>Growth now moves on seven fronts at once.</RiseText>
               </h2>
             </Reveal>
           </div>
           <div className="md:col-span-7 md:col-start-6">
             <Reveal delay={100}>
               <p className="text-lead text-ink-80 dropcap">
-                Discovery has moved. Buyers once searched and scrolled; now they
-                ask, and an answer engine decides which handful of companies are
-                worth naming. Most growing companies have no
-                strategy for being found or cited there.
+                Pipeline, go-to-market, visibility in search and AI, product,
+                market intelligence and brand no longer move in sequence. They
+                move together, and a gap in one stalls the rest. Buyers now ask
+                an AI who to hire before they speak to anyone.
               </p>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
-                And the tools that exist stop at the score. A tracker tells you
-                that you are invisible, then hands the work back to you. Most
-                companies do nothing and lose ground to competitors already in
-                the answers, or bolt together a dashboard, an SEO agency and a
-                freelancer that never coordinate. The result is a number that
-                never moves.
+                Most companies answer this one hire, one tool and one outside
+                firm at a time, then spend the year coordinating them. The
+                result is effort without direction, and no one accountable for
+                the whole.
               </p>
             </Reveal>
 
             <Reveal delay={160}>
               <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
                 {[
-                  { k: 'Do nothing', v: 'Visibility erodes to competitors already cited by AI.' },
-                  { k: 'Point solutions', v: 'Three vendors, three roadmaps, no shared accountability.' },
-                  { k: 'One tracker', v: 'A dashboard shows the score but leaves the work to you.' },
+                  { k: 'In-house only', v: 'Slow to hire, and thin where it matters most.' },
+                  { k: 'Specialists', v: 'Seven contracts, seven roadmaps, no shared accountability.' },
+                  { k: 'Software alone', v: 'Tools without the people to run them.' },
                 ].map((c) => (
                   <div key={c.k} className="bg-canvas p-6">
                     <p className="eyebrow">
@@ -222,45 +201,51 @@ function TheModel() {
       <Container className="py-24 sm:py-32">
         <div className="max-w-3xl">
           <Reveal>
-            <Eyebrow>The model</Eyebrow>
+            <Eyebrow>The Rothenhall Cores</Eyebrow>
             <h2 className="text-display-lg mt-6">
-              One operator runs the whole visibility loop.
+              <RiseText>Seven Cores, run as one firm.</RiseText>
             </h2>
             <p className="text-lead mt-6 text-ink-60">
-              Not a dashboard that stops at the score. We measure, diagnose, fix and
-              prove on our own platform, as one system, so the number actually moves.
+              Each Core is a standing team with its own leadership and method.
+              Engage one, or several under a single mandate, with one partner
+              accountable for the whole.
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-          {PILLARS.map((p, i) => (
-            <Reveal key={p.n} delay={i * 70} className="bg-canvas">
-              <div className="group h-full p-8 sm:p-10 transition-colors hover:bg-canvas-2">
-                <div className="flex items-baseline justify-between">
-                  <span className="font-display text-4xl text-cognac">{p.n}</span>
-                  <span className="eyebrow">
-                    {p.tag}
-                  </span>
-                </div>
-                <h3 className="text-display-md mt-6">
-                  {p.title}
+        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {CORES.map((c, i) => (
+            <Reveal key={c.id} delay={i * 50} className="bg-canvas">
+              <Link
+                to="/cores"
+                hash={c.id}
+                className="group block h-full p-7 sm:p-8 shadow-[inset_0_0_0_1px_transparent] transition-[background-color,box-shadow] duration-[320ms] hover:bg-canvas-2 hover:shadow-[inset_0_0_0_1px_var(--color-line-strong)]"
+              >
+                <span className="font-display text-3xl text-cognac">{c.n}</span>
+                <h3 className="mt-5 font-display text-ink transition-colors group-hover:text-cognac" style={{ fontSize: 'var(--text-title)' }}>
+                  {c.name}
                 </h3>
-                <p className="mt-4 font-sans text-[1rem] leading-relaxed text-ink-60">
-                  {p.body}
+                <p className="mt-3 font-sans text-caption leading-relaxed text-ink-60">
+                  {c.scope}
                 </p>
-              </div>
+              </Link>
             </Reveal>
           ))}
-        </div>
-
-        <Reveal>
-          <div className="mt-12 text-center">
-            <Link to="/about" className="link-line font-sans text-body">
-              See how we work →
+          <Reveal delay={CORES.length * 50} className="bg-night">
+            <Link
+              to="/cores"
+              className="group flex h-full flex-col justify-between p-7 text-canvas sm:p-8"
+            >
+              <p className="eyebrow eyebrow-light">One mandate</p>
+              <p className="mt-5 font-display text-canvas" style={{ fontSize: 'var(--text-title)', lineHeight: 1.15 }}>
+                See how the Cores work together
+              </p>
+              <span className="link-line mt-6 self-start font-sans text-caption text-brass-soft">
+                Explore the Cores →
+              </span>
             </Link>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </Container>
     </section>
   )
@@ -277,16 +262,16 @@ function Engagements() {
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-4">
             <Reveal>
-              <Eyebrow>How we work with you</Eyebrow>
+              <Eyebrow>How we engage</Eyebrow>
               <h2 className="text-display-md mt-6">
-                Start with the evidence. Then choose how much we run.
+                <RiseText>Evidence first. Then we take ownership.</RiseText>
               </h2>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
-                Three ways in. Most companies take one, and add to it as the
-                work proves itself.
+                Every mandate follows the same discipline, whichever Cores it
+                draws on.
               </p>
-              <Link to="/pricing" className="btn btn-primary mt-8">
-                See pricing
+              <Link to="/contact" className="btn btn-primary mt-8">
+                Discuss a mandate
               </Link>
             </Reveal>
           </div>
@@ -304,11 +289,11 @@ function Engagements() {
                     <div>
                       <h3
                         className="font-display transition-colors group-hover:text-cognac"
-                        style={{ fontSize: 'clamp(1.5rem,2.6vw,2.1rem)' }}
+                        style={{ fontSize: 'var(--text-subhead)' }}
                       >
                         {e.title}
                       </h3>
-                      <p className="mt-3 font-sans text-[1rem] leading-relaxed text-ink-60">
+                      <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
                         {e.body}
                       </p>
                     </div>
@@ -352,18 +337,19 @@ function TheMoat() {
         </Reveal>
         <Reveal delay={90}>
           <blockquote className="mt-8">
-            <p className="font-display text-ink" style={{ fontSize: 'clamp(1.7rem,3.4vw,2.75rem)', lineHeight: 1.16 }}>
-              “Every company we work with adds to a proprietary library: what
-              AI sees, what we changed, and what moved. It is not patentable. It
+            <p className="font-display text-ink" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1.16 }}>
+              “Every mandate adds to a proprietary body of evidence: what we
+              changed, in which Core, and what moved. It is not patentable. It
               compounds like it is.”
             </p>
           </blockquote>
         </Reveal>
         <Reveal delay={160}>
           <p className="mx-auto mt-8 max-w-xl font-sans text-body leading-relaxed text-ink-60">
-            Owning the whole loop is not just cleaner to buy. It compounds. What
-            we learn making one company the answer makes the next one faster,
-            and that library cannot be replicated by a dashboard or a blog post.
+            Holding the whole picture is not only simpler for the client. It
+            compounds. What we learn building one company makes the next one
+            faster, and that record cannot be replicated by a single
+            specialist or a single tool.
           </p>
         </Reveal>
         <Reveal delay={220}>
@@ -382,18 +368,18 @@ function TheMoat() {
 
 function ProofBand() {
   return (
-    <section className="bg-night text-canvas">
+    <section className="cursor-light border-b border-night-line bg-night text-canvas">
       <Container className="py-24 sm:py-32">
         <div className="grid items-center gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
             <Reveal>
               <Eyebrow className="text-brass-soft">Proof, not claims</Eyebrow>
               <h2 className="text-display-lg mt-6 text-canvas">
-                Credibility here is earned in before-and-after, not bought in ads.
+                <RiseText>Credibility here is earned in before‑and‑after, not bought in ads.</RiseText>
               </h2>
               <p className="mt-6 max-w-xl font-sans text-body leading-relaxed text-canvas/60">
                 Founders trust demonstrated results. Our marketing is the work
-                itself: documented before-and-after showing what changed in the
+                itself: documented before‑and‑after showing what changed in the
                 answers, and what it was worth.
               </p>
             </Reveal>
@@ -423,7 +409,11 @@ function ProofBand() {
 const FAQ_ITEMS = [
   {
     q: 'What is Rothenhall?',
-    a: 'Rothenhall is a fractional operating partner for AI-era growth. We make companies the ones AI assistants like ChatGPT, Perplexity and Google AI Overviews recommend, and run the go-to-market and revenue operations behind it. Our team works on Cailyx, our own AI-visibility platform, and client access to it will follow later.',
+    a: 'Rothenhall Partners is a growth and operating firm. We are organised around seven Cores, Revenue, Growth, Visibility, AI, Product, Intelligence and Creative, and run them as one partnership for founders and the investors behind them. Our teams work on our own platforms, including Cailyx for AI visibility.',
+  },
+  {
+    q: 'What are the Rothenhall Cores?',
+    a: 'Revenue (B2B prospecting, outbound and pipeline generation), Growth (go-to-market, marketing and customer acquisition), Visibility (SEO, GEO and AI search visibility), AI (agents, automation and integrations for a specific team), Product (product management and engineering, from new builds to takeovers), Intelligence (market research and competitive intelligence) and Creative (brand, content and design).',
   },
   {
     q: 'What is Answer Engine Optimization (AEO)?',
@@ -442,8 +432,8 @@ const FAQ_ITEMS = [
     a: 'Founders and teams who need to be found and recommended by AI assistants: startups, scale-ups, founder-led businesses and the agencies that serve them, in India, Europe and worldwide. Today our team runs Cailyx for you, and direct access to it follows later.',
   },
   {
-    q: 'How do plans work?',
-    a: 'Start with a free AI Visibility Score, or go straight to an engagement. Choose a three, six or twelve month length, then curate the services you need from our catalogue, or enter your website and we suggest them. Longer engagements save more on monthly fees.',
+    q: 'How does an engagement begin?',
+    a: 'With a first read on the evidence: where you stand, who you compete with and where the largest gains are. From there we agree a mandate covering one Core or several, set out in a Statement of Work, with one partner accountable for the whole.',
   },
   {
     q: 'How does Cailyx measure results?',
@@ -464,8 +454,8 @@ function CommunityTeaser() {
             <Reveal>
               <Eyebrow>By invitation · Private community</Eyebrow>
               <h2 className="text-display-md mt-6">
-                Join the{' '}
-                <span style={{ color: 'var(--color-cognac)' }}>Founders Circle</span>.
+                <RiseText>Join the{' '}
+                <span style={{ color: 'var(--color-cognac)' }}>Founders Circle</span>.</RiseText>
               </h2>
               <p className="mt-5 max-w-xl font-sans text-body leading-relaxed text-ink-60">
                 A private founders network, with our growth engine behind you.
@@ -473,16 +463,6 @@ function CommunityTeaser() {
                 USA. Start with a free AI Visibility Score and see exactly where you
                 stand in the answers.
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                {['Europe', 'India', 'USA'].map((r) => (
-                  <span
-                    key={r}
-                    className="inline-flex items-center rounded-full border border-line-strong px-3.5 py-1.5 font-sans text-label uppercase tracking-[0.14em] text-ink-80"
-                  >
-                    {r}
-                  </span>
-                ))}
-              </div>
             </Reveal>
           </div>
           <div className="md:col-span-4">
@@ -516,10 +496,9 @@ function PlatformBlock() {
     <section className="border-t border-line">
       <Container className="py-24 sm:py-32">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-night px-8 py-14 text-canvas sm:px-14 sm:py-20">
+          <div className="cursor-light relative overflow-hidden rounded-3xl bg-night px-8 py-14 text-canvas sm:px-14 sm:py-20">
             <div className="max-w-2xl">
-              <Eyebrow className="eyebrow-light">The platform</Eyebrow>
-              <h2 className="text-display-md mt-6 text-canvas">The platform behind the work.</h2>
+              <h2 className="text-display-md text-canvas"><RiseText>The platform behind the work.</RiseText></h2>
               <p className="mt-5 font-sans text-body leading-relaxed text-canvas/65">
                 Two products of our own. Cailyx measures how AI describes you and
                 tracks every fix. Motion plans and runs your social posts. Our
@@ -534,7 +513,7 @@ function PlatformBlock() {
                     <Glyph k={p.key} size={48} />
                     <StatusBadge p={p} dark />
                   </div>
-                  <h3 className="mt-5 font-display text-canvas" style={{ fontSize: '1.6rem', lineHeight: 1.1 }}>
+                  <h3 className="mt-5 font-display text-canvas" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.1 }}>
                     {p.name}
                   </h3>
                   <p className="mt-2 font-sans text-caption leading-snug text-canvas/70">{p.line}</p>
@@ -565,7 +544,7 @@ function Faq() {
           <div className="md:col-span-4">
             <Reveal>
               <Eyebrow>Common questions</Eyebrow>
-              <h2 className="text-display-md mt-6">The answers, plainly.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>The answers, plainly.</RiseText></h2>
               <Link
                 to="/faq"
                 className="link-line mt-6 inline-block font-sans text-body text-ink-80"
@@ -578,14 +557,7 @@ function Faq() {
             <div className="divide-y divide-line border-y border-line">
               {FAQ_ITEMS.map((item, i) => (
                 <Reveal key={item.q} delay={i * 40}>
-                  <div className="py-7">
-                    <h3 className="font-display text-ink" style={{ fontSize: '1.35rem' }}>
-                      {item.q}
-                    </h3>
-                    <p className="mt-3 font-sans text-[1rem] leading-relaxed text-ink-60">
-                      {item.a}
-                    </p>
-                  </div>
+                  <FaqItem q={item.q} a={item.a} open={i === 0} />
                 </Reveal>
               ))}
             </div>

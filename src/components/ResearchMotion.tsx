@@ -11,6 +11,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Container } from './site'
+import { RiseText } from './RiseText'
 
 const HEADER = '4.75rem'
 
@@ -291,8 +292,8 @@ export function ResearchHero() {
             >
               <AvatarStack size={30} />
               <div className="leading-tight">
-                <p className="font-display text-canvas" style={{ fontSize: '0.98rem' }}>≈90,000 answers</p>
-                <p className="font-sans text-canvas/55" style={{ fontSize: '0.72rem' }}>analysed · 15+ industries</p>
+                <p className="font-display text-canvas" style={{ fontSize: 'var(--text-title-sm)' }}>≈90,000 answers</p>
+                <p className="font-sans text-canvas/55" style={{ fontSize: 'var(--text-title-sm)' }}>analysed · 15+ industries</p>
               </div>
             </motion.div>
 
@@ -304,7 +305,7 @@ export function ResearchHero() {
                   initial="hidden"
                   animate="visible"
                   className="font-display uppercase"
-                  style={{ fontSize: 'clamp(2rem, 4.4vw, 4.1rem)', lineHeight: 1.02, letterSpacing: '0.01em', fontWeight: 500, textShadow: '0 2px 24px rgba(12,10,7,0.55)' }}
+                  style={{ fontSize: 'var(--fs-display-lg)', lineHeight: 1.02, letterSpacing: '0.01em', fontWeight: 500, textShadow: '0 2px 24px rgba(12,10,7,0.55)' }}
                 >
                   {TITLE_LINES.map((line, i) => (
                     <motion.span
@@ -323,7 +324,7 @@ export function ResearchHero() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   className="mt-6 font-sans text-canvas/70 md:ml-auto md:max-w-md"
-                  style={{ fontSize: 'clamp(0.98rem, 1.2vw, 1.12rem)', lineHeight: 1.55 }}
+                  style={{ fontSize: 'var(--text-title-sm)', lineHeight: 1.55 }}
                 >
                   More than half the time, Claude answers from memory, not search. We
                   mapped how it decides, and how to earn a place on the shortlist.
@@ -396,7 +397,7 @@ export function SlitReveal() {
             If you only did one thing
           </p>
           <h2 className="text-display-lg mt-7 text-canvas">
-            Write less about yourself. Get more written about you.
+            <RiseText>Write less about yourself. Get more written about you.</RiseText>
           </h2>
         </Container>
       </section>
@@ -486,7 +487,7 @@ function PayoffLayer({
             className="mt-5 font-display"
             style={{
               color,
-              fontSize: 'clamp(2rem, 5vw, 4.4rem)',
+              fontSize: 'var(--fs-display-lg)',
               fontWeight: 300,
               lineHeight: 1.06,
               letterSpacing: '-0.02em',
@@ -530,7 +531,7 @@ function SlitLayer({
             {eyebrow}
           </p>
           <h2 className="text-display-lg mt-5" style={{ color, fontWeight: 300 }}>
-            {text}
+            <RiseText>{text}</RiseText>
           </h2>
         </div>
       </Container>

@@ -3,6 +3,7 @@ import { motion, MotionConfig, useReducedMotion, type Variants } from 'motion/re
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
 import { gmailCompose } from '../lib/contact'
+import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/careers')({
   head: () =>
@@ -157,7 +158,7 @@ function Careers() {
               variants={rise}
               className="mt-7 font-display"
               style={{
-                fontSize: 'clamp(2.6rem, 5.4vw, 5rem)',
+                fontSize: 'var(--fs-display-lg)',
                 fontWeight: 300,
                 letterSpacing: '-0.03em',
                 lineHeight: 1.02,
@@ -193,15 +194,15 @@ function Careers() {
             <Reveal>
               <Eyebrow>What we are building</Eyebrow>
               <h2 id="building-heading" className="text-display-md mt-6">
-                An operating partner for the AI era.
+                <RiseText>An operating partner for the AI era.</RiseText>
               </h2>
             </Reveal>
             <Reveal>
               <div className="max-w-xl font-sans text-body leading-relaxed text-ink-60">
                 <p>
-                  Rothenhall is the fractional operating partner for
-                  founder-led and growing companies. AI visibility, go-to-market,
-                  and revenue operations, owned as one accountable engine.
+                  Rothenhall is a growth and operating firm for founder-led
+                  and growing companies. Seven Cores, from revenue and
+                  go-to-market to AI, product and brand, run as one partnership.
                 </p>
                 <p className="mt-4">
                   Cailyx is the platform we have built on top of it: an agentic system that diagnoses why a company is invisible to answer engines,
@@ -221,7 +222,7 @@ function Careers() {
             <Reveal>
               <Eyebrow>How we work</Eyebrow>
               <h2 id="values-heading" className="text-display-md mt-6">
-                Four things we do not compromise on.
+                <RiseText>Four things we do not compromise on.</RiseText>
               </h2>
             </Reveal>
           </div>
@@ -233,14 +234,14 @@ function Careers() {
             className="mt-14 grid list-none gap-5 p-0 sm:grid-cols-2"
           >
             {VALUES.map((v) => (
-              <motion.li key={v.n} variants={rise} className="convex-light rounded-[1.75rem] p-8 sm:p-10">
+              <motion.li key={v.n} variants={rise} className="convex-light rounded-3xl p-8 sm:p-10">
                 <span
                   className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cognac/10 font-display text-2xl text-cognac"
                   aria-hidden
                 >
                   {v.n}
                 </span>
-                <h3 className="mt-6 font-display text-ink" style={{ fontSize: '1.5rem' }}>
+                <h3 className="mt-6 font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>
                   {v.title}
                 </h3>
                 <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">{v.body}</p>
@@ -257,7 +258,7 @@ function Careers() {
             <Reveal>
               <Eyebrow>Open roles</Eyebrow>
               <h2 id="open-roles-heading" className="text-display-md mt-6">
-                Where you would own something real.
+                <RiseText>Where you would own something real.</RiseText>
               </h2>
               <p className="mt-5 font-sans text-body leading-relaxed text-ink-60">
                 We are early, so every role is a founding one. If you are close but
@@ -280,12 +281,12 @@ function Careers() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Apply for ${r.title}`}
-                  className="group block rounded-[1.5rem] border border-line bg-paper p-7 transition-all duration-300 hover:border-cognac hover:shadow-[0_24px_48px_-32px_rgba(26,23,18,0.35)] focus-visible:ring-2 focus-visible:ring-cognac/40 sm:p-9"
+                  className="group block rounded-3xl border border-line bg-paper p-7 transition-all duration-300 hover:border-cognac hover:shadow-[0_24px_48px_-32px_rgba(26,23,18,0.35)] focus-visible:ring-2 focus-visible:ring-cognac/40 sm:p-9"
                 >
                   <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="max-w-2xl">
                       <div className="flex flex-wrap items-center gap-3">
-                        <h3 className="font-display text-ink" style={{ fontSize: '1.6rem', lineHeight: 1.1 }}>
+                        <h3 className="font-display text-ink" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.1 }}>
                           {r.title}
                         </h3>
                       </div>
@@ -322,7 +323,7 @@ function Careers() {
             <Reveal>
               <Eyebrow>Other ways in</Eyebrow>
               <h2 id="ways-in-heading" className="text-display-md mt-6">
-                Not looking for a full-time role yet?
+                <RiseText>Not looking for a full-time role yet?</RiseText>
               </h2>
             </Reveal>
           </div>
@@ -339,10 +340,10 @@ function Careers() {
                 variants={rise}
                 whileHover={reduce ? undefined : { y: -6 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                className="convex-light flex flex-col rounded-[1.75rem] p-8"
+                className="convex-light flex flex-col rounded-3xl p-8"
               >
                 <p className="eyebrow">{p.tag}</p>
-                <h3 className="mt-4 font-display text-ink" style={{ fontSize: '1.6rem' }}>
+                <h3 className="mt-4 font-display text-ink" style={{ fontSize: 'var(--text-subhead)' }}>
                   {p.title}
                 </h3>
                 <p className="mt-3 flex-1 font-sans text-body leading-relaxed text-ink-60">{p.body}</p>
@@ -368,17 +369,17 @@ function Careers() {
             <Reveal>
               <Eyebrow>How hiring works</Eyebrow>
               <h2 id="process-heading" className="text-display-md mt-6">
-                Fast, and built around your actual work.
+                <RiseText>Fast, and built around your actual work.</RiseText>
               </h2>
             </Reveal>
           </div>
-          <ol className="mt-14 grid list-none gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line p-0 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="mt-14 grid list-none gap-px overflow-hidden rounded-3xl border border-line bg-line p-0 sm:grid-cols-2 lg:grid-cols-5">
             {PROCESS.map((s) => (
               <li key={s.n} className="flex flex-col bg-paper p-7">
                 <span className="font-display text-2xl text-brass" style={{ fontVariantNumeric: 'tabular-nums' }}>
                   {s.n}
                 </span>
-                <h3 className="mt-4 font-display text-ink" style={{ fontSize: '1.2rem' }}>
+                <h3 className="mt-4 font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>
                   {s.title}
                 </h3>
                 <p className="mt-2 font-sans text-caption leading-relaxed text-ink-60">{s.body}</p>
@@ -394,7 +395,7 @@ function Careers() {
           <Reveal>
             <Eyebrow className="text-brass-soft">Introduce yourself</Eyebrow>
             <h2 id="cta-heading" className="text-display-md mt-6 text-canvas">
-              Don’t see your exact role?
+              <RiseText>Don’t see your exact role?</RiseText>
             </h2>
             <p className="mx-auto mt-5 max-w-xl font-sans text-body leading-relaxed text-canvas/70">
               We are always meeting sharp people early. Tell us what you would own

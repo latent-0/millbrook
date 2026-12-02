@@ -1,7 +1,11 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Glyph } from './ProductVisuals'
 import { PRODUCTS } from '../lib/products'
+import { usePointerHover } from '../lib/feel'
+
+/** Stagger index for .stagger-item (see styles.css). */
+const at = (i: number) => ({ '--i': i }) as CSSProperties
 
 /* ------------------------------------------------------------------ */
 /*  Layout primitives                                                  */
@@ -120,31 +124,32 @@ export function Wordmark({
 /*  Header                                                             */
 /* ------------------------------------------------------------------ */
 
+/* The firm leads; our own products sit last, behind the Products menu. */
 const NAV = [
-  { to: '/about', label: 'About' },
-  { to: '/cailyx', label: 'Products' },
-  { to: '/pricing', label: 'Pricing' },
+  { to: '/cores', label: 'Cores' },
+  { to: '/about', label: 'The Firm' },
   { to: '/case-studies', label: 'Case Studies' },
-  { to: '/founders-circle', label: 'Community' },
   { to: '/research', label: 'Research' },
   { to: '/blogs', label: 'Journal' },
+  { to: '/founders-circle', label: 'Community' },
+  { to: '/cailyx', label: 'Products' },
 ] as const
 
 /* Footer groups. Three short labelled columns rather than one long list, and
-   no route appears twice. Every file in src/routes stays reachable here. */
+   no route appears twice. Every page route stays reachable here (redirect-only
+   routes such as /services, /pricing and /engage are left out). */
 const FOOTER_LINKS = {
   product: [
-    { to: '/services', label: 'Services' },
     { to: '/products', label: 'Products' },
     { to: '/cailyx', label: 'Cailyx' },
     { to: '/motion', label: 'Motion' },
     { to: '/ai-visibility-score', label: 'AI Visibility Score' },
-    { to: '/pricing', label: 'Pricing' },
-    { to: '/research', label: 'Research' },
-    { to: '/case-studies', label: 'Case Studies' },
   ],
   firm: [
+    { to: '/cores', label: 'The Cores' },
     { to: '/about', label: 'About' },
+    { to: '/case-studies', label: 'Case Studies' },
+    { to: '/research', label: 'Research' },
     { to: '/founders-circle', label: 'Founders Circle' },
     { to: '/careers', label: 'Careers' },
     { to: '/scouts', label: 'Campus Scouts' },
@@ -185,7 +190,7 @@ export function StatusBadge({ p, dark = false }: { p: Product; dark?: boolean })
   // Tools carry no badge: only the platform products show a status.
   if (!p.status) return null
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-sans text-[0.68rem] tracking-wide ${tone}`}>
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-sans text-micro tracking-wide ${tone}`}>
       {p.status}
     </span>
   )
@@ -202,7 +207,7 @@ function PlatformCard({ p, onGo }: { p: Product; onGo: () => void }) {
         <Glyph k={p.key} size={44} />
         <StatusBadge p={p} dark />
       </span>
-      <span className="mt-5 block font-display text-[1.45rem] leading-none text-canvas">{p.name}</span>
+      <span className="mt-5 block font-display text-title leading-none text-canvas">{p.name}</span>
       <span className="mt-2 block font-sans text-caption leading-snug text-canvas/65">{p.line}</span>
       <ul className="mt-4 space-y-1.5">
         {p.facts.map((f) => (
@@ -223,8 +228,10 @@ function PlatformCard({ p, onGo }: { p: Product; onGo: () => void }) {
 function ProductsMenu({ light, pathname }: { light: boolean; pathname: string }) {
   const [open, setOpen] = useState(false)
   const wrap = useRef<HTMLDivElement | null>(null)
+  const toolList = useRef<HTMLUListElement | null>(null)
   const timer = useRef<number | undefined>(undefined)
   const active = PRODUCT_PATHS.some((p) => pathname.startsWith(p))
+  usePointerHover(toolList)
 
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
@@ -241,14 +248,25 @@ function ProductsMenu({ light, pathname }: { light: boolean; pathname: string })
     }
   }, [open])
 
+  // Hover waits a short intent beat so a pointer passing over the label on its
+  // way elsewhere doesn't flash the panel; focus opens at once. Leaving keeps
+  // the panel for a grace period so a diagonal move onto it doesn't close it.
+  const INTENT_MS = 40
+  const GRACE_MS = 180
   const enter = () => {
+    window.clearTimeout(timer.current)
+    if (open) return
+    timer.current = window.setTimeout(() => setOpen(true), INTENT_MS)
+  }
+  const focusIn = () => {
     window.clearTimeout(timer.current)
     setOpen(true)
   }
   const leave = () => {
     window.clearTimeout(timer.current)
-    timer.current = window.setTimeout(() => setOpen(false), 140)
+    timer.current = window.setTimeout(() => setOpen(false), GRACE_MS)
   }
+  useEffect(() => () => window.clearTimeout(timer.current), [])
   const platform = PRODUCTS.filter((p) => p.group === 'platform')
   const tools = PRODUCTS.filter((p) => p.group === 'tool')
   const close = () => setOpen(false)
@@ -259,7 +277,7 @@ function ProductsMenu({ light, pathname }: { light: boolean; pathname: string })
       className="relative"
       onMouseEnter={enter}
       onMouseLeave={leave}
-      onFocusCapture={enter}
+      onFocusCapture={focusIn}
       onBlurCapture={(e) => {
         if (wrap.current && !wrap.current.contains(e.relatedTarget as Node)) leave()
       }}
@@ -284,29 +302,33 @@ function ProductsMenu({ light, pathname }: { light: boolean; pathname: string })
       {/* The panel is always in the server-rendered HTML. It is hidden with
           `visibility`, never removed, so every link in it is crawlable. */}
       <div
-        className={`absolute left-1/2 top-full z-50 w-[46rem] -translate-x-1/2 pt-5 transition-all duration-200 ${
-          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'
-        }`}
+        data-open={open}
+        /* Products is the last nav item, so the panel opens from its right
+           edge; centring it would push 46rem past the viewport. */
+        className="nav-panel absolute right-0 top-full z-50 w-[46rem] pt-5"
       >
         <div className="overflow-hidden rounded-2xl border border-line bg-paper shadow-[0_34px_80px_-30px_rgba(26,23,18,0.5)]">
           <div className="grid grid-cols-12">
             <div className="col-span-8 p-4">
-              <p className="px-1 pb-3 font-sans text-[0.68rem] font-medium uppercase tracking-[0.18em] text-ink-45">The platform</p>
+              <p className="px-1 pb-3 font-sans text-micro font-medium uppercase tracking-[0.18em] text-ink-45">The platform</p>
               <div className="grid grid-cols-2 gap-3">
-                {platform.map((p) => (
-                  <PlatformCard key={p.key} p={p} onGo={close} />
+                {platform.map((p, i) => (
+                  <div key={p.key} className="stagger-item h-full" style={at(i)}>
+                    <PlatformCard p={p} onGo={close} />
+                  </div>
                 ))}
               </div>
             </div>
             <div className="col-span-4 border-l border-line bg-canvas-2 p-4">
-              <p className="px-1 pb-3 font-sans text-[0.68rem] font-medium uppercase tracking-[0.18em] text-ink-45">Tools</p>
-              <ul className="space-y-1">
-                {tools.map((p) => (
-                  <li key={p.key}>
-                    <a href={p.to} onClick={close} className="group/row flex items-start gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-paper">
+              <p className="px-1 pb-3 font-sans text-micro font-medium uppercase tracking-[0.18em] text-ink-45">Tools</p>
+              <ul ref={toolList} className="space-y-1">
+                {tools.map((p, i) => (
+                  <li key={p.key} className="stagger-item" style={at(platform.length + i)}>
+                    <a href={p.to} onClick={close} className="feel-row group/row flex items-start gap-3 rounded-lg px-2 py-2.5">
+                      <span aria-hidden className="feel-fill" />
                       <Glyph k={p.key} size={36} />
                       <span className="min-w-0 flex-1">
-                        <span className="block font-display text-[1.05rem] leading-tight text-ink">{p.name}</span>
+                        <span className="block font-display text-title-sm leading-tight text-ink">{p.name}</span>
                         <span className="mt-0.5 block font-sans text-label leading-snug text-ink-60">{p.short}</span>
                       </span>
                       <span aria-hidden className="pt-1 text-brass opacity-0 transition-all duration-200 group-hover/row:translate-x-0.5 group-hover/row:opacity-100">↗</span>
@@ -317,10 +339,10 @@ function ProductsMenu({ light, pathname }: { light: boolean; pathname: string })
               <p className="mt-3 px-2 font-sans text-label leading-snug text-ink-45">No account needed.</p>
             </div>
           </div>
-          <div className="flex items-center justify-between gap-4 border-t border-line bg-canvas px-5 py-3">
+          <div className="stagger-item flex items-center justify-between gap-4 border-t border-line bg-canvas px-5 py-3" style={at(platform.length + tools.length)}>
             <p className="font-sans text-label text-ink-60">Our team runs the platform for every client today.</p>
             <span className="flex flex-none items-center gap-5 font-sans text-label">
-              <Link to="/services" onClick={close} className="link-line text-ink-80">How we work</Link>
+              <Link to="/cores" onClick={close} className="link-line text-ink-80">The Cores</Link>
               <Link to="/products" onClick={close} className="link-line text-ink-80">All products →</Link>
             </span>
           </div>
@@ -353,6 +375,7 @@ export function Header() {
 
   return (
     <header
+      style={{ viewTransitionName: 'site-header' }}
       className={`sticky top-0 z-50 transition-colors duration-300 ${
         solid
           ? 'bg-canvas/85 backdrop-blur-md border-b border-line'
@@ -441,17 +464,22 @@ export function Header() {
 
       {/* Mobile menu. A 0fr to 1fr grid row animates to intrinsic height, so
           the panel can never clip the list the way a fixed max-height did. */}
+      {/* Opens on the draw curve; closes in under half the time. Its items
+          follow the panel down one after another (.stagger-item). */}
       <div
-        className={`grid bg-canvas transition-[grid-template-rows] duration-400 ease-out lg:hidden ${
-          open ? 'grid-rows-[1fr] border-t border-line' : 'grid-rows-[0fr] border-t border-transparent'
+        data-open={open}
+        className={`mobile-nav grid bg-canvas transition-[grid-template-rows] lg:hidden ${
+          open
+            ? 'grid-rows-[1fr] border-t border-line duration-[550ms] ease-draw'
+            : 'grid-rows-[0fr] border-t border-transparent duration-[220ms] ease-standard'
         }`}
       >
         <div className="overflow-hidden">
           <Container>
             <nav className="flex flex-col py-4">
-              {NAV.map((item) =>
+              {NAV.map((item, i) =>
                 item.label === 'Products' ? (
-                  <div key={item.to} className="py-1">
+                  <div key={item.to} className="stagger-item py-1" style={at(i)}>
                     <button
                       type="button"
                       aria-expanded={mobileProducts}
@@ -492,7 +520,8 @@ export function Header() {
                   key={item.to}
                   to={item.to}
                   onClick={() => setOpen(false)}
-                  className="font-display text-2xl py-3 text-ink-80"
+                  className="stagger-item font-display text-2xl py-3 text-ink-80"
+                  style={at(i)}
                   activeProps={{ className: 'text-ink', 'aria-current': 'page' }}
                   activeOptions={{ exact: false }}
                 >
@@ -500,13 +529,15 @@ export function Header() {
                 </Link>
                 ),
               )}
-              <Link
-                to="/contact"
-                onClick={() => setOpen(false)}
-                className="btn btn-primary mt-4 w-full"
-              >
-                Talk to us
-              </Link>
+              <div className="stagger-item mt-4" style={at(NAV.length)}>
+                <Link
+                  to="/contact"
+                  onClick={() => setOpen(false)}
+                  className="btn btn-primary w-full"
+                >
+                  Talk to us
+                </Link>
+              </div>
             </nav>
           </Container>
         </div>
@@ -542,16 +573,16 @@ export function Footer() {
             />
             <Wordmark tone="light" />
             <p className="mt-5 max-w-sm font-sans text-caption leading-relaxed text-canvas/60">
-              A fractional operating partner for AI-era growth. We make your
-              company the one AI assistants recommend, and run the go-to-market
-              and revenue operations behind it, on our own platform.
+              A growth and operating firm. Seven Cores, from revenue and
+              go-to-market to AI, product and brand, run as one partnership
+              for founders and the investors behind them.
             </p>
           </div>
 
           <div>
-            <p className="eyebrow eyebrow-light">Product</p>
+            <p className="eyebrow eyebrow-light">Firm</p>
             <ul className="mt-5 space-y-3 font-sans text-caption text-canvas/70">
-              {FOOTER_LINKS.product.map((item) => (
+              {FOOTER_LINKS.firm.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="link-line">
                     {item.label}
@@ -562,9 +593,9 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="eyebrow eyebrow-light">Firm</p>
+            <p className="eyebrow eyebrow-light">Products</p>
             <ul className="mt-5 space-y-3 font-sans text-caption text-canvas/70">
-              {FOOTER_LINKS.firm.map((item) => (
+              {FOOTER_LINKS.product.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="link-line">
                     {item.label}
@@ -613,8 +644,8 @@ export function Footer() {
             </ul>
             <div className="mt-4 space-y-3">
               <address className="font-sans text-caption not-italic leading-relaxed text-canvas/50">
-                <span className="block text-label uppercase tracking-[0.14em] text-canvas/40">
-                India
+                <span className="block text-label uppercase tracking-[0.14em] text-canvas/55">
+                  India
                 </span>
                 Regus, The Estate, 8th Floor
                 <br />
@@ -623,7 +654,7 @@ export function Footer() {
                 Karnataka, India
               </address>
               <address className="font-sans text-caption not-italic leading-relaxed text-canvas/50">
-                <span className="block text-label uppercase tracking-[0.14em] text-canvas/40">
+                <span className="block text-label uppercase tracking-[0.14em] text-canvas/55">
                   United Kingdom
                 </span>
                 Office 657, 18 Young St, Unit LGE
@@ -633,14 +664,14 @@ export function Footer() {
                 Scotland
               </address>
             </div>
-            <Link to="/contact" className="btn btn-light mt-6 !py-2.5 !px-5 text-label">
-              Get started
+            <Link to="/contact" search={{ plan: 'diagnostic' }} className="btn btn-light mt-6 !py-2.5 !px-5 text-label">
+              Run the diagnostic
             </Link>
           </div>
         </div>
 
         <hr className="mt-14 border-0 border-t border-night-line" />
-        <div className="mt-6 flex flex-col justify-between gap-3 font-sans text-label text-canvas/45 sm:flex-row">
+        <div className="mt-6 flex flex-col justify-between gap-3 font-sans text-label text-canvas/55 sm:flex-row">
           <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>© {new Date().getFullYear()} Rothenhall Partners. All rights reserved.</span>
             <Link to="/terms" className="link-line text-canvas/60 hover:text-canvas">

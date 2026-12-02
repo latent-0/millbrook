@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
+import { RiseText } from '../components/RiseText'
+import { InstrumentDial } from '../components/InstrumentDial'
 
 export const Route = createFileRoute('/ai-visibility-score')({
   head: () =>
@@ -100,7 +102,7 @@ function AIVisibilityScore() {
             <div className="md:col-span-7">
               <Reveal>
                 <Eyebrow>The framework</Eyebrow>
-                <h1 className="text-display-lg mt-8">The AI Visibility Score.</h1>
+                <h1 className="text-display-lg mt-8"><RiseText>The AI Visibility Score.</RiseText></h1>
               </Reveal>
             </div>
             <div className="md:col-span-5 flex items-end">
@@ -124,7 +126,7 @@ function AIVisibilityScore() {
               <p className="font-sans text-label uppercase tracking-[0.2em] text-brass-deep">
                 Definition
               </p>
-              <p className="mt-4 font-display text-ink" style={{ fontSize: 'clamp(1.3rem,2.4vw,1.75rem)', lineHeight: 1.32 }}>
+              <p className="mt-4 font-display text-ink" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.32 }}>
                 The <strong className="font-medium">AI Visibility Score</strong> is a
                 Rothenhall Partners framework: a 0 to 100 measure of how likely an
                 AI assistant is to recommend a company, rolled up from five weighted
@@ -151,7 +153,7 @@ function AIVisibilityScore() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>What it measures</Eyebrow>
-              <h2 className="text-display-md mt-6">Five weighted dimensions.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>Five weighted dimensions.</RiseText></h2>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
                 Each dimension answers one question a model implicitly asks before
                 it recommends you. The weights reflect what actually decides an AI
@@ -168,7 +170,7 @@ function AIVisibilityScore() {
                   style={{ borderTop: i === 0 ? 'none' : '1px solid var(--color-line)' }}
                 >
                   <div className="sm:col-span-2">
-                    <span className="font-display text-brass" style={{ fontSize: '2.4rem', lineHeight: 1 }}>
+                    <span className="font-display text-brass" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1 }}>
                       {d.w}
                     </span>
                     <span className="ml-1 font-sans text-label text-ink-45">pts</span>
@@ -177,7 +179,7 @@ function AIVisibilityScore() {
                     <p className="font-sans text-label uppercase tracking-[0.16em] text-brass-deep">
                       {d.name}
                     </p>
-                    <p className="mt-2 font-display text-ink" style={{ fontSize: '1.2rem', lineHeight: 1.2 }}>
+                    <p className="mt-2 font-display text-ink" style={{ fontSize: 'var(--text-title-sm)', lineHeight: 1.2 }}>
                       {d.q}
                     </p>
                   </div>
@@ -199,7 +201,7 @@ function AIVisibilityScore() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>How to read a score</Eyebrow>
-              <h2 className="text-display-md mt-6">Four bands.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>Four bands.</RiseText></h2>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
                 The number is a communication device. The band is what a founder
                 remembers.
@@ -210,10 +212,10 @@ function AIVisibilityScore() {
             {BANDS.map((b, i) => (
               <Reveal key={b.name} delay={i * 70} className="bg-canvas">
                 <div className="h-full p-8">
-                  <p className="font-display text-brass-deep tabular-nums" style={{ fontSize: '1.15rem' }}>
+                  <p className="font-display text-brass-deep tabular-nums" style={{ fontSize: 'var(--text-title-sm)' }}>
                     {b.r}
                   </p>
-                  <h3 className="mt-2 font-display" style={{ fontSize: '1.5rem' }}>
+                  <h3 className="mt-2 font-display" style={{ fontSize: 'var(--text-title)' }}>
                     {b.name}
                   </h3>
                   <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
@@ -232,7 +234,7 @@ function AIVisibilityScore() {
           <Reveal>
             <Eyebrow>How it is measured</Eyebrow>
             <h2 className="text-display-md mt-6">
-              Distributions, not a single screenshot.
+              <RiseText>Distributions, not a single screenshot.</RiseText>
             </h2>
           </Reveal>
           <div className="mt-10 space-y-6">
@@ -244,7 +246,7 @@ function AIVisibilityScore() {
             ].map(([t, b], i) => (
               <Reveal key={t} delay={i * 60}>
                 <div className="border-l-2 border-brass pl-5">
-                  <h3 className="font-display text-ink" style={{ fontSize: '1.2rem' }}>
+                  <h3 className="font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>
                     {t}
                   </h3>
                   <p className="mt-2 font-sans text-body leading-relaxed text-ink-60">
@@ -262,7 +264,7 @@ function AIVisibilityScore() {
         <Container width="narrow" className="py-24 sm:py-32">
           <Reveal>
             <Eyebrow>Claims discipline</Eyebrow>
-            <h2 className="text-display-md mt-6">What the score is not.</h2>
+            <h2 className="text-display-md mt-6"><RiseText>What the score is not.</RiseText></h2>
             <ul className="mt-8 space-y-3 font-sans text-body leading-relaxed text-ink-60">
               <li>Not a ranking. There is no position to hold in a synthesised answer.</li>
               <li>Not a guarantee. We move rates, never the outcome of any single response.</li>
@@ -279,7 +281,7 @@ function AIVisibilityScore() {
           <div className="max-w-3xl">
             <Reveal>
               <Eyebrow>Scores in the wild</Eyebrow>
-              <h2 className="text-display-md mt-6">The same measure, three companies.</h2>
+              <h2 className="text-display-md mt-6"><RiseText>The same measure, three companies.</RiseText></h2>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
                 The score is only useful if it is comparable. Here it is, applied to
                 three real diagnostics.
@@ -290,16 +292,19 @@ function AIVisibilityScore() {
             {EXAMPLES.map((e, i) => (
               <Reveal key={e.client} delay={i * 80}>
                 <div className="flex h-full flex-col rounded-2xl border border-line bg-canvas p-8">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-display text-brass-deep tabular-nums" style={{ fontSize: '3rem', lineHeight: 1 }}>
-                      {e.score}
-                    </span>
-                    <span className="font-sans text-label text-ink-45">/ 100</span>
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-display text-brass-deep tabular-nums" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1 }}>
+                        {e.score}
+                      </span>
+                      <span className="instrument-label text-ink-45">/ 100</span>
+                    </div>
+                    <InstrumentDial value={Number(e.score)} size={84} />
                   </div>
                   <p className="mt-3 font-sans text-label uppercase tracking-[0.16em] text-brass-deep">
                     {e.band}
                   </p>
-                  <h3 className="mt-4 font-display" style={{ fontSize: '1.35rem' }}>
+                  <h3 className="mt-4 font-display" style={{ fontSize: 'var(--text-title)' }}>
                     {e.client}
                   </h3>
                   <p className="mt-2 font-sans text-body leading-relaxed text-ink-60">
@@ -321,7 +326,7 @@ function AIVisibilityScore() {
       <section className="border-t border-line">
         <Container width="narrow" className="py-24 sm:py-32 text-center">
           <Reveal>
-            <h2 className="text-display-md">What is your AI Visibility Score?</h2>
+            <h2 className="text-display-md"><RiseText>What is your AI Visibility Score?</RiseText></h2>
             <p className="mx-auto mt-6 max-w-xl font-sans text-body leading-relaxed text-ink-60">
               We run the diagnostic on your public footprint and return the score,
               the five sub-scores, and the specific, reproducible reasons behind

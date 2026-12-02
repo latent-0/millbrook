@@ -140,7 +140,7 @@ function OverviewScreen() {
         </span>
       </div>
       <div className="grid gap-3 @2xl:grid-cols-4">
-        <div className="relative rounded-[14px] p-4 @2xl:col-span-2" style={{ background: M.navy, color: '#fff' }}>
+        <div className="relative rounded-2xl p-4 @2xl:col-span-2" style={{ background: M.navy, color: '#fff' }}>
           <Pin n={1} />
           <p style={{ fontSize: 10, letterSpacing: '.08em', textTransform: 'uppercase', fontWeight: 525, color: 'rgba(255,255,255,.6)' }}>Views · last 30 days</p>
           <div className="mt-2 flex items-baseline gap-2.5">
@@ -551,7 +551,7 @@ export function MotionTour() {
                     <span className="eyebrow eyebrow-light block" style={{ color: on ? 'var(--color-cognac-soft)' : undefined }}>
                       {String(n + 1).padStart(2, '0')} · {t.kicker}
                     </span>
-                    <span className="mt-1 block font-display text-canvas" style={{ fontSize: '1.15rem', lineHeight: 1.15 }}>{t.title}</span>
+                    <span className="mt-1 block font-display text-canvas" style={{ fontSize: 'var(--text-title-sm)', lineHeight: 1.15 }}>{t.title}</span>
                     <span className="hidden overflow-hidden font-sans text-caption leading-relaxed text-canvas/60 lg:block" style={{ maxHeight: on ? 140 : 0, opacity: on ? 1 : 0, marginTop: on ? 8 : 0, transition: 'all .35s ease' }}>
                       {t.body}
                     </span>
@@ -568,12 +568,12 @@ export function MotionTour() {
           <ol className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {cur.notes.map((n, k) => (
               <li key={n} className="flex items-start gap-3 font-sans text-caption leading-snug text-canvas/80">
-                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-cognac text-[0.68rem] font-semibold text-white">{k + 1}</span>
+                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-cognac text-micro font-semibold text-white">{k + 1}</span>
                 {n}
               </li>
             ))}
           </ol>
-          <p className="mt-5 font-sans text-label text-canvas/40">The Motion studio, shown with a sample brand. Figures and posts are illustrative.</p>
+          <p className="mt-5 font-sans text-label text-canvas/55">The Motion studio, shown with a sample brand. Figures and posts are illustrative.</p>
         </div>
       </div>
     </div>
@@ -590,7 +590,7 @@ export function BoardingPass() {
     <div ref={ref} className="grid gap-6 lg:grid-cols-12 lg:gap-8">
       <div className="relative lg:col-span-7">
         <div
-          className="relative overflow-hidden rounded-[1.6rem] text-ink"
+          className="relative overflow-hidden rounded-3xl text-ink"
           style={{ background: '#f7f3ea', boxShadow: '0 50px 90px -40px rgba(0,0,0,.8)', transform: seen ? 'rotate(-1.2deg)' : 'rotate(-4deg) translateY(30px)', opacity: seen ? 1 : 0, transition: 'all 1s cubic-bezier(.23,1,.32,1)' }}
         >
           <div className="grid sm:grid-cols-[1fr_auto]">
@@ -602,7 +602,7 @@ export function BoardingPass() {
               <div className="mt-8 flex items-center gap-4">
                 <div>
                   <p className="font-sans text-label text-ink-45">FROM</p>
-                  <p className="font-display" style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', lineHeight: 1, letterSpacing: '-.02em' }}>Idea</p>
+                  <p className="font-display" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1, letterSpacing: '-.02em' }}>Idea</p>
                 </div>
                 <svg viewBox="0 0 120 20" className="h-5 flex-1" aria-hidden>
                   <path d="M0 10h108" stroke="#9a7a4a" strokeWidth="1.5" strokeDasharray="3 5" />
@@ -610,7 +610,7 @@ export function BoardingPass() {
                 </svg>
                 <div className="text-right">
                   <p className="font-sans text-label text-ink-45">TO</p>
-                  <p className="font-display" style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', lineHeight: 1, letterSpacing: '-.02em' }}>Published</p>
+                  <p className="font-display" style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1, letterSpacing: '-.02em' }}>Published</p>
                 </div>
               </div>
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line-strong pt-5 font-sans text-caption">
@@ -657,7 +657,7 @@ export function BoardingPass() {
         <ul className="mt-5 space-y-3">
           {CHECKLIST.map((c, i) => (
             <li key={c} className="flex items-center gap-3 font-sans text-body text-canvas/85" style={{ opacity: seen ? 1 : 0, transform: seen ? 'none' : 'translateX(-10px)', transition: `all .6s cubic-bezier(.23,1,.32,1) ${400 + i * 260}ms` }}>
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-canvas/90 text-[0.7rem] text-night">✓</span>
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-canvas/90 text-micro text-night">✓</span>
               {c}
             </li>
           ))}
@@ -739,7 +739,7 @@ export function MotionWaitlist() {
       <button type="submit" disabled={status === 'submitting'} className="btn btn-cognac mt-2 w-full disabled:opacity-60">
         {status === 'submitting' ? 'Joining…' : 'Get on the boarding list'}
       </button>
-      <p className="text-center font-sans text-label text-canvas/40">We will only email you about Motion early access.</p>
+      <p className="text-center font-sans text-label text-canvas/55">We will only email you about Motion early access.</p>
     </form>
   )
 }

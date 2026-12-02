@@ -10,6 +10,7 @@ import {
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
 import { joinCommunity, type CommunityInput, SOURCE_OPTIONS } from '../server/inquiry'
+import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/founders-circle')({
   head: () =>
@@ -60,13 +61,13 @@ function Community() {
               {/* Pitch tile */}
               <motion.div
                 variants={rise}
-                className="convex-light flex flex-col justify-between rounded-[2rem] rounded-br-[5rem] p-8 sm:p-12 md:col-span-7"
+                className="convex-light flex flex-col justify-between rounded-3xl rounded-br-[5rem] p-8 sm:p-12 md:col-span-7"
               >
                 <div>
                   <Eyebrow>By invitation</Eyebrow>
                   <h1
                     className="mt-7 font-display"
-                    style={{ fontSize: 'clamp(2.6rem, 5.2vw, 4.8rem)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.02 }}
+                    style={{ fontSize: 'var(--fs-display-lg)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.02 }}
                   >
                     The Rothenhall{' '}
                     <span style={{ color: 'var(--color-cognac)' }}>Founders Circle.</span>
@@ -97,11 +98,11 @@ function Community() {
               {/* Offer strip */}
               <motion.div
                 variants={rise}
-                className="convex-light rounded-[2rem] rounded-tl-[4rem] p-8 text-center sm:p-10 md:col-span-12"
+                className="convex-light rounded-3xl rounded-tl-[4rem] p-8 text-center sm:p-10 md:col-span-12"
               >
                 <p
                   className="mx-auto max-w-3xl font-display"
-                  style={{ fontSize: 'clamp(1.4rem, 2.6vw, 2.1rem)', lineHeight: 1.3 }}
+                  style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.3 }}
                 >
                   Start with a{' '}
                   <span style={{ color: 'var(--color-cognac)' }}>free</span> AI
@@ -118,7 +119,7 @@ function Community() {
             <div className="max-w-2xl">
               <Reveal>
                 <Eyebrow>What members get</Eyebrow>
-                <h2 className="text-display-md mt-6">More than an invite.</h2>
+                <h2 className="text-display-md mt-6"><RiseText>More than an invite.</RiseText></h2>
               </Reveal>
             </div>
             <motion.div
@@ -134,12 +135,12 @@ function Community() {
                   variants={rise}
                   whileHover={reduce ? undefined : { y: -6 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                  className="convex-light rounded-[1.75rem] p-8 sm:p-10"
+                  className="convex-light rounded-3xl p-8 sm:p-10"
                 >
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cognac/10 font-display text-2xl text-cognac">
                     {b.n}
                   </span>
-                  <h3 className="mt-6 font-display text-ink" style={{ fontSize: '1.6rem' }}>
+                  <h3 className="mt-6 font-display text-ink" style={{ fontSize: 'var(--text-subhead)' }}>
                     {b.title}
                   </h3>
                   <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
@@ -220,14 +221,14 @@ function InviteFlow() {
   }
 
   const shell =
-    'convex-light relative overflow-hidden rounded-[2rem] rounded-tr-[5rem] p-8 sm:p-10'
+    'convex-light relative overflow-hidden rounded-3xl rounded-tr-[5rem] p-8 sm:p-10'
   // Soft cognac duotone wash so the form tile reads as the focal surface.
   const formBg: React.CSSProperties = {
     background:
       'linear-gradient(155deg, rgba(198,124,72,0.24), rgba(240,225,205,0.35) 45%, rgba(247,243,234,0.2) 100%), var(--color-paper)',
   }
   const fieldCls =
-    'w-full border-0 border-b border-line bg-transparent pb-3 font-display text-[1.25rem] text-ink transition-colors placeholder:text-ink-45 focus:border-cognac disabled:opacity-60 sm:text-[2rem]'
+    'w-full border-0 border-b border-line bg-transparent pb-3 font-display text-title text-ink transition-colors placeholder:text-ink-45 focus:border-cognac disabled:opacity-60 sm:text-subhead'
   const questionCls =
     'mb-3 block font-sans text-caption font-medium tracking-wide text-ink-80'
 
@@ -236,7 +237,7 @@ function InviteFlow() {
       <div className={`${shell} flex h-full min-h-[20rem] flex-col justify-center`} style={formBg}>
         <Watermark />
         <div className="relative">
-          <p className="font-display text-ink" style={{ fontSize: '1.9rem' }}>
+          <p className="font-display text-ink" style={{ fontSize: 'var(--text-subhead)' }}>
             You’re in the queue.
           </p>
           <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">

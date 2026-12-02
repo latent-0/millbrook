@@ -3,6 +3,7 @@ import { motion, MotionConfig, useReducedMotion, type Variants } from 'motion/re
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
 import { gmailCompose } from '../lib/contact'
+import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/scouts')({
   head: () =>
@@ -203,7 +204,7 @@ function Scouts() {
               <motion.div variants={rise} key={f.l} className="bg-night px-5 py-5">
                 <dt className="sr-only">{f.l}</dt>
                 <dd className="m-0">
-                  <span className="font-display text-cognac-soft" style={{ fontSize: '1.9rem', fontVariantNumeric: 'tabular-nums' }}>
+                  <span className="font-display text-cognac-soft" style={{ fontSize: 'var(--text-subhead)', fontVariantNumeric: 'tabular-nums' }}>
                     {f.n}
                   </span>
                   <p className="mt-1 font-sans text-label uppercase tracking-[0.14em] text-canvas/60">
@@ -223,7 +224,7 @@ function Scouts() {
             <Reveal>
               <Eyebrow>Why it is worth your semester</Eyebrow>
               <h2 id="why-heading" className="text-display-md mt-6">
-                A portfolio, a credential, and a head start in a category just forming.
+                <RiseText>A portfolio, a credential, and a head start in a category just forming.</RiseText>
               </h2>
             </Reveal>
           </div>
@@ -237,7 +238,7 @@ function Scouts() {
             {WHY.map((w) => (
               <motion.li key={w.title} variants={rise} className="convex-light rounded-2xl p-8">
                 <p className="eyebrow">{w.k}</p>
-                <h3 className="mt-4 font-display text-ink" style={{ fontSize: '1.5rem' }}>{w.title}</h3>
+                <h3 className="mt-4 font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>{w.title}</h3>
                 <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">{w.body}</p>
               </motion.li>
             ))}
@@ -251,7 +252,7 @@ function Scouts() {
           <div className="max-w-2xl">
             <Reveal>
               <Eyebrow>The journey</Eyebrow>
-              <h2 id="journey-heading" className="text-display-md mt-6">Four tiers over three months. You climb by shipping.</h2>
+              <h2 id="journey-heading" className="text-display-md mt-6"><RiseText>Four tiers over three months. You climb by shipping.</RiseText></h2>
               <p className="mt-5 font-sans text-body leading-relaxed text-ink-60">
                 Everyone starts as a Scout. Keep the weekly rhythm and hit each
                 checkpoint to rank up. Higher tiers earn better swag, deeper
@@ -277,7 +278,7 @@ function Scouts() {
                 <span className={`font-sans text-label uppercase tracking-[0.16em] ${t.peak ? 'text-cognac-soft' : 'text-ink-45'}`}>
                   {t.step}
                 </span>
-                <h3 className="mt-2 font-display" style={{ fontSize: '1.7rem', lineHeight: 1.05 }}>{t.name}</h3>
+                <h3 className="mt-2 font-display" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.05 }}>{t.name}</h3>
                 <span className={`mt-1 font-sans text-caption font-medium ${t.peak ? 'text-cognac-soft' : 'text-cognac-deep'}`}>{t.when}</span>
                 <p className={`mt-4 border-t pt-4 font-sans text-caption leading-relaxed ${t.peak ? 'border-night-line text-canvas/65' : 'border-line text-ink-60'}`}>{t.req}</p>
                 <ul className="mt-4 flex list-none flex-col gap-2 p-0">
@@ -300,7 +301,7 @@ function Scouts() {
           <div className="max-w-2xl">
             <Reveal>
               <Eyebrow>What you actually do</Eyebrow>
-              <h2 id="rhythm-heading" className="text-display-md mt-6">Two posts a week is the backbone. Everything else stacks on top.</h2>
+              <h2 id="rhythm-heading" className="text-display-md mt-6"><RiseText>Two posts a week is the backbone. Everything else stacks on top.</RiseText></h2>
             </Reveal>
           </div>
           <div className="mt-14 grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
@@ -346,7 +347,7 @@ function Scouts() {
           <div className="max-w-2xl">
             <Reveal>
               <Eyebrow>The concept menu</Eyebrow>
-              <h2 id="concepts-heading" className="text-display-md mt-6">Claim a topic, own the angle.</h2>
+              <h2 id="concepts-heading" className="text-display-md mt-6"><RiseText>Claim a topic, own the angle.</RiseText></h2>
               <p className="mt-5 font-sans text-body leading-relaxed text-ink-60">
                 Every post teaches one idea and points back to Rothenhall. Pick the
                 level that fits where you are. More get added each month.
@@ -362,7 +363,7 @@ function Scouts() {
           >
             {CONCEPTS.map((c) => (
               <motion.div key={c.group} variants={rise}>
-                <h3 className="inline-block border-b-2 border-brass pb-2 font-display text-ink" style={{ fontSize: '1.2rem' }}>{c.group}</h3>
+                <h3 className="inline-block border-b-2 border-brass pb-2 font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>{c.group}</h3>
                 <ol className="mt-5 flex list-none flex-col gap-3 p-0">
                   {c.items.map((it, i) => (
                     <li key={it} className="flex gap-3 font-sans text-caption leading-snug text-ink-80">
@@ -385,7 +386,7 @@ function Scouts() {
           <div className="max-w-2xl">
             <Reveal>
               <Eyebrow className="eyebrow-light">The swag ladder</Eyebrow>
-              <h2 id="swag-heading" className="text-display-md mt-6 text-canvas">Gear you earn, not gear you are given.</h2>
+              <h2 id="swag-heading" className="text-display-md mt-6 text-canvas"><RiseText>Gear you earn, not gear you are given.</RiseText></h2>
               <p className="mt-5 font-sans text-body leading-relaxed text-canvas/65">
                 Each checkpoint opens the next drop. Wear it, and you carry the
                 brand across campus.
@@ -444,7 +445,7 @@ function Scouts() {
           <div className="max-w-2xl">
             <Reveal>
               <Eyebrow>Beyond the swag</Eyebrow>
-              <h2 id="rewards-heading" className="text-display-md mt-6">Three things that outlast the cohort.</h2>
+              <h2 id="rewards-heading" className="text-display-md mt-6"><RiseText>Three things that outlast the cohort.</RiseText></h2>
             </Reveal>
           </div>
           <motion.div
@@ -462,7 +463,7 @@ function Scouts() {
                 transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                 className="convex-light rounded-2xl p-8"
               >
-                <h3 className="font-display text-ink" style={{ fontSize: '1.5rem' }}>{r.title}</h3>
+                <h3 className="font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>{r.title}</h3>
                 <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">{r.body}</p>
               </motion.article>
             ))}
@@ -476,7 +477,7 @@ function Scouts() {
           <Reveal>
             <Eyebrow className="eyebrow-light">Cohort I is open</Eyebrow>
             <h2 id="apply-heading" className="text-display-md mt-6 text-canvas">
-              Ready to be the reason AI knows a company exists?
+              <RiseText>Ready to be the reason AI knows a company exists?</RiseText>
             </h2>
             <p className="mx-auto mt-5 max-w-xl font-sans text-body leading-relaxed text-canvas/70">
               We are taking up to 40 Scouts this cohort, across a handful of
