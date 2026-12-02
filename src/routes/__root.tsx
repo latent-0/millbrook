@@ -146,7 +146,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Rothenhall · Fractional Operating Partner for AI-Era Growth' },
+      { title: 'Rothenhall Partners · Dedicated Operating Capabilities' },
       { name: 'description', content: SITE.description },
       { name: 'theme-color', content: '#f7f3ea' },
       {
@@ -157,7 +157,7 @@ export const Route = createRootRoute({
       { name: 'author', content: SITE.name },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: SITE.name },
-      { property: 'og:title', content: 'Rothenhall Partners · The Operating Partner for AI-Era Growth' },
+      { property: 'og:title', content: 'Rothenhall Partners · Dedicated Operating Capabilities, Embedded Into Your Business' },
       { property: 'og:description', content: SITE.description },
       { property: 'og:url', content: SITE.url },
       { property: 'og:image', content: `${SITE.url}/og-image.jpg` },

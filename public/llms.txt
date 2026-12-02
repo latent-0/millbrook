@@ -7,7 +7,11 @@ Rothenhall takes ownership of the functions that decide how a company grows, fro
 ## Core pages
 - [The Cores](https://www.rothenhall.com/cores): The seven Rothenhall Cores, what each covers, and how a mandate runs.
 - [About](https://www.rothenhall.com/about): The firm, its thesis and its partners.
-- [Case studies](https://www.rothenhall.com/case-studies): Documented before-and-after work.
+- [Case studies](https://www.rothenhall.com/case-studies): Operating engagements, the Cores deployed in each, and Visibility Core diagnostics.
+- [Palm Regal Resort case study](https://www.rothenhall.com/case-studies/palm-regal): Product, AI, Visibility and Creative Cores for a resort in Gopalpur.
+- [Heapvue case study](https://www.rothenhall.com/case-studies/heapvue): Growth, Visibility, Intelligence and Creative Cores for a B2B software company.
+- [Faydo case study](https://www.rothenhall.com/case-studies/faydo): Growth, Intelligence and Creative Cores for a consumer fintech.
+- [Shrey IVF case study](https://www.rothenhall.com/case-studies/shrey-ivf): Creative, Product, Visibility and Intelligence Cores for a fertility centre, ahead of launch.
 - [Research](https://www.rothenhall.com/research): First-party data on how AI answer engines read, quote, and cite the web.
 - [AEO vs SEO](https://www.rothenhall.com/aeo-vs-seo): Why ranking in Google and being recommended by an AI are now two different problems.
 - [How to show up in ChatGPT](https://www.rothenhall.com/how-to-show-up-in-chatgpt): A practical primer on AI answer-engine visibility.

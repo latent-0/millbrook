@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
 import { CORES } from '../lib/cores'
+import { engagementsFor } from '../lib/engagements'
 import { RiseText } from '../components/RiseText'
 
 export const Route = createFileRoute('/cores')({
@@ -131,6 +132,21 @@ function Cores() {
                       </li>
                     ))}
                   </ul>
+                  {engagementsFor(c.id).length > 0 && (
+                    <div className="mt-8 flex flex-wrap items-center gap-2">
+                      <span className="eyebrow mr-2">Brands served</span>
+                      {engagementsFor(c.id).map((e) => (
+                        <Link
+                          key={e.slug}
+                          to="/case-studies/$slug"
+                          params={{ slug: e.slug }}
+                          className="rounded-full border border-line-strong px-4 py-1.5 font-sans text-caption text-ink-80 transition-colors hover:border-cognac hover:text-cognac-deep"
+                        >
+                          {e.client}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </Reveal>
               </div>
             </div>

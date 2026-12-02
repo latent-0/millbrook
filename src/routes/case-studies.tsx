@@ -2,14 +2,16 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
 import { RiseText } from '../components/RiseText'
+import { CORES } from '../lib/cores'
+import { ENGAGEMENTS } from '../lib/engagements'
 
 export const Route = createFileRoute('/case-studies')({
   head: () =>
     seo({
       path: '/case-studies',
-      title: 'Case Studies · Proof of AI-Era Growth · Rothenhall Partners',
+      title: 'Case Studies · Operating Engagements · Rothenhall Partners',
       description:
-        'How Rothenhall documents before-and-after proof across AI answer-engine visibility, go-to-market, and revenue operations. Credibility earned in results, not claims.',
+        'Operating engagements with Palm Regal Resort, Heapvue, Faydo and Shrey IVF: the Rothenhall Cores deployed, what was built and operated, and what moved.',
     }),
   component: CaseStudies,
 })
@@ -149,6 +151,84 @@ function CaseStudies() {
         </Container>
       </section>
 
+      {/* Operating engagements */}
+      <section className="border-b border-line">
+        <Container className="py-24 sm:py-32">
+          <div className="max-w-3xl">
+            <Reveal>
+              <Eyebrow>Operating engagements</Eyebrow>
+              <h2 className="text-display-md mt-6"><RiseText>One mandate, several Cores.</RiseText></h2>
+              <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
+                Each engagement shows the Cores we deployed, what we built and
+                operated, and what moved, with the limits of the evidence stated.
+              </p>
+            </Reveal>
+          </div>
+          <div className="mt-16 grid items-stretch gap-6 md:grid-cols-2">
+            {ENGAGEMENTS.map((e, i) => (
+              <Reveal key={e.slug} delay={i * 80} className="h-full">
+                <Link
+                  to="/case-studies/$slug"
+                  params={{ slug: e.slug }}
+                  className="group flex h-full flex-col rounded-2xl border border-line bg-paper p-8 transition-colors hover:border-brass sm:p-10"
+                >
+                  <Eyebrow>{e.sector}</Eyebrow>
+                  <h3 className="mt-4 font-display" style={{ fontSize: 'var(--text-subhead)' }}>{e.client}</h3>
+                  <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">{e.headline}</p>
+                  <div className="mt-6 flex items-baseline gap-3">
+                    <span className="font-display text-4xl text-brass tabular-nums">{e.stats[0].value}</span>
+                    <span className="font-sans text-label leading-snug text-ink-45">{e.stats[0].label}</span>
+                  </div>
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {e.cores.map((c) => (
+                      <li key={c.id} className="rounded-full bg-canvas-2 px-3 py-1 font-sans text-label text-ink-80">
+                        {CORES.find((x) => x.id === c.id)?.name}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="mt-auto pt-8 font-sans text-caption font-medium text-ink">
+                    Read the case study <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* Brands by Core */}
+          <Reveal delay={120}>
+            <div className="mt-16 overflow-x-auto">
+              <table className="w-full min-w-[46rem] border-collapse text-center font-sans text-caption">
+                <caption className="eyebrow mb-4 text-left">Brands served, by Core</caption>
+                <thead>
+                  <tr className="border-b border-ink">
+                    <th scope="col" className="py-3 text-left font-medium text-brass-deep">Brand</th>
+                    {CORES.map((c) => (
+                      <th key={c.id} scope="col" className="px-2 py-3 font-medium text-brass-deep">{c.name.replace(' Core', '')}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {ENGAGEMENTS.map((e) => (
+                    <tr key={e.slug} className="border-b border-line">
+                      <th scope="row" className="py-4 text-left font-medium text-ink">{e.client}</th>
+                      {CORES.map((c) => {
+                        const on = e.cores.some((x) => x.id === c.id)
+                        return (
+                          <td key={c.id} className="px-2 py-4">
+                            <span aria-hidden="true" className={`inline-block h-3.5 w-3.5 rounded-full border ${on ? 'border-cognac bg-cognac' : 'border-line-strong'}`} />
+                            <span className="sr-only">{on ? 'Deployed' : 'Not deployed'}</span>
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
       {/* Anatomy of a case study */}
       <section>
         <Container className="py-24 sm:py-32">
@@ -224,10 +304,10 @@ function CaseStudies() {
         <Container className="py-24 sm:py-32">
           <div className="max-w-3xl">
             <Reveal>
-              <Eyebrow>Documented engagements</Eyebrow>
-              <h2 className="text-display-md mt-6"><RiseText>The proof, client by client.</RiseText></h2>
+              <Eyebrow>Visibility Core diagnostics</Eyebrow>
+              <h2 className="text-display-md mt-6"><RiseText>Where a mandate often begins.</RiseText></h2>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
-                Every engagement opens with the same diagnostic: a measured AI
+                A Visibility Core diagnostic produces a measured AI
                 Visibility Score and the specific, reproducible reasons an
                 assistant does or does not recommend the company. Read the full
                 brief for any of them.

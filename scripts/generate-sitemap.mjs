@@ -94,6 +94,12 @@ for (const name of readdirSync(routesDir).sort()) {
   }
 }
 
+// Case study pages are a dynamic route backed by a static list, so add them here.
+const engagementsFile = `${root}src/lib/engagements.ts`
+for (const m of readFileSync(engagementsFile, 'utf8').matchAll(/slug: '([^']+)'/g)) {
+  pages.set(`/case-studies/${m[1]}`, engagementsFile)
+}
+
 // Home first, then alphabetical.
 const ordered = [...pages.keys()].sort((a, b) => {
   if (a === '/') return -1
