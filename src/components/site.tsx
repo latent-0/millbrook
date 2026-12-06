@@ -573,9 +573,9 @@ export function Footer() {
             />
             <Wordmark tone="light" />
             <p className="mt-5 max-w-sm font-sans text-caption leading-relaxed text-canvas/60">
-              A growth and operating firm. Seven Cores, from revenue and
-              go-to-market to AI, product and brand, run as one partnership
-              for founders and the investors behind them.
+              An AI marketing firm. Four Cores, growth, visibility, creative
+              and AI, run as one partnership for founders and the investors
+              behind them.
             </p>
           </div>
 
@@ -678,7 +678,7 @@ export function Footer() {
               Terms
             </Link>
           </p>
-          <p className="tracking-wide">AEO · GEO · GTM · RevOps · Growth Operating</p>
+          <p className="tracking-wide">AI Marketing · SEO · GEO · Paid Media · Creative</p>
         </div>
       </Container>
     </footer>

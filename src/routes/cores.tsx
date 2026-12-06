@@ -11,7 +11,7 @@ export const Route = createFileRoute('/cores')({
       path: '/cores',
       title: 'The Rothenhall Cores · Rothenhall Partners',
       description:
-        'Rothenhall Partners is organised around seven Cores: Revenue, Growth, Visibility, AI, Product, Intelligence and Creative. Clients engage one Core or several under a single mandate, with one accountable partner.',
+        'Rothenhall Partners is an AI marketing firm organised around four Cores: Growth, Visibility, Creative and AI. Clients engage one Core or several under a single mandate, with one accountable partner.',
     }),
   component: Cores,
 })
@@ -67,7 +67,7 @@ function Cores() {
               <Reveal>
                 <Eyebrow>The Rothenhall Cores</Eyebrow>
                 <h1 className="text-display-lg mt-8 max-w-3xl">
-                  <RiseText>Seven Cores.{' '}
+                  <RiseText>Four Cores.{' '}
                   <span style={{ color: 'var(--color-cognac)' }}>One accountable partner.</span></RiseText>
                 </h1>
               </Reveal>
@@ -75,10 +75,10 @@ function Cores() {
             <div className="md:col-span-4">
               <Reveal delay={100}>
                 <p className="font-sans text-body leading-relaxed text-ink-60">
-                  Rothenhall Partners builds and operates the functions that
-                  decide how a company grows. Each Core is a standing team with
-                  its own leadership, method and tools. Clients engage one Core,
-                  or several under a single mandate.
+                  Rothenhall Partners is an AI marketing firm. Each Core is a
+                  standing team with its own leadership, method and tools, and
+                  AI runs through all four. Clients engage one Core, or several
+                  under a single mandate.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4">
                   <Link to="/contact" className="btn btn-primary">

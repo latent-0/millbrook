@@ -13,7 +13,7 @@ const HEADER = '4.75rem'
 /* Save the supplied skyline photo here: public/hero-skyline.jpg */
 const BACKGROUND_IMAGE = '/hero-skyline.jpg'
 
-const TITLE_LINES = ['The firm behind', 'companies built', 'to lead.']
+const TITLE_LINES = ['AI marketing', 'for companies', 'built to lead.']
 
 /* -- Entrance animations -- */
 

@@ -28,7 +28,7 @@ export const Route = createFileRoute('/contact')({
 })
 
 /* What the inquiry is about. The Core options come from lib/cores, so the
-   form always lists the same seven Cores as the rest of the site. */
+   form always lists the same four Cores as the rest of the site. */
 const TYPES = [
   { value: 'diagnostic', label: 'A first read' },
   ...CORES.map((c) => ({ value: c.id, label: c.name })),
@@ -58,7 +58,8 @@ const ERROR_KEYS: Array<[RegExp, keyof InquiryInput]> = [
 ]
 
 /** Ad and campaign links may use these names for an existing option. */
-const PLAN_ALIASES: Record<string, string> = { visibility: 'diagnostic' }
+// Old Core ids from the seven-Core site map to the Core they merged into.
+const PLAN_ALIASES: Record<string, string> = { visibility: 'diagnostic', revenue: 'growth', product: 'ai', intelligence: 'ai' }
 
 /** Campaign tags worth keeping with an inquiry, read from the landing URL. */
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid']

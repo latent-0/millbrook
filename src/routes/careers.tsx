@@ -194,15 +194,15 @@ function Careers() {
             <Reveal>
               <Eyebrow>What we are building</Eyebrow>
               <h2 id="building-heading" className="text-display-md mt-6">
-                <RiseText>An operating partner for the AI era.</RiseText>
+                <RiseText>A marketing partner for the AI era.</RiseText>
               </h2>
             </Reveal>
             <Reveal>
               <div className="max-w-xl font-sans text-body leading-relaxed text-ink-60">
                 <p>
-                  Rothenhall is a growth and operating firm for founder-led
-                  and growing companies. Seven Cores, from revenue and
-                  go-to-market to AI, product and brand, run as one partnership.
+                  Rothenhall is an AI marketing firm for founder-led and
+                  growing companies. Four Cores, growth, visibility, creative
+                  and AI, run as one partnership.
                 </p>
                 <p className="mt-4">
                   Cailyx is the platform we have built on top of it: an agentic system that diagnoses why a company is invisible to answer engines,

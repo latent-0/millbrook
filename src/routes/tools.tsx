@@ -86,7 +86,7 @@ function Tools() {
               Want this level of build for your own company?
             </h2>
             <p className="mx-auto mt-6 max-w-xl font-sans text-body leading-relaxed text-canvas/70">
-              Rothenhall Partners is a growth and operating firm. Seven Cores, run as one partnership.
+              Rothenhall Partners is an AI marketing firm. Four Cores, run as one partnership.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
               <Link to="/contact" className="btn btn-light">Talk to us</Link>

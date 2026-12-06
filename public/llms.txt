@@ -1,17 +1,17 @@
 # Rothenhall Partners
 
-> Rothenhall Partners is a growth and operating firm for founder-led companies and the investors behind them. The firm is organised around seven Cores, Revenue, Growth, Visibility, AI, Product, Intelligence and Creative, and runs them as one partnership with one accountable partner.
+> Rothenhall Partners is an AI marketing firm for founder-led companies and the investors behind them. The firm is organised around four Cores, Growth, Visibility, Creative and AI, and runs them as one partnership with one accountable partner.
 
-Rothenhall takes ownership of the functions that decide how a company grows, from pipeline and go-to-market to AI search visibility, AI agents, product, market intelligence and brand. Clients engage one Core, or several under a single mandate set out in a Statement of Work. The firm is based in Bengaluru with an office in Edinburgh, and works with companies in India, Europe and the US. Results are reported as rates and ranges, never as rankings, and no placement in any individual AI answer is ever promised.
+Rothenhall runs the marketing and advertising that decide how a company grows, from go-to-market, paid media and outbound to AI search visibility, brand and campaign creative, with AI agents, automation and marketing intelligence under all of it. Clients engage one Core, or several under a single mandate set out in a Statement of Work. The firm is based in Bengaluru with an office in Edinburgh, and works with companies in India, Europe and the US. Results are reported as rates and ranges, never as rankings, and no placement in any individual AI answer is ever promised.
 
 ## Core pages
-- [The Cores](https://www.rothenhall.com/cores): The seven Rothenhall Cores, what each covers, and how a mandate runs.
+- [The Cores](https://www.rothenhall.com/cores): The four Rothenhall Cores, what each covers, and how a mandate runs.
 - [About](https://www.rothenhall.com/about): The firm, its thesis and its partners.
 - [Case studies](https://www.rothenhall.com/case-studies): Operating engagements, the Cores deployed in each, and Visibility Core diagnostics.
-- [Palm Regal Resort case study](https://www.rothenhall.com/case-studies/palm-regal): Product, AI, Visibility and Creative Cores for a resort in Gopalpur.
-- [Heapvue case study](https://www.rothenhall.com/case-studies/heapvue): Growth, Visibility, Intelligence and Creative Cores for a B2B software company.
-- [Faydo case study](https://www.rothenhall.com/case-studies/faydo): Growth, Intelligence and Creative Cores for a consumer fintech.
-- [Shrey IVF case study](https://www.rothenhall.com/case-studies/shrey-ivf): Creative, Product, Visibility and Intelligence Cores for a fertility centre, ahead of launch.
+- [Palm Regal Resort case study](https://www.rothenhall.com/case-studies/palm-regal): AI, Visibility and Creative Cores for a resort in Gopalpur.
+- [Heapvue case study](https://www.rothenhall.com/case-studies/heapvue): Growth, Visibility, AI and Creative Cores for a B2B software company.
+- [Faydo case study](https://www.rothenhall.com/case-studies/faydo): Growth, AI and Creative Cores for a consumer fintech.
+- [Shrey IVF case study](https://www.rothenhall.com/case-studies/shrey-ivf): Building the Shrey IVF fertility brand on a trusted hospital's reputation; phase one (position, identity, voice and first brand experience) complete, ahead of launch.
 - [Research](https://www.rothenhall.com/research): First-party data on how AI answer engines read, quote, and cite the web.
 - [AEO vs SEO](https://www.rothenhall.com/aeo-vs-seo): Why ranking in Google and being recommended by an AI are now two different problems.
 - [How to show up in ChatGPT](https://www.rothenhall.com/how-to-show-up-in-chatgpt): A practical primer on AI answer-engine visibility.
@@ -19,16 +19,13 @@ Rothenhall takes ownership of the functions that decide how a company grows, fro
 - [Contact](https://www.rothenhall.com/contact): Discuss a mandate or request a first read.
 
 ## The Rothenhall Cores
-- Revenue Core: B2B prospecting, outbound and pipeline generation.
-- Growth Core: go-to-market, marketing and customer acquisition.
+- Growth Core: go-to-market, paid media, outbound and B2B prospecting, and pipeline, read on cost per lead and conversion.
 - Visibility Core: SEO, GEO and AI search visibility, measured against a defined query set across ChatGPT, Perplexity, Google AI Overviews, Google AI Mode and Gemini.
-- AI Core: AI agents, automation and integrations, built for a specific team.
-- Product Core: product management and engineering; new products built from scratch, or existing products taken over and carried forward.
-- Intelligence Core: market research and competitive intelligence.
-- Creative Core: branding, content and design.
+- Creative Core: brand, campaign and ad creative, content and social.
+- AI Core: AI marketing agents and lead concierges, marketing automation, conversion platforms, and market and competitor intelligence.
 
 ## Facts
-- Entity: Rothenhall Partners, a growth and operating firm. Distinct from any similarly named financial or capital firm.
+- Entity: Rothenhall Partners, an AI marketing firm. Distinct from any similarly named financial or capital firm.
 - Serves: founder-led and growing companies in India, Europe and the US, and the funds and portfolios behind them.
 - Commercial terms are agreed with each client and set out in a Statement of Work. The firm does not publish prices.
 - Measurement standard: at least five runs per prompt across at least two geographies; distributions reported, never rankings; every number sourced and caveated; no guaranteed placement.

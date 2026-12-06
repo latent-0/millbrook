@@ -98,6 +98,8 @@ function CaseStudy() {
         </Container>
       </section>
 
+      {e.metrics && <Metrics metrics={e.metrics} />}
+
       {/* Cores and work */}
       <section className="border-t border-line bg-canvas-2">
         <Container className="py-20 sm:py-24">
@@ -188,6 +190,38 @@ function CaseStudy() {
         </Container>
       </section>
     </>
+  )
+}
+
+function Metrics({ metrics }: { metrics: NonNullable<Engagement['metrics']> }) {
+  return (
+    <section className="border-t border-line">
+      <Container className="py-20 sm:py-24">
+        <Reveal>
+          <Eyebrow>Performance read</Eyebrow>
+          <h2 className="text-display-md mt-6 max-w-3xl"><RiseText>{metrics.title}</RiseText></h2>
+        </Reveal>
+        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {metrics.rows.map((m, i) => {
+            const measured = /\d/.test(m.value)
+            return (
+              <Reveal key={m.term} delay={i * 60} className="bg-paper">
+                <div className="flex h-full flex-col p-7">
+                  <p className="eyebrow">{m.term}</p>
+                  <p
+                    className={`mt-4 font-display tabular-nums ${measured ? 'text-4xl text-brass' : 'text-ink-45'}`}
+                    style={measured ? undefined : { fontSize: 'var(--text-title)' }}
+                  >
+                    {m.value}
+                  </p>
+                  <p className="mt-3 font-sans text-caption leading-relaxed text-ink-60">{m.note}</p>
+                </div>
+              </Reveal>
+            )
+          })}
+        </div>
+      </Container>
+    </section>
   )
 }
 

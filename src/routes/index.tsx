@@ -17,9 +17,9 @@ export const Route = createFileRoute('/')({
   head: () =>
     seo({
       path: '/',
-      title: 'Rothenhall Partners · The Growth and Operating Firm',
+      title: 'Rothenhall Partners · The AI Marketing Firm',
       description:
-        'Rothenhall Partners is a growth and operating firm. Seven Cores, Revenue, Growth, Visibility, AI, Product, Intelligence and Creative, run as one partnership for founders and the investors behind them, from Bengaluru and Edinburgh.',
+        'Rothenhall Partners is an AI marketing firm. Four Cores, Growth, Visibility, Creative and AI, run as one partnership for founders and the investors behind them, from Bengaluru and Edinburgh.',
     }),
   component: Home,
 })
@@ -80,10 +80,10 @@ function FirstStep() {
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
               <p className="font-display text-ink" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.2 }}>
-                Seven Cores. One accountable partner.
+                Four Cores. One accountable partner.
               </p>
               <p className="mt-2 font-sans text-caption text-ink-60">
-                Revenue, growth, visibility, AI, product, intelligence and brand, run as one firm.
+                Growth, visibility, creative and AI, run as one marketing firm.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -146,17 +146,17 @@ function TheShift() {
             <Reveal>
               <Eyebrow>The shift</Eyebrow>
               <h2 className="text-display-md mt-6">
-                <RiseText>Growth now moves on seven fronts at once.</RiseText>
+                <RiseText>Marketing now moves on four fronts at once.</RiseText>
               </h2>
             </Reveal>
           </div>
           <div className="md:col-span-7 md:col-start-6">
             <Reveal delay={100}>
               <p className="text-lead text-ink-80 dropcap">
-                Pipeline, go-to-market, visibility in search and AI, product,
-                market intelligence and brand no longer move in sequence. They
-                move together, and a gap in one stalls the rest. Buyers now ask
-                an AI who to hire before they speak to anyone.
+                Demand, visibility in search and AI, creative, and the AI that
+                runs them no longer move in sequence. They move together, and a
+                gap in one stalls the rest. Buyers now ask an AI who to hire
+                before they speak to anyone.
               </p>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
                 Most companies answer this one hire, one tool and one outside
@@ -170,7 +170,7 @@ function TheShift() {
               <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
                 {[
                   { k: 'In-house only', v: 'Slow to hire, and thin where it matters most.' },
-                  { k: 'Specialists', v: 'Seven contracts, seven roadmaps, no shared accountability.' },
+                  { k: 'Specialists', v: 'Four contracts, four roadmaps, no shared accountability.' },
                   { k: 'Software alone', v: 'Tools without the people to run them.' },
                 ].map((c) => (
                   <div key={c.k} className="bg-canvas p-6">
@@ -203,7 +203,7 @@ function TheModel() {
           <Reveal>
             <Eyebrow>The Rothenhall Cores</Eyebrow>
             <h2 className="text-display-lg mt-6">
-              <RiseText>Seven Cores, run as one firm.</RiseText>
+              <RiseText>Four Cores, one marketing engine.</RiseText>
             </h2>
             <p className="text-lead mt-6 text-ink-60">
               Each Core is a standing team with its own leadership and method.
@@ -213,7 +213,7 @@ function TheModel() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {CORES.map((c, i) => (
             <Reveal key={c.id} delay={i * 50} className="bg-canvas">
               <Link
@@ -231,7 +231,7 @@ function TheModel() {
               </Link>
             </Reveal>
           ))}
-          <Reveal delay={CORES.length * 50} className="bg-night">
+          <Reveal delay={CORES.length * 50} className="bg-night sm:col-span-2 lg:col-span-1">
             <Link
               to="/cores"
               className="group flex h-full flex-col justify-between p-7 text-canvas sm:p-8"
@@ -409,11 +409,11 @@ function ProofBand() {
 const FAQ_ITEMS = [
   {
     q: 'What is Rothenhall?',
-    a: 'Rothenhall Partners is a growth and operating firm. We are organised around seven Cores, Revenue, Growth, Visibility, AI, Product, Intelligence and Creative, and run them as one partnership for founders and the investors behind them. Our teams work on our own platforms, including Cailyx for AI visibility.',
+    a: 'Rothenhall Partners is an AI marketing firm. We are organised around four Cores, Growth, Visibility, Creative and AI, and run them as one partnership for founders and the investors behind them. Our teams work on our own platforms, including Cailyx for AI visibility and Motion for social.',
   },
   {
     q: 'What are the Rothenhall Cores?',
-    a: 'Revenue (B2B prospecting, outbound and pipeline generation), Growth (go-to-market, marketing and customer acquisition), Visibility (SEO, GEO and AI search visibility), AI (agents, automation and integrations for a specific team), Product (product management and engineering, from new builds to takeovers), Intelligence (market research and competitive intelligence) and Creative (brand, content and design).',
+    a: 'Growth (go-to-market, paid media, outbound and pipeline), Visibility (SEO, GEO and AI search visibility), Creative (brand, campaign creative, content and social) and AI (AI marketing agents, automation, conversion platforms and marketing intelligence).',
   },
   {
     q: 'What is Answer Engine Optimization (AEO)?',

@@ -1,13 +1,20 @@
 /**
- * The Rothenhall Cores: the seven practices the firm is organised around.
- * Every page that names a Core reads it from here, so the wording stays the same
- * across the home page, /cores and the contact form.
+ * The Rothenhall Cores: the four practices the AI marketing firm is organised
+ * around. Every page that names a Core reads it from here, so the wording stays
+ * the same across the home page, /cores, the case studies and the contact form.
  *
- * Voice: a firm, not a vendor. We take ownership, build and operate. Never
- * "services", "packages", "plans" or prices.
+ * Merged on 6 December 2026 from seven Cores:
+ *   Growth     = Revenue (outbound, pipeline) + Growth (GTM, acquisition)
+ *   Visibility = Visibility (SEO, GEO, AI search)
+ *   Creative   = Creative (brand, content, design), now with campaign creative
+ *   AI         = AI (agents, automation) + Product (conversion platforms)
+ *                + Intelligence (market and competitor research)
+ *
+ * Voice: a marketing firm, not a vendor or an agency. Every Core is described
+ * by what it does for demand. Never "services", "packages", "plans" or prices.
  */
 export type Core = {
-  id: 'revenue' | 'growth' | 'visibility' | 'ai' | 'product' | 'intelligence' | 'creative'
+  id: 'growth' | 'visibility' | 'creative' | 'ai'
   n: string
   name: string
   /** What the Core covers, as a short label. */
@@ -20,42 +27,27 @@ export type Core = {
 
 export const CORES: Core[] = [
   {
-    id: 'revenue',
-    n: '01',
-    name: 'Revenue Core',
-    scope: 'B2B prospecting · Outbound · Pipeline generation',
-    headline: 'Pipeline, built with intent.',
-    body: 'We design and operate the outbound engine: which accounts to pursue, how to reach the people who decide, and what to say when they answer. Every conversation traces back to the accounts that matter.',
-    capabilities: [
-      'Account selection and ideal customer definition',
-      'Prospect research and list building',
-      'Outbound across email and LinkedIn',
-      'Qualification and meeting generation',
-      'Pipeline reporting tied to revenue',
-    ],
-  },
-  {
     id: 'growth',
-    n: '02',
+    n: '01',
     name: 'Growth Core',
-    scope: 'Go-to-market · Marketing · Customer acquisition',
-    headline: 'Go-to-market, owned end to end.',
-    body: 'Positioning, channels and acquisition, set against the markets you actually sell in. We hold the plan and the numbers, and adjust both as the evidence comes in.',
+    scope: 'Go-to-market · Paid media · Outbound · Pipeline',
+    headline: 'Demand, from first touch to qualified pipeline.',
+    body: 'Positioning, paid media and outbound, run as one acquisition engine. We choose the audiences and accounts, build the campaigns, and read every channel on cost per lead, conversion and pipeline, moving spend to what earns.',
     capabilities: [
-      'Positioning, ideal customer profile and messaging',
+      'Positioning, ICP and messaging',
       'Go-to-market strategy and launches',
-      'Paid and organic acquisition',
-      'Funnel and conversion',
-      'Lifecycle, CRM and email',
+      'Paid media across Meta, Google and LinkedIn',
+      'Outbound and B2B prospecting across email and LinkedIn',
+      'Funnel, lifecycle and CRM, reported to pipeline',
     ],
   },
   {
     id: 'visibility',
-    n: '03',
+    n: '02',
     name: 'Visibility Core',
     scope: 'SEO · GEO · AI search visibility',
     headline: 'Named by search engines and AI alike.',
-    body: 'Buyers now ask an AI who to hire before they ask anyone else. We make sure search results and answer engines name you, describe you correctly and cite you, measured as rates over repeated runs.',
+    body: 'Buyers now ask an AI who to hire before they ask anyone else. We make sure search results and answer engines name you, describe you correctly and cite you, measured as citation rates over repeated runs.',
     capabilities: [
       'Technical and on-page SEO',
       'Generative and answer engine optimisation (GEO and AEO)',
@@ -65,63 +57,33 @@ export const CORES: Core[] = [
     ],
   },
   {
-    id: 'ai',
-    n: '04',
-    name: 'AI Core',
-    scope: 'AI agents · Automation · Integrations',
-    headline: 'AI built around the team using it.',
-    body: 'We design, build and integrate AI agents and automations around how a specific team already works, so the work itself changes and the tools are used.',
-    capabilities: [
-      'Workflow assessment, one team at a time',
-      'Custom AI agents',
-      'Process automation',
-      'Integrations across CRM, data and internal tools',
-      'Evaluation, adoption and handover',
-    ],
-  },
-  {
-    id: 'product',
-    n: '05',
-    name: 'Product Core',
-    scope: 'Product management · Engineering',
-    headline: 'Products, from first line to scale.',
-    body: 'We build new products from zero, or take ownership of an existing product and carry it forward. Product management and engineering sit in one team, accountable for what ships.',
-    capabilities: [
-      'Product strategy and roadmap',
-      'New products built from scratch',
-      'Takeover of existing products and codebases',
-      'Design and engineering',
-      'Release, measurement and iteration',
-    ],
-  },
-  {
-    id: 'intelligence',
-    n: '06',
-    name: 'Intelligence Core',
-    scope: 'Market research · Competitive intelligence',
-    headline: 'Decisions made on evidence.',
-    body: 'Before a market is entered or a position taken, we establish the facts: who buys, who competes, and where the opening is. Every finding is sourced, dated and built to be acted on.',
-    capabilities: [
-      'Market sizing and segmentation',
-      'Buyer and customer research',
-      'Competitor profiling and monitoring',
-      'Category and positioning analysis',
-      'Board and investor briefs',
-    ],
-  },
-  {
     id: 'creative',
-    n: '07',
+    n: '03',
     name: 'Creative Core',
-    scope: 'Branding · Content · Design',
-    headline: 'A brand worth being named.',
-    body: 'Identity, voice and the content that carries them. We build brands with the restraint and consistency that make a company recognisable before its name is read.',
+    scope: 'Brand · Campaign creative · Content · Social',
+    headline: 'Creative that builds the brand and earns the click.',
+    body: 'Identity, voice and the campaigns that carry them into market. We build the brand, then produce the ads, content and social that put it in front of buyers, with every creative tested and kept on evidence.',
     capabilities: [
       'Brand strategy and identity',
       'Visual and verbal systems',
-      'Editorial and thought leadership',
-      'Design for web, product and campaigns',
-      'Motion and social',
+      'Ad creative, tested and iterated on results',
+      'Content, editorial and thought leadership',
+      'Social and motion, planned and run on Motion',
+    ],
+  },
+  {
+    id: 'ai',
+    n: '04',
+    name: 'AI Core',
+    scope: 'AI marketing agents · Automation · Marketing intelligence',
+    headline: 'AI that runs the marketing engine.',
+    body: 'The AI layer under every campaign: agents that capture and qualify leads, automation that moves them through the funnel, conversion platforms that turn visits into enquiries, and intelligence that tracks the market and competitors as they move.',
+    capabilities: [
+      'AI lead concierges and sales agents',
+      'Marketing automation and CRM integration',
+      'Websites, landing pages and conversion platforms',
+      'Market, buyer and competitor intelligence',
+      'Attribution and performance reporting',
     ],
   },
 ]

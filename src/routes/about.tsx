@@ -11,7 +11,7 @@ export const Route = createFileRoute('/about')({
       path: '/about',
       title: 'About · The Founders and the Operating Model · Rothenhall Partners',
       description:
-        'Rothenhall Partners is an India-first growth and operating firm, organised around seven Cores and run by its four founders: Kunal Achintya Reddy (CEO), Lokesh Yarramallu (COO and CPO), Madan Gopal (CTO) and Nitish Reddy Yatham (CFO).',
+        'Rothenhall Partners is an India-first AI marketing firm, organised around four Cores and run by its four founders: Kunal Achintya Reddy (CEO), Lokesh Yarramallu (COO and CPO), Madan Gopal (CTO) and Nitish Reddy Yatham (CFO).',
     }),
     scripts: PEOPLE.filter((p) => p.schema).map((p) => ({
       type: 'application/ld+json',
@@ -30,7 +30,7 @@ export const Route = createFileRoute('/about')({
   component: About,
 })
 
-/* The model: the seven Rothenhall Cores, in the same words as /cores. */
+/* The model: the four Rothenhall Cores, in the same words as /cores. */
 const DISCIPLINES = CORES.map((c) => ({
   n: c.n,
   tag: c.scope,
@@ -298,16 +298,16 @@ function About() {
               <Reveal>
                 <Eyebrow>About &amp; approach</Eyebrow>
                 <h1 className="text-display-lg mt-8">
-                  <RiseText>A firm built for how companies grow now.</RiseText>
+                  <RiseText>A marketing firm built for the AI era.</RiseText>
                 </h1>
               </Reveal>
             </div>
             <div className="md:col-span-6 md:col-start-7 flex items-end">
               <Reveal delay={100}>
                 <p className="text-lead text-ink-80 dropcap">
-                  Growth used to run in sequence: build, then sell, then market.
-                  It now runs on seven fronts at once, and most founders are left
-                  to coordinate them alone. Rothenhall exists to take that work on
+                  Marketing used to run in sequence: brand, then campaigns, then
+                  sales. It now runs on four fronts at once, with AI under all of
+                  them, and most founders are left to coordinate them alone. Rothenhall exists to take that work on
                   as one firm, with one partner accountable for the whole.
                 </p>
               </Reveal>
@@ -344,7 +344,7 @@ function About() {
             <Reveal>
               <Eyebrow>The model</Eyebrow>
               <h2 className="text-display-md mt-6">
-                <RiseText>Seven Cores. One accountable partner.</RiseText>
+                <RiseText>Four Cores. One accountable partner.</RiseText>
               </h2>
               <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
                 Most companies assemble these one hire and one outside firm at a

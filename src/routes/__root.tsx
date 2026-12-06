@@ -18,7 +18,7 @@ const SITE = {
   name: 'Rothenhall Partners',
   url: 'https://www.rothenhall.com',
   description:
-    'Rothenhall Partners is a growth and operating firm. Seven Cores, Revenue, Growth, Visibility, AI, Product, Intelligence and Creative, run as one partnership for founders and the investors behind them.',
+    'Rothenhall Partners is an AI marketing firm. Four Cores, Growth, Visibility, Creative and AI, run as one partnership for founders and the investors behind them.',
 }
 
 const orgSchema = {
@@ -29,14 +29,14 @@ const orgSchema = {
   alternateName: ['Rothenhall'],
   description: SITE.description,
   disambiguatingDescription:
-    'Rothenhall Partners is a growth and operating firm based in Bengaluru, India, with an office in Edinburgh, founded by Kunal Achintya Reddy. It is organised around seven Cores: Revenue, Growth, Visibility (SEO, GEO and AI search), AI, Product, Intelligence and Creative. It builds Cailyx and Motion, the platforms its teams work on. It is distinct from any similarly named financial, capital, or investment firm, and from the historical place of the same name.',
+    'Rothenhall Partners is an AI marketing firm based in Bengaluru, India, with an office in Edinburgh, founded by Kunal Achintya Reddy. It is organised around four Cores: Growth (go-to-market, paid media and outbound), Visibility (SEO, GEO and AI search), Creative (brand and campaign creative) and AI (AI marketing agents, automation and marketing intelligence). It builds Cailyx and Motion, the platforms its teams work on. It is distinct from any similarly named financial, capital, or investment firm, and from the historical place of the same name.',
   url: SITE.url,
   logo: `${SITE.url}/brand/wordmark.png`,
   image: `${SITE.url}/og-image.jpg`,
   sameAs: ['https://www.linkedin.com/company/rothenhall/'],
   email: 'office@rothenhall.com',
   telephone: '+91-9398386765',
-  slogan: 'Seven Cores. One accountable partner.',
+  slogan: 'Four Cores. One accountable partner.',
   founder: { '@id': `${SITE.url}/#founder` },
   address: [
     {
@@ -77,14 +77,17 @@ const orgSchema = {
     'Go-to-Market Strategy',
     'Revenue Operations',
     'Growth Marketing',
-    'Growth Operations',
+    'AI Marketing',
+    'Performance Marketing',
   ],
   serviceType: [
     'Answer Engine Optimization (AEO)',
     'Generative Engine Optimization (GEO)',
     'Go-to-Market Operations',
     'Revenue Operations (RevOps)',
-    'Growth Operating',
+    'AI Marketing',
+    'Performance Marketing and Paid Media',
+    'Brand and Campaign Creative',
   ],
 }
 
@@ -146,7 +149,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Rothenhall Partners · Dedicated Operating Capabilities' },
+      { title: 'Rothenhall Partners · The AI Marketing Firm' },
       { name: 'description', content: SITE.description },
       { name: 'theme-color', content: '#f7f3ea' },
       {
@@ -157,7 +160,7 @@ export const Route = createRootRoute({
       { name: 'author', content: SITE.name },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: SITE.name },
-      { property: 'og:title', content: 'Rothenhall Partners · Dedicated Operating Capabilities, Embedded Into Your Business' },
+      { property: 'og:title', content: 'Rothenhall Partners · The AI Marketing Firm' },
       { property: 'og:description', content: SITE.description },
       { property: 'og:url', content: SITE.url },
       { property: 'og:image', content: `${SITE.url}/og-image.jpg` },
