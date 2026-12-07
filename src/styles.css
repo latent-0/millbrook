@@ -53,16 +53,34 @@
   to { transform: translateX(-50%); }
 }
 
+.credit-bento-section .eyebrow {
+  color: #000;
+}
+
 .credit-bento {
+  --bento-divider: rgb(0 0 0 / 18%);
+  --bento-gap: 0.625rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.625rem;
+  gap: var(--bento-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 @media (width < 48rem) {
+  .credit-bento {
+    --bento-row: 7.5rem;
+    --bento-first-rule: calc(var(--bento-row) + var(--bento-gap) / 2);
+    --bento-second-rule: calc(var(--bento-first-rule) + var(--bento-row) + var(--bento-gap));
+    grid-auto-rows: var(--bento-row);
+    background:
+      linear-gradient(var(--bento-divider), var(--bento-divider)) 0 var(--bento-first-rule) / 100% 1px,
+      linear-gradient(var(--bento-divider), var(--bento-divider)) 0 var(--bento-second-rule) / 100% 1px,
+      linear-gradient(var(--bento-divider), var(--bento-divider)) center bottom / 1px calc(100% - var(--bento-first-rule));
+    background-repeat: no-repeat;
+  }
+
   .credit-bento__item:first-child {
     grid-column: 1 / -1;
   }
@@ -78,8 +96,6 @@
 .credit-bento__item:nth-child(5) { --wordmark-width: 9rem; }
 
 .credit-bento__tile {
-  --tile-base: transparent;
-  --tile-ink: var(--color-ink);
   position: relative;
   display: grid;
   min-block-size: 7.25rem;
@@ -88,17 +104,11 @@
   place-items: center;
   overflow: hidden;
   border-radius: inherit;
-  background: var(--tile-base);
-  color: var(--tile-ink);
-}
-
-.credit-bento__tile[data-dark="true"] {
-  --tile-base: #000;
-  --tile-ink: #f7f7f7;
+  color: #000;
 }
 
 .credit-bento__tile:focus-visible {
-  outline: 2px solid var(--color-cognac-deep);
+  outline: 2px solid currentColor;
   outline-offset: -4px;
 }
 
@@ -118,20 +128,18 @@
   align-items: baseline;
   gap: 0.35rem;
   font-size: 0.75rem;
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .credit-bento__cue-text {
-    opacity: 0;
-  }
-
-  .credit-bento__tile:is(:hover, :focus-visible) .credit-bento__cue-text {
+  .credit-bento__tile:hover .credit-bento__cue {
     opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .credit-bento__cue-text {
+  .credit-bento__cue {
     transition: opacity 250ms var(--ease-settle);
   }
 
@@ -139,19 +147,29 @@
     transition: transform 250ms var(--ease-settle);
   }
 
-  .credit-bento__tile:is(:hover, :focus-visible) .credit-bento__arrow {
+  .credit-bento__tile:hover .credit-bento__arrow {
     transform: translate(2px, -2px);
   }
 }
 
 @media (width >= 48rem) {
   .credit-bento {
+    --bento-gap: 0.875rem;
+    --bento-tracks: calc(100% - 2 * var(--bento-gap));
+    --bento-first-rule: calc(var(--bento-tracks) * 3 / 7 + var(--bento-gap) / 2);
+    --bento-second-rule: calc(var(--bento-tracks) * 5 / 7 + var(--bento-gap) * 1.5);
+    --bento-span-start: 0%;
+    --bento-span-end: var(--bento-first-rule);
     grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, 10rem);
     grid-template-areas:
       "sarvam linkup bright"
       "sarvam nimble langfuse";
-    gap: 0.875rem;
+    background:
+      linear-gradient(var(--bento-divider), var(--bento-divider)) var(--bento-first-rule) 0 / 1px 100%,
+      linear-gradient(var(--bento-divider), var(--bento-divider)) var(--bento-second-rule) 0 / 1px 100%,
+      linear-gradient(to right, var(--bento-divider) 0 var(--bento-span-start), transparent var(--bento-span-start) var(--bento-span-end), var(--bento-divider) var(--bento-span-end) 100%) left center / 100% 1px;
+    background-repeat: no-repeat;
   }
 
   .credit-bento__item:nth-child(1) { grid-area: sarvam; }
@@ -178,10 +196,17 @@
 
 @media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
   .credit-bento:is([data-featured="2"], [data-featured="4"]) {
+    --bento-first-rule: calc(var(--bento-tracks) * 2 / 7 + var(--bento-gap) / 2);
+    --bento-span-start: var(--bento-first-rule);
+    --bento-span-end: var(--bento-second-rule);
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
   }
 
   .credit-bento:is([data-featured="3"], [data-featured="5"]) {
+    --bento-first-rule: calc(var(--bento-tracks) * 2 / 7 + var(--bento-gap) / 2);
+    --bento-second-rule: calc(var(--bento-tracks) * 4 / 7 + var(--bento-gap) * 1.5);
+    --bento-span-start: var(--bento-second-rule);
+    --bento-span-end: 100%;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
   }
 

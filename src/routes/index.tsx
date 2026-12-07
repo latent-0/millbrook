@@ -47,11 +47,11 @@ const ENGAGEMENTS = [
 ]
 
 const STARTUP_CREDIT_LOGOS = [
-  { src: '/brand/startup-credits/langfuse.svg', alt: 'Langfuse', width: 2255, height: 603, program: 'https://langfuse.com/startups', darkSrc: '/brand/startup-credits/langfuse-white.svg' },
+  { src: '/brand/startup-credits/langfuse.svg', alt: 'Langfuse', width: 2255, height: 603, program: 'https://langfuse.com/startups' },
   { src: '/brand/startup-credits/linkup.svg', alt: 'Linkup', width: 599, height: 149, program: 'https://www.linkup.so/startups' },
   { src: '/brand/startup-credits/bright-data.svg', alt: 'Bright Data', width: 160, height: 36, program: 'https://brightdata.com/ai/ai-startups-program' },
   { src: '/brand/startup-credits/nimble.svg', alt: 'Nimble', width: 199, height: 28, program: 'https://www.nimbleway.com/startups' },
-  { src: '/brand/startup-credits/sarvam.svg', alt: 'Sarvam', width: 202, height: 32, program: 'https://www.sarvam.ai/startup-program', darkSrc: '/brand/startup-credits/sarvam-white.svg' },
+  { src: '/brand/startup-credits/sarvam.svg', alt: 'Sarvam', width: 202, height: 32, program: 'https://www.sarvam.ai/startup-program' },
 ]
 
 function Home() {
@@ -101,7 +101,7 @@ function StartupCreditsBento() {
   }, [hoverCandidate])
 
   return (
-    <section aria-labelledby="startup-credits-bento">
+    <section aria-labelledby="startup-credits-bento" className="credit-bento-section">
       <Container className="py-12 sm:py-16">
         <h2 id="startup-credits-bento" className="eyebrow mb-5 sm:mb-7">Backed by</h2>
         <ul
@@ -139,7 +139,6 @@ function StartupCreditsBento() {
                 href={logo.program}
                 aria-label={`${logo.alt} startup program`}
                 className="credit-bento__tile"
-                data-dark={Boolean(logo.darkSrc)}
                 data-bento-tile={index + 1}
                 onFocus={(event) => setFocused(event.currentTarget.matches(':focus-visible') ? index + 1 : null)}
               >
@@ -147,13 +146,13 @@ function StartupCreditsBento() {
                   layout={!reducedMotion}
                   layoutDependency={featured}
                   transition={transition}
-                  src={logo.darkSrc ?? logo.src}
+                  src={logo.src}
                   alt=""
                   width={logo.width}
                   height={logo.height}
                   loading="lazy"
                   decoding="async"
-                  className="credit-bento__logo"
+                  className="credit-bento__logo grayscale opacity-75"
                 />
                 <motion.span
                   aria-hidden="true"

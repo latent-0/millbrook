@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { RiseText } from '../components/RiseText'
+import { CaseStudyMark } from '../components/CaseStudyMark'
 import { seo } from '../lib/seo'
 import { CORES } from '../lib/cores'
 import { ENGAGEMENTS, type Engagement } from '../lib/engagements'
@@ -27,6 +28,7 @@ const coreName = (id: string) => CORES.find((c) => c.id === id)?.name ?? id
 function CaseStudy() {
   const e = Route.useLoaderData()
   const others = ENGAGEMENTS.filter((x) => x.slug !== e.slug)
+  const leadWithEvidence = e.slug === 'heapvue'
 
   return (
     <>
@@ -37,9 +39,13 @@ function CaseStudy() {
             <Link to="/case-studies" className="link-line font-sans text-caption text-canvas/65">
               <span aria-hidden="true">&larr;</span> Case studies
             </Link>
-            <Eyebrow className="mt-10 text-brass-soft">
-              {e.sector} · {e.period}
-            </Eyebrow>
+            <div className="mt-10 flex max-w-4xl items-center justify-between gap-4">
+              <div className="min-w-0">
+                <Eyebrow className="text-brass-soft">{e.sector} · {e.period}</Eyebrow>
+                <p className="mt-3 font-sans text-caption text-canvas/75">{e.client}</p>
+              </div>
+              <div className="shrink-0 empty:hidden"><CaseStudyMark slug={e.slug} dark /></div>
+            </div>
             <h1 className="text-display-lg mt-6 max-w-4xl text-canvas">
               <RiseText>{e.headline}</RiseText>
             </h1>
@@ -73,6 +79,8 @@ function CaseStudy() {
           </div>
         </Container>
       </section>
+
+      {leadWithEvidence && (e.bars || e.table) && <Evidence e={e} />}
 
       {/* Situation, complication, resolution */}
       <section>
@@ -158,7 +166,7 @@ function CaseStudy() {
         </section>
       )}
 
-      {(e.bars || e.table) && <Evidence e={e} />}
+      {!leadWithEvidence && (e.bars || e.table) && <Evidence e={e} />}
       {e.flow && <Flow flow={e.flow} />}
       {e.swimlane && <Swimlane lane={e.swimlane} />}
 
@@ -248,6 +256,11 @@ function Metrics({ metrics }: { metrics: NonNullable<Engagement['metrics']> }) {
 }
 
 function Evidence({ e }: { e: Engagement }) {
+  const showCampaignVolumes = e.slug === 'heapvue'
+  const largestVolume = showCampaignVolumes && e.bars
+    ? Math.max(...e.bars.rows.map((row) => Number(row.value.replaceAll(',', ''))))
+    : 1
+
   return (
     <section className="border-t border-line">
       <Container className="py-20 sm:py-24">
@@ -255,12 +268,23 @@ function Evidence({ e }: { e: Engagement }) {
           {e.bars && (
             <Reveal>
               <Eyebrow>{e.bars.title}</Eyebrow>
+              {showCampaignVolumes && (
+                <p className="mt-3 max-w-md font-sans text-caption leading-relaxed text-ink-60">
+                  First month campaign counts. Each bar is scaled to impressions.
+                </p>
+              )}
               <dl className="mt-8 space-y-4">
                 {e.bars.rows.map((r) => (
-                  <div key={r.label} className="grid grid-cols-[9rem_1fr_4.5rem] items-center gap-3">
+                  <div key={r.label} className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] items-center gap-3 sm:grid-cols-[9rem_1fr_4.5rem]">
                     <dt className="font-sans text-caption text-ink-80">{r.label}</dt>
                     <dd aria-hidden="true" className="h-5 bg-canvas-2">
-                      <div className="h-full bg-brass" style={{ width: `${r.pct}%` }} />
+                      <div
+                        className="h-full bg-brass"
+                        style={{
+                          width: `${showCampaignVolumes ? (Number(r.value.replaceAll(',', '')) / largestVolume) * 100 : r.pct}%`,
+                          minWidth: showCampaignVolumes ? '1px' : undefined,
+                        }}
+                      />
                     </dd>
                     <dd className="text-right font-display tabular-nums text-ink">{r.value}</dd>
                   </div>
