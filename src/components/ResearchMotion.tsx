@@ -3,11 +3,11 @@ import {
   useScroll,
   useTransform,
   useMotionTemplate,
-  useReducedMotion,
   useInView,
   animate,
   type Variants,
 } from 'motion/react'
+import { useReducedMotion } from '../lib/reducedMotion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Container } from './site'
@@ -106,11 +106,7 @@ export function CountUp({
   const [val, setVal] = useState(0)
 
   useEffect(() => {
-    if (!inView) return
-    if (reduce) {
-      setVal(to)
-      return
-    }
+    if (!inView || reduce) return
     const controls = animate(0, to, {
       duration,
       ease: [0.16, 1, 0.3, 1],
@@ -122,7 +118,7 @@ export function CountUp({
   return (
     <span ref={ref} className={className} style={style}>
       {prefix}
-      {val.toFixed(decimals)}
+      {(reduce ? to : val).toFixed(decimals)}
       {suffix}
     </span>
   )
@@ -284,7 +280,8 @@ export function ResearchHero() {
 
             {/* Floating social-proof pill, bottom-left */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              data-motion-reveal
+              initial={reduce ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="absolute bottom-6 left-6 z-20 hidden items-center gap-3 rounded-full border py-2 pl-2 pr-5 md:flex"
@@ -302,7 +299,8 @@ export function ResearchHero() {
               <div className="mt-auto max-w-xl p-7 sm:p-10 md:ml-auto md:p-12 md:text-right lg:p-14">
                 <motion.h1
                   variants={heroTitle}
-                  initial="hidden"
+                  data-motion-reveal
+                  initial={reduce ? false : "hidden"}
                   animate="visible"
                   className="font-display uppercase"
                   style={{ fontSize: 'var(--fs-display-lg)', lineHeight: 1.02, letterSpacing: '0.01em', fontWeight: 500, textShadow: '0 2px 24px rgba(12,10,7,0.55)' }}
@@ -310,6 +308,7 @@ export function ResearchHero() {
                   {TITLE_LINES.map((line, i) => (
                     <motion.span
                       key={i}
+                      data-motion-reveal
                       variants={heroLine}
                       className="block"
                       style={i === 2 ? { color: 'var(--color-cognac-soft)' } : undefined}
@@ -320,7 +319,8 @@ export function ResearchHero() {
                 </motion.h1>
 
                 <motion.p
-                  initial={{ opacity: 0, y: 16 }}
+                  data-motion-reveal
+                  initial={reduce ? false : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   className="mt-6 font-sans text-canvas/70 md:ml-auto md:max-w-md"
@@ -331,7 +331,8 @@ export function ResearchHero() {
                 </motion.p>
 
                 <motion.div
-                  initial={{ opacity: 0, y: 16 }}
+                  data-motion-reveal
+                  initial={reduce ? false : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
                   className="mt-8 flex flex-wrap gap-3 md:justify-end"
@@ -373,6 +374,30 @@ const SLANT = 13
 
 export function SlitReveal() {
   const reduce = useReducedMotion()
+  return (
+    <>
+      <section className="motion-scene-static relative overflow-hidden bg-night text-canvas">
+        <Container width="narrow" className="space-y-14 py-20 text-center sm:py-28">
+          <div>
+            <p className="eyebrow eyebrow-light">The one move</p>
+            <h2 className="mt-5 text-display-md text-canvas">Half the answers never trigger a search.</h2>
+          </div>
+          <div>
+            <p className="eyebrow eyebrow-light">If you only did one thing</p>
+            <h2 className="mt-5 text-display-lg text-canvas">Write less about yourself. Get more written about you.</h2>
+            <p className="mx-auto mt-6 max-w-md font-sans text-body leading-relaxed text-canvas/70">
+              Memory is built from what others say about you. And when Claude does
+              search, it trusts other people’s pages over yours by two to one.
+            </p>
+          </div>
+        </Container>
+      </section>
+      {!reduce && <div className="motion-scene-animated"><AnimatedSlitReveal /></div>}
+    </>
+  )
+}
+
+function AnimatedSlitReveal() {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -388,21 +413,6 @@ export function SlitReveal() {
 
   const lineOpacity = useTransform(scrollYProgress, [0.42, 0.6], [1, 0])
   const setupOpacity = useTransform(scrollYProgress, [0.5, 0.64], [1, 0])
-
-  if (reduce) {
-    return (
-      <section className="relative overflow-hidden bg-night text-canvas">
-        <Container width="narrow" className="py-28 text-center">
-          <p className="eyebrow eyebrow-light">
-            If you only did one thing
-          </p>
-          <h2 className="text-display-lg mt-7 text-canvas">
-            <RiseText>Write less about yourself. Get more written about you.</RiseText>
-          </h2>
-        </Container>
-      </section>
-    )
-  }
 
   return (
     <section ref={ref} className="relative bg-canvas-2" style={{ height: '230vh' }}>

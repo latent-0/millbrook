@@ -94,7 +94,7 @@ function BentoTile({
     <Link
       to="/blog/$slug"
       params={{ slug: post.slug }}
-      className={`group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-paper transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_34px_64px_-44px_rgba(26,23,18,0.5)] ${span}`}
+      className={`group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-paper transition-[transform,border-color,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_34px_64px_-44px_rgba(26,23,18,0.5)] ${span}`}
     >
       {/* Cover fills the frame (object-cover) and flex-grows to absorb any slack
           so there is never empty space between image and copy. */}
@@ -107,7 +107,7 @@ function BentoTile({
             height={1000}
             decoding="async"
             loading={isFeature ? 'eager' : 'lazy'}
-            className="wipe absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+            className="wipe absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out motion-safe:group-hover:scale-[1.06]"
           />
         ) : (
           <div
@@ -144,7 +144,7 @@ function BentoTile({
           <Meta post={post} />
           <span
             aria-hidden
-            className="inline-flex shrink-0 items-center gap-1 font-sans text-caption text-cognac-deep opacity-70 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
+            className="inline-flex shrink-0 items-center gap-1 font-sans text-caption text-cognac-deep opacity-70 transition-all duration-300 motion-safe:group-hover:translate-x-0.5 group-hover:opacity-100"
           >
             Read →
           </span>

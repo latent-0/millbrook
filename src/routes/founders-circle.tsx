@@ -4,9 +4,9 @@ import {
   motion,
   AnimatePresence,
   MotionConfig,
-  useReducedMotion,
   type Variants,
 } from 'motion/react'
+import { useReducedMotion } from '../lib/reducedMotion'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
 import { joinCommunity, type CommunityInput, SOURCE_OPTIONS } from '../server/inquiry'
@@ -52,7 +52,7 @@ function Community() {
         {/* Hero, a bento of interlocking tiles */}
         <section>
           <Container width="wide" className="pt-16 pb-16 sm:pt-20 sm:pb-24">
-            <motion.div
+            <motion.div data-motion-reveal
               variants={stagger}
               initial={reduce ? 'visible' : 'hidden'}
               animate="visible"
@@ -60,6 +60,7 @@ function Community() {
             >
               {/* Pitch tile */}
               <motion.div
+                data-motion-reveal
                 variants={rise}
                 className="convex-light flex flex-col justify-between rounded-3xl rounded-br-[5rem] p-8 sm:p-12 md:col-span-7"
               >
@@ -91,12 +92,13 @@ function Community() {
               </motion.div>
 
               {/* Form tile */}
-              <motion.div variants={rise} className="md:col-span-5">
+              <motion.div data-motion-reveal variants={rise} className="md:col-span-5">
                 <InviteFlow />
               </motion.div>
 
               {/* Offer strip */}
               <motion.div
+                data-motion-reveal
                 variants={rise}
                 className="convex-light rounded-3xl rounded-tl-[4rem] p-8 text-center sm:p-10 md:col-span-12"
               >
@@ -122,16 +124,18 @@ function Community() {
                 <h2 className="text-display-md mt-6"><RiseText>More than an invite.</RiseText></h2>
               </Reveal>
             </div>
-            <motion.div
+            <motion.div data-motion-reveal
               variants={stagger}
               initial={reduce ? 'visible' : 'hidden'}
-              whileInView="visible"
+              animate={reduce ? 'visible' : undefined}
+              whileInView={reduce ? undefined : 'visible'}
               viewport={{ once: true, amount: 0.25 }}
               className="mt-14 grid gap-5 sm:grid-cols-2"
             >
               {BENEFITS.map((b) => (
                 <motion.div
                   key={b.n}
+                  data-motion-reveal
                   variants={rise}
                   whileHover={reduce ? undefined : { y: -6 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 22 }}
@@ -177,6 +181,7 @@ const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const empty: CommunityInput = { name: '', email: '', company: '', building: '', source: '' }
 
 function InviteFlow() {
+  const reduce = useReducedMotion()
   const [form, setForm] = useState<CommunityInput>(empty)
   const [step, setStep] = useState(0)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
@@ -260,13 +265,13 @@ function InviteFlow() {
       </div>
 
       <div className="relative mt-auto">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={!reduce}>
           <motion.div
             key={step}
-            initial={{ opacity: 0, y: 14 }}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            exit={reduce ? undefined : { opacity: 0, y: -14 }}
+            transition={{ duration: reduce ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
           >
             <label htmlFor={`invite-${current.key}`} className={questionCls}>
               {current.q}

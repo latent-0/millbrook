@@ -1,58 +1,5 @@
 @import "tailwindcss";
 
-.logo-cloud__viewport {
-  --logo-slot: 10.5rem;
-}
-
-.logo-cloud__group {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 0;
-  padding: 0.75rem 0;
-  list-style: none;
-}
-
-.logo-cloud__group[aria-hidden="true"] {
-  display: none;
-}
-
-.logo-cloud__slot {
-  display: grid;
-  inline-size: var(--logo-slot);
-  min-block-size: 3.5rem;
-  place-items: center;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .logo-cloud__viewport {
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  }
-
-  .logo-cloud__track {
-    display: flex;
-    width: max-content;
-    animation: logo-cloud-scroll 32s linear infinite;
-    animation-direction: reverse;
-  }
-
-  .logo-cloud__viewport:hover .logo-cloud__track {
-    animation-play-state: paused;
-  }
-
-  .logo-cloud__group,
-  .logo-cloud__group[aria-hidden="true"] {
-    display: flex;
-    flex: none;
-    flex-wrap: nowrap;
-  }
-}
-
-@keyframes logo-cloud-scroll {
-  to { transform: translateX(-50%); }
-}
-
 .credit-bento-section .eyebrow {
   color: #000;
 }
@@ -528,22 +475,6 @@ main section:not(:first-of-type):not(:has([class*="sticky"])):not(section sectio
     text-decoration: none;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.001ms !important;
-      transition-duration: 0.001ms !important;
-    }
-    ::view-transition-group(*),
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
-      animation: none !important;
-    }
-  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -1620,4 +1551,65 @@ html.js .dial:not(.is-in) .dial-arc {
 }
 html.js .dial:not(.is-in) .dial-needle {
   transform: rotate(135deg);
+}
+
+.motion-scene-static {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  html.js .reveal:not(.is-in),
+  html.js .reveal-blur:not(.is-in),
+  html.js .rise:not(.is-in) .rw-i,
+  [data-motion-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    will-change: auto;
+  }
+
+  html.js .dial:not(.is-in) .dial-arc {
+    stroke-dashoffset: 0;
+  }
+
+  html.js .dial:not(.is-in) .dial-needle {
+    transform: rotate(var(--a));
+  }
+
+  .home-hero {
+    height: 100svh !important;
+  }
+
+  .motion-scene-animated {
+    display: none;
+  }
+
+  .motion-scene-static {
+    display: block;
+  }
+
+  .btn:not(:disabled):not([aria-disabled="true"]):is(:hover, :active) {
+    transform: none;
+  }
+
+  .cursor-light::before {
+    opacity: 0 !important;
+  }
 }

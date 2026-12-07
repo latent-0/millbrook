@@ -137,7 +137,7 @@ function Products() {
                   <p className="mt-2 font-sans text-caption text-ink-45">{p.short}</p>
                   <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">{p.line}</p>
                   <span className="mt-6 font-sans text-caption text-ink-80">
-                    Open {p.name} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+                    Open {p.name} <span aria-hidden className="inline-block transition-transform motion-safe:group-hover:translate-x-0.5">→</span>
                   </span>
                 </a>
               </Reveal>

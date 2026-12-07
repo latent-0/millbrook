@@ -1,5 +1,6 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
+import { prefersReducedMotion } from './lib/reducedMotion'
 
 export function getRouter() {
   const router = createTanStackRouter({
@@ -12,8 +13,7 @@ export function getRouter() {
     // motion skips the transition entirely.
     defaultViewTransition: {
       types: ({ pathChanged }) =>
-        pathChanged &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        pathChanged && !prefersReducedMotion()
           ? ['page']
           : false,
     },

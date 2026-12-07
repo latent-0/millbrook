@@ -1,4 +1,5 @@
 import { useEffect, type RefObject } from 'react'
+import { prefersReducedMotion, useReducedMotion } from './reducedMotion'
 
 /* Interaction feel helpers, ported from the lokesh profile in the
    cinematic-motion-design skill. Values come from the CSS tokens in
@@ -12,7 +13,6 @@ export const EASE = {
   standard: [0.4, 0, 0.2, 1],
 } as const
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function token(el: Element, name: string) {
   return getComputedStyle(el).getPropertyValue(name).trim()
@@ -35,8 +35,9 @@ function px(el: Element, name: string, fallback: number) {
  * reduced motion.
  */
 export function useCursorLights() {
+  const reduced = useReducedMotion()
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (reduced || prefersReducedMotion()) return
     let frame = 0
     let target: HTMLElement | null = null
     let x = 0
@@ -50,7 +51,7 @@ export function useCursorLights() {
       target.style.setProperty('--my', `${y - r.top}px`)
     }
     const move = (e: PointerEvent) => {
-      if (e.pointerType === 'touch' || reduced()) return
+      if (e.pointerType === 'touch') return
       const el =
         e.target instanceof Element ? e.target.closest<HTMLElement>('.cursor-light') : null
       if (el !== target) {
@@ -71,10 +72,11 @@ export function useCursorLights() {
     document.documentElement.addEventListener('pointerleave', leaveDoc)
     return () => {
       cancelAnimationFrame(frame)
+      leaveDoc()
       document.removeEventListener('pointermove', move)
       document.documentElement.removeEventListener('pointerleave', leaveDoc)
     }
-  }, [])
+  }, [reduced])
 }
 
 /**
@@ -87,6 +89,7 @@ export function usePointerHover(
   ref: RefObject<HTMLElement | null>,
   selector = '.feel-row',
 ) {
+  const reduced = useReducedMotion()
   useEffect(() => {
     const root = ref.current
     if (!root || typeof root.animate !== 'function') return
@@ -112,9 +115,9 @@ export function usePointerHover(
       const fadeIn = ms(root, '--dur-quick', 200)
       stop(f)
 
-      if (reduced()) {
+      if (prefersReducedMotion()) {
         f.style.clipPath = ''
-        f.animate([{ opacity: o }, { opacity: 1 }], { duration: 100, fill: 'forwards' })
+        f.style.opacity = '1'
         return
       }
       // Still visible from a moment ago: come back, don't restart from a sliver.
@@ -167,6 +170,11 @@ export function usePointerHover(
       const o = opacityOf(f)
       const clip = getComputedStyle(f).clipPath
       stop(f)
+      if (prefersReducedMotion()) {
+        f.style.clipPath = ''
+        f.style.opacity = ''
+        return
+      }
       // Freeze the shape where it is, then fade.
       f.style.clipPath = clip === 'none' ? '' : clip
       const a = f.animate([{ opacity: o }, { opacity: 0 }], {
@@ -185,6 +193,11 @@ export function usePointerHover(
     return () => {
       root.removeEventListener('pointerover', enter)
       root.removeEventListener('pointerout', leave)
+      root.querySelectorAll<HTMLElement>(`${selector} > .feel-fill`).forEach((fill) => {
+        stop(fill)
+        fill.style.clipPath = ''
+        fill.style.opacity = ''
+      })
     }
-  }, [ref, selector])
+  }, [ref, selector, reduced])
 }

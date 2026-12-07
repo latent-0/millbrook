@@ -1,4 +1,5 @@
-import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion, useMotionTemplate, useScroll, useTransform } from 'motion/react'
+import { useReducedMotion } from '../lib/reducedMotion'
 import { useRef } from 'react'
 
 /* The founders' group photo. No border: the picture itself is cut into an

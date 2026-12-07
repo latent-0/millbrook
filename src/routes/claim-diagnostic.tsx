@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
-import { motion, useReducedMotion, MotionConfig } from 'motion/react'
+import { motion, MotionConfig } from 'motion/react'
+import { useReducedMotion } from '../lib/reducedMotion'
 import { Container, Eyebrow } from '../components/site'
 import { claimDiagnostic, type DiagnosticInput, SOURCE_OPTIONS } from '../server/inquiry'
 
@@ -81,7 +82,7 @@ function LineArt() {
           style={{ opacity: 0.32 }}
           initial={reduce ? { pathLength: 1 } : { pathLength: 0 }}
           animate={{ pathLength: 1 }}
-          transition={{ duration: 1.6, delay: 0.3 + i * 0.14, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: reduce ? 0 : 1.6, delay: reduce ? 0 : 0.3 + i * 0.14, ease: [0.22, 1, 0.36, 1] }}
         />
       ))}
       {/* a light travels along each line, constantly */}
@@ -175,7 +176,8 @@ function ClaimDiagnostic() {
                       key={w}
                       className="block"
                       style={i === 1 ? { color: 'var(--color-cognac)' } : undefined}
-                      initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+                      data-motion-reveal
+                      initial={reduce ? false : { opacity: 0, y: 24, filter: 'blur(8px)' }}
                       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                       transition={{
                         type: 'spring',
@@ -195,7 +197,8 @@ function ClaimDiagnostic() {
             {/* RIGHT: the glare card */}
             <div className="flex items-center py-10 md:border-l md:border-line md:py-16 md:pl-12 lg:pl-16">
               <motion.div
-                initial={{ opacity: 0, y: 26, filter: 'blur(7px)' }}
+                data-motion-reveal
+                initial={reduce ? false : { opacity: 0, y: 26, filter: 'blur(7px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 className="w-full"
@@ -303,7 +306,7 @@ function ClaimForm() {
       {/* hover glare sweep */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 -skew-x-12 -translate-x-[130%] transition-transform duration-[900ms] ease-out group-hover:translate-x-[260%]"
+        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 -skew-x-12 -translate-x-[130%] transition-transform duration-[900ms] ease-out motion-safe:group-hover:translate-x-[260%]"
         style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent)' }}
       />
 
@@ -481,7 +484,7 @@ function ClaimForm() {
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="btn btn-primary group/btn relative mt-7 w-full overflow-hidden transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60"
+          className="btn btn-primary group/btn relative mt-7 w-full overflow-hidden transition-transform duration-200 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 disabled:opacity-60"
         >
           <span className="relative z-10">
             {status === 'submitting' ? 'Sending…' : 'Claim free AEO + GTM Diagnostic'}

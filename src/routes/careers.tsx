@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { motion, MotionConfig, useReducedMotion, type Variants } from 'motion/react'
+import { motion, MotionConfig, type Variants } from 'motion/react'
+import { useReducedMotion } from '../lib/reducedMotion'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
 import { gmailCompose } from '../lib/contact'
@@ -150,11 +151,12 @@ function Careers() {
           style={{ filter: 'brightness(0) invert(1)', opacity: 0.05 }}
         />
         <Container width="wide" className="relative py-24 sm:py-32">
-          <motion.div variants={stagger} initial={reduce ? 'visible' : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0 }} className="max-w-3xl">
-            <motion.div variants={rise}>
+          <motion.div data-motion-reveal variants={stagger} initial={reduce ? 'visible' : 'hidden'} animate={reduce ? 'visible' : undefined} whileInView={reduce ? undefined : 'visible'} viewport={{ once: true, amount: 0 }} className="max-w-3xl">
+            <motion.div data-motion-reveal variants={rise}>
               <Eyebrow className="text-brass-soft">Careers</Eyebrow>
             </motion.div>
             <motion.h1
+              data-motion-reveal
               variants={rise}
               className="mt-7 font-display"
               style={{
@@ -168,6 +170,7 @@ function Careers() {
               <span style={{ color: 'var(--color-cognac-soft)' }}>AI recommends.</span>
             </motion.h1>
             <motion.p
+              data-motion-reveal
               variants={rise}
               className="mt-8 max-w-xl font-sans text-body-lg leading-relaxed text-canvas/70"
             >
@@ -175,7 +178,7 @@ function Careers() {
               companies have no idea whether they show up. We are building the practice that fixes that, then proves it. Come build it
               with us.
             </motion.p>
-            <motion.div variants={rise} className="mt-9 flex flex-wrap gap-3">
+            <motion.div data-motion-reveal variants={rise} className="mt-9 flex flex-wrap gap-3">
               <a href="#open-roles" className="btn btn-light !px-6">
                 See open roles
               </a>
@@ -229,12 +232,13 @@ function Careers() {
           <motion.ul
             variants={stagger}
             initial={reduce ? 'visible' : 'hidden'}
-            whileInView="visible"
+            animate={reduce ? 'visible' : undefined}
+            whileInView={reduce ? undefined : 'visible'}
             viewport={{ once: true, amount: 0.2 }}
             className="mt-14 grid list-none gap-5 p-0 sm:grid-cols-2"
           >
             {VALUES.map((v) => (
-              <motion.li key={v.n} variants={rise} className="convex-light rounded-3xl p-8 sm:p-10">
+              <motion.li key={v.n} data-motion-reveal variants={rise} className="convex-light rounded-3xl p-8 sm:p-10">
                 <span
                   className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cognac/10 font-display text-2xl text-cognac"
                   aria-hidden
@@ -270,12 +274,13 @@ function Careers() {
           <motion.ul
             variants={stagger}
             initial={reduce ? 'visible' : 'hidden'}
-            whileInView="visible"
+            animate={reduce ? 'visible' : undefined}
+            whileInView={reduce ? undefined : 'visible'}
             viewport={{ once: true, amount: 0.12 }}
             className="mt-12 grid list-none gap-4 p-0"
           >
             {ROLES.map((r) => (
-              <motion.li key={r.id} variants={rise}>
+              <motion.li key={r.id} data-motion-reveal variants={rise}>
                 <a
                   href={gmailCompose('Application: ' + r.title)}
                   target="_blank"
@@ -304,7 +309,7 @@ function Careers() {
                       className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-ink text-canvas transition-colors group-hover:bg-cognac"
                       aria-hidden
                     >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-0.5">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5">
                         <path d="M5 12h14M13 6l6 6-6 6" />
                       </svg>
                     </span>
@@ -327,16 +332,18 @@ function Careers() {
               </h2>
             </Reveal>
           </div>
-          <motion.div
+          <motion.div data-motion-reveal
             variants={stagger}
             initial={reduce ? 'visible' : 'hidden'}
-            whileInView="visible"
+            animate={reduce ? 'visible' : undefined}
+            whileInView={reduce ? undefined : 'visible'}
             viewport={{ once: true, amount: 0.2 }}
             className="mt-14 grid gap-5 md:grid-cols-3"
           >
             {PATHS.map((p) => (
               <motion.article
                 key={p.title}
+                data-motion-reveal
                 variants={rise}
                 whileHover={reduce ? undefined : { y: -6 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 22 }}

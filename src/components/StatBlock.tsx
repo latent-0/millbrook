@@ -2,6 +2,7 @@ import { motion, MotionConfig, type Variants } from 'motion/react'
 import { Container } from './site'
 import { RollNumber } from './RollNumber'
 import { InstrumentDial } from './InstrumentDial'
+import { useReducedMotion } from '../lib/reducedMotion'
 
 const container: Variants = {
   hidden: {},
@@ -43,6 +44,7 @@ const SECONDARY: { value: string; line: string; dial?: [number, number] }[] = [
 ]
 
 export function StatBlock() {
+  const reduced = useReducedMotion()
   return (
       <MotionConfig reducedMotion="user">
     <section className="instrument-field border-t border-line bg-paper">
@@ -55,13 +57,14 @@ export function StatBlock() {
         </div>
         <motion.div
           variants={container}
-          initial="hidden"
-          whileInView="visible"
+          initial={reduced ? 'visible' : 'hidden'}
+          animate={reduced ? 'visible' : undefined}
+          whileInView={reduced ? undefined : 'visible'}
           viewport={{ once: true, amount: 0.3 }}
           className="grid items-center gap-y-16 md:grid-cols-12 md:gap-x-12"
         >
           {/* Left — the dominant number */}
-          <motion.div variants={item} className="md:col-span-7">
+          <motion.div data-motion-reveal variants={item} className="md:col-span-7">
             <p className="instrument-label mb-6 text-cognac">
               Every month, globally
             </p>
@@ -77,7 +80,7 @@ export function StatBlock() {
           <div className="md:col-span-4 md:col-start-9">
             <div className="flex flex-col divide-y divide-line border-y border-line">
               {SECONDARY.map((s) => (
-                <motion.div key={s.value} variants={item} className="py-8">
+                <motion.div key={s.value} data-motion-reveal variants={item} className="py-8">
                   <div className="flex items-center justify-between gap-6">
                     <div className="font-display text-cognac" style={midNumber}>
                       <RollNumber value={s.value} />

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { motion, MotionConfig, useReducedMotion, type Variants } from 'motion/react'
+import { motion, MotionConfig, type Variants } from 'motion/react'
+import { useReducedMotion } from '../lib/reducedMotion'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
 import { gmailCompose } from '../lib/contact'
@@ -174,20 +175,20 @@ function Scouts() {
           style={{ filter: 'brightness(0) invert(1)', opacity: 0.05 }}
         />
         <Container width="wide" className="relative py-24 sm:py-32">
-          <motion.div variants={stagger} initial={reduce ? 'visible' : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0 }} className="max-w-3xl">
-            <motion.div variants={rise}>
+          <motion.div data-motion-reveal variants={stagger} initial={reduce ? 'visible' : 'hidden'} animate={reduce ? 'visible' : undefined} whileInView={reduce ? undefined : 'visible'} viewport={{ once: true, amount: 0 }} className="max-w-3xl">
+            <motion.div data-motion-reveal variants={rise}>
               <Eyebrow className="eyebrow-light">Campus Ambassador Program · Cohort I</Eyebrow>
             </motion.div>
-            <motion.h1 variants={rise} className="text-display-lg mt-7">
+            <motion.h1 data-motion-reveal variants={rise} className="text-display-lg mt-7">
               Rothenhall{' '}
               <span className="text-cognac-soft">Campus Scouts.</span>
             </motion.h1>
-            <motion.p variants={rise} className="mt-8 max-w-xl font-sans text-body-lg leading-relaxed text-canvas/70">
+            <motion.p data-motion-reveal variants={rise} className="mt-8 max-w-xl font-sans text-body-lg leading-relaxed text-canvas/70">
               Learn how AI decides which companies to recommend, then build the
               proof in public. Write, host, and grow the movement around answer
               engine visibility, and rank up as you go.
             </motion.p>
-            <motion.div variants={rise} className="mt-9 flex flex-wrap gap-3">
+            <motion.div data-motion-reveal variants={rise} className="mt-9 flex flex-wrap gap-3">
               <a href={APPLY} target="_blank" rel="noopener noreferrer" className="btn btn-light !px-6">Apply to join</a>
               <a href="#journey" className="btn btn-ghost-light !px-6">See the journey</a>
             </motion.div>
@@ -196,12 +197,13 @@ function Scouts() {
           <motion.dl
             variants={stagger}
             initial={reduce ? 'visible' : 'hidden'}
-            whileInView="visible"
+            animate={reduce ? 'visible' : undefined}
+            whileInView={reduce ? undefined : 'visible'}
             viewport={{ once: true, amount: 0 }}
             className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-night-line bg-night-line sm:grid-cols-4"
           >
             {FACTS.map((f) => (
-              <motion.div variants={rise} key={f.l} className="bg-night px-5 py-5">
+              <motion.div data-motion-reveal variants={rise} key={f.l} className="bg-night px-5 py-5">
                 <dt className="sr-only">{f.l}</dt>
                 <dd className="m-0">
                   <span className="font-display text-cognac-soft" style={{ fontSize: 'var(--text-subhead)', fontVariantNumeric: 'tabular-nums' }}>
@@ -231,12 +233,13 @@ function Scouts() {
           <motion.ul
             variants={stagger}
             initial={reduce ? 'visible' : 'hidden'}
-            whileInView="visible"
+            animate={reduce ? 'visible' : undefined}
+            whileInView={reduce ? undefined : 'visible'}
             viewport={{ once: true, amount: 0.15 }}
             className="mt-14 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3"
           >
             {WHY.map((w) => (
-              <motion.li key={w.title} variants={rise} className="convex-light rounded-2xl p-8">
+              <motion.li key={w.title} data-motion-reveal variants={rise} className="convex-light rounded-2xl p-8">
                 <p className="eyebrow">{w.k}</p>
                 <h3 className="mt-4 font-display text-ink" style={{ fontSize: 'var(--text-title)' }}>{w.title}</h3>
                 <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">{w.body}</p>
@@ -263,13 +266,15 @@ function Scouts() {
           <motion.ol
             variants={stagger}
             initial={reduce ? 'visible' : 'hidden'}
-            whileInView="visible"
+            animate={reduce ? 'visible' : undefined}
+            whileInView={reduce ? undefined : 'visible'}
             viewport={{ once: true, amount: 0.1 }}
             className="mt-12 grid list-none gap-4 p-0 lg:grid-cols-4"
           >
             {TIERS.map((t) => (
               <motion.li
                 key={t.name}
+                data-motion-reveal
                 variants={rise}
                 className={`flex flex-col rounded-2xl p-7 ${
                   t.peak ? 'bg-night text-canvas' : 'border border-line bg-paper'
@@ -354,15 +359,16 @@ function Scouts() {
               </p>
             </Reveal>
           </div>
-          <motion.div
+          <motion.div data-motion-reveal
             variants={stagger}
             initial={reduce ? 'visible' : 'hidden'}
-            whileInView="visible"
+            animate={reduce ? 'visible' : undefined}
+            whileInView={reduce ? undefined : 'visible'}
             viewport={{ once: true, amount: 0.12 }}
             className="mt-12 grid gap-8 md:grid-cols-3"
           >
             {CONCEPTS.map((c) => (
-              <motion.div key={c.group} variants={rise}>
+              <motion.div key={c.group} data-motion-reveal variants={rise}>
                 <h3 className="inline-block border-b-2 border-brass pb-2 font-display text-ink" style={{ fontSize: 'var(--text-title-sm)' }}>{c.group}</h3>
                 <ol className="mt-5 flex list-none flex-col gap-3 p-0">
                   {c.items.map((it, i) => (
@@ -396,13 +402,15 @@ function Scouts() {
           <motion.ol
             variants={stagger}
             initial={reduce ? 'visible' : 'hidden'}
-            whileInView="visible"
+            animate={reduce ? 'visible' : undefined}
+            whileInView={reduce ? undefined : 'visible'}
             viewport={{ once: true, amount: 0.1 }}
             className="mt-12 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4"
           >
             {LADDER.map((r) => (
               <motion.li
                 key={r.stage}
+                data-motion-reveal
                 variants={rise}
                 className={`flex flex-col gap-3 rounded-2xl border p-7 ${
                   r.peak ? 'border-cognac-deep' : 'border-night-line bg-night-2'
@@ -448,16 +456,18 @@ function Scouts() {
               <h2 id="rewards-heading" className="text-display-md mt-6"><RiseText>Three things that outlast the cohort.</RiseText></h2>
             </Reveal>
           </div>
-          <motion.div
+          <motion.div data-motion-reveal
             variants={stagger}
             initial={reduce ? 'visible' : 'hidden'}
-            whileInView="visible"
+            animate={reduce ? 'visible' : undefined}
+            whileInView={reduce ? undefined : 'visible'}
             viewport={{ once: true, amount: 0.2 }}
             className="mt-14 grid gap-5 md:grid-cols-3"
           >
             {REWARDS.map((r) => (
               <motion.article
                 key={r.title}
+                data-motion-reveal
                 variants={rise}
                 whileHover={reduce ? undefined : { y: -6 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 22 }}

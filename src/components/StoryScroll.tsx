@@ -3,9 +3,9 @@ import {
   useScroll,
   useTransform,
   useMotionTemplate,
-  useReducedMotion,
   type MotionValue,
 } from 'motion/react'
+import { useReducedMotion } from '../lib/reducedMotion'
 import { useRef } from 'react'
 
 type Beat = {
@@ -66,15 +66,9 @@ const textureStyle: React.CSSProperties = {
 
 export function StoryScroll() {
   const reduce = useReducedMotion()
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end end'],
-  })
-
-  if (reduce) {
-    return (
-      <section className="relative text-canvas" style={textureStyle}>
+  return (
+    <>
+      <section className="motion-scene-static relative text-canvas" style={textureStyle}>
         <div
           aria-hidden
           className="absolute inset-0"
@@ -92,8 +86,17 @@ export function StoryScroll() {
           ))}
         </div>
       </section>
-    )
-  }
+      {!reduce && <div className="motion-scene-animated"><AnimatedStory /></div>}
+    </>
+  )
+}
+
+function AnimatedStory() {
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start start', 'end end'],
+  })
 
   return (
     <section

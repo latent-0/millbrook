@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState, type ReactNode } from 'react'
-import { Eyebrow, G, LiveCtx, Meter, Pin, Spark, Tile, useInView, useReducedMotion } from './CailyxShowcase'
+import { Eyebrow, G, LiveCtx, Meter, Pin, Spark, Tile, useInView } from './CailyxShowcase'
+import { useReducedMotion } from '../lib/reducedMotion'
 import { joinMotionWaitlist, type WaitlistInput } from '../server/inquiry'
 
 /* ------------------------------------------------------------------ */

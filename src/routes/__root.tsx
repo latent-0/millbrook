@@ -8,11 +8,13 @@ import {
 } from '@tanstack/react-router'
 
 import { ReactLenis } from 'lenis/react'
+import { MotionConfig } from 'motion/react'
 import appCss from '../styles.css?url'
 import { Header, Footer } from '../components/site'
 import { NotFound } from '../components/NotFound'
 import { META_PIXEL_ID, metaTrack } from '../lib/track'
 import { useCursorLights } from '../lib/feel'
+import { useMotionAllowed } from '../lib/reducedMotion'
 
 const SITE = {
   name: 'Rothenhall Partners',
@@ -193,6 +195,7 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const motionAllowed = useMotionAllowed()
   useCursorLights()
   return (
     <html lang="en">
@@ -269,28 +272,28 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             __html: `<img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1" />`,
           }}
         />
-        {/* Smooth scroll. The page still scrolls natively (no wrapper, no
-            transform), Lenis only eases the wheel toward its target, so
-            sticky, scroll-linked motion and find-in-page all keep working.
-            Touch keeps the phone's own momentum. Reduced motion turns the
-            easing off (respectReducedMotion is on by default). */}
-        <ReactLenis
-          root
-          options={{
-            lerp: 0.09,
-            wheelMultiplier: 0.9,
-            smoothWheel: true,
-            syncTouch: false,
-            allowNestedScroll: true,
-            stopInertiaOnNavigate: true,
-            anchors: { offset: -88 },
-          }}
-        />
-        <div className="flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1">{children ?? <Outlet />}</main>
-          <Footer />
-        </div>
+        {motionAllowed && (
+          <ReactLenis
+            root
+            options={{
+              lerp: 0.09,
+              wheelMultiplier: 0.9,
+              smoothWheel: true,
+              syncTouch: false,
+              allowNestedScroll: true,
+              stopInertiaOnNavigate: true,
+              respectReducedMotion: true,
+              anchors: { offset: -88 },
+            }}
+          />
+        )}
+        <MotionConfig reducedMotion="user">
+          <div className="flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">{children ?? <Outlet />}</main>
+            <Footer />
+          </div>
+        </MotionConfig>
         <SpaPageViewTracker />
         <Scripts />
       </body>

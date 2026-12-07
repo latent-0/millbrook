@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { useReducedMotion } from '../lib/reducedMotion'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
 import { CORES } from '../lib/cores'
@@ -200,7 +201,7 @@ function Cores() {
                             className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-line-strong bg-paper px-4 py-2 font-sans text-caption text-ink-80 transition-colors hover:border-cognac hover:bg-canvas hover:text-cognac-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cognac"
                           >
                             {e.client}
-                            <span aria-hidden="true" className="text-cognac transition-transform group-hover:translate-x-0.5">→</span>
+                            <span aria-hidden="true" className="text-cognac transition-transform motion-safe:group-hover:translate-x-0.5">→</span>
                           </Link>
                         ))}
                       </div>

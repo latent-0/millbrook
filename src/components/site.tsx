@@ -201,7 +201,7 @@ function PlatformCard({ p, onGo }: { p: Product; onGo: () => void }) {
     <Link
       to={p.to as '/cailyx' | '/motion'}
       onClick={onGo}
-      className="group/card flex h-full flex-col rounded-xl border border-night-line bg-night p-5 text-canvas transition-all duration-300 hover:-translate-y-0.5 hover:border-brass-soft/70 hover:shadow-[0_18px_40px_-18px_rgba(26,23,18,0.6)] focus-visible:outline-brass-soft"
+      className="group/card flex h-full flex-col rounded-xl border border-night-line bg-night p-5 text-canvas transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:border-brass-soft/70 hover:shadow-[0_18px_40px_-18px_rgba(26,23,18,0.6)] focus-visible:outline-brass-soft"
     >
       <span className="flex items-start justify-between gap-3">
         <Glyph k={p.key} size={44} />

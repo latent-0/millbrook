@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react'
+import { useReducedMotion } from '../lib/reducedMotion'
 
 /* ------------------------------------------------------------------ */
 /*  Cailyx product screens, rebuilt in code.                           */
@@ -33,18 +34,12 @@ export const G = {
 
 export const LiveCtx = createContext(true)
 
-export function useReducedMotion() {
-  const [r, setR] = useState(false)
-  useEffect(() => {
-    setR(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  }, [])
-  return r
-}
-
 export function useInView<T extends HTMLElement>(margin = '0px 0px -10% 0px') {
   const ref = useRef<T | null>(null)
   const [seen, setSeen] = useState(false)
+  const reduced = useReducedMotion()
   useEffect(() => {
+    if (reduced) return
     const el = ref.current
     if (!el) return
     if (typeof IntersectionObserver === 'undefined') {
@@ -62,8 +57,8 @@ export function useInView<T extends HTMLElement>(margin = '0px 0px -10% 0px') {
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [margin])
-  return [ref, seen] as const
+  }, [margin, reduced])
+  return [ref, reduced || seen] as const
 }
 
 export function Count({ to, suffix = '', dur = 1100 }: { to: number; suffix?: string; dur?: number }) {
@@ -88,7 +83,7 @@ export function Count({ to, suffix = '', dur = 1100 }: { to: number; suffix?: st
   }, [live, reduced, to, dur])
   return (
     <>
-      {v.toLocaleString()}
+      {(reduced ? to : v).toLocaleString()}
       {suffix}
     </>
   )
@@ -738,12 +733,14 @@ function TechnicalScreen() {
 
 function FixScreen() {
   const live = useContext(LiveCtx)
-  const [verified, setVerified] = useState(false)
+  const reduced = useReducedMotion()
+  const [animationComplete, setVerified] = useState(false)
+  const verified = reduced || animationComplete
   useEffect(() => {
-    if (!live) return
+    if (!live || reduced) return
     const t = setTimeout(() => setVerified(true), 2600)
     return () => clearTimeout(t)
-  }, [live])
+  }, [live, reduced])
   const rows: [string, string, 'High' | 'Medium', string, string][] = [
     ['Add Organization schema with sameAs links', 'Whole site', 'Medium', 'a few hours', 'Your developer'],
     ['Write an answer page for “best revenue analytics tool for SaaS”', 'Buyer question in AI answers', 'High', 'bigger job', 'Your content team'],

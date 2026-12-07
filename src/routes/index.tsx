@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { motion, useReducedMotion, type Transition } from 'motion/react'
+import { motion, type Transition } from 'motion/react'
+import { useReducedMotion } from '../lib/reducedMotion'
 import { useEffect, useRef, useState } from 'react'
 import { Container, Eyebrow, Reveal, StatusBadge } from '../components/site'
 import { seo } from '../lib/seo'
@@ -13,7 +14,6 @@ import { StatBlock } from '../components/StatBlock'
 import { DiagonalReveal } from '../components/DiagonalReveal'
 import { RiseText } from '../components/RiseText'
 import { FaqItem } from '../components/FaqItem'
-import { LogoCloud } from '../components/ui/logo-cloud-4'
 
 export const Route = createFileRoute('/')({
   head: () =>
@@ -73,12 +73,6 @@ function Home() {
       <PlatformBlock />
       <Faq />
       <ProofBand />
-      <section aria-labelledby="startup-credits" className="border-t border-line bg-paper">
-        <Container className="pb-8 pt-9 text-center sm:pb-10 sm:pt-11">
-          <h2 id="startup-credits" className="eyebrow mb-5">Backed by</h2>
-          <LogoCloud logos={STARTUP_CREDIT_LOGOS} />
-        </Container>
-      </section>
     </>
   )
 }

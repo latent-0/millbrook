@@ -3,9 +3,9 @@ import {
   useScroll,
   useTransform,
   useMotionTemplate,
-  useReducedMotion,
   type Variants,
 } from 'motion/react'
+import { useReducedMotion } from '../lib/reducedMotion'
 import { useRef } from 'react'
 
 const HEADER = '4.75rem'
@@ -53,7 +53,7 @@ export function HomeHero() {
   return (
     <section
       ref={ref}
-      className="relative bg-canvas"
+      className="home-hero relative bg-canvas"
       style={{ marginTop: `-${HEADER}`, height: reduce ? '100svh' : '145svh' }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
@@ -88,13 +88,13 @@ export function HomeHero() {
         {/* Text — full size. Cognac base shows wherever the panel has
             moved out from under the white copy clipped to the panel. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
-          <HeadlineLayer color="var(--color-cognac-soft)" />
+          <HeadlineLayer color="var(--color-cognac-soft)" reduce={reduce} />
         </div>
         <motion.div
           style={{ clipPath }}
           className="pointer-events-none absolute inset-0 z-10"
         >
-          <HeadlineLayer color="var(--color-canvas)" />
+          <HeadlineLayer color="var(--color-canvas)" reduce={reduce} />
         </motion.div>
 
       </div>
@@ -102,12 +102,13 @@ export function HomeHero() {
   )
 }
 
-function HeadlineLayer({ color }: { color: string }) {
+function HeadlineLayer({ color, reduce }: { color: string; reduce: boolean }) {
   return (
     <div className="mx-auto flex h-full w-full max-w-[88rem] flex-col justify-center px-6 sm:px-8 lg:px-12">
       <motion.h1
+        data-motion-reveal
         variants={titleContainer}
-        initial="hidden"
+        initial={reduce ? false : 'hidden'}
         animate="visible"
         className="max-w-4xl font-display"
         style={{
@@ -119,7 +120,7 @@ function HeadlineLayer({ color }: { color: string }) {
         }}
       >
         {TITLE_LINES.map((line, i) => (
-          <motion.span key={i} variants={titleLine} className="block">
+          <motion.span key={i} data-motion-reveal variants={titleLine} className="block">
             {line}
           </motion.span>
         ))}

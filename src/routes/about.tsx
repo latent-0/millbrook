@@ -241,7 +241,7 @@ function PersonRow({ p, flip, index }: { p: Person; flip: boolean; index: number
               width={800}
               height={1000}
               loading="lazy"
-              className="wipe absolute inset-0 h-full w-full object-cover object-center grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03] motion-reduce:transition-none"
+              className="wipe absolute inset-0 h-full w-full object-cover object-center grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 motion-safe:group-hover:scale-[1.03] motion-reduce:transition-none"
             />
           </div>
         </Reveal>
@@ -359,7 +359,7 @@ function About() {
                   to="/cores"
                   hash={core.id}
                   aria-label={`Explore the ${core.name}`}
-                  className="group flex h-full min-h-48 flex-col justify-between border border-line bg-paper p-6 transition-[border-color,background-color,transform] duration-300 ease-out hover:-translate-y-1 hover:border-brass hover:bg-canvas-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass motion-reduce:transform-none"
+                  className="group flex h-full min-h-48 flex-col justify-between border border-line bg-paper p-6 transition-[border-color,background-color,transform] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-brass hover:bg-canvas-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass motion-reduce:transform-none"
                 >
                   <div>
                     <span className="font-display text-2xl text-cognac-deep">{core.n}</span>
