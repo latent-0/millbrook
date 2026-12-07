@@ -7,6 +7,7 @@ import {
 } from 'motion/react'
 import { useReducedMotion } from '../lib/reducedMotion'
 import { useRef } from 'react'
+import { Container } from './site'
 
 type Beat = {
   text: string
@@ -68,26 +69,60 @@ export function StoryScroll() {
   const reduce = useReducedMotion()
   return (
     <>
-      <section className="motion-scene-static relative text-canvas" style={textureStyle}>
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(rgba(20,15,9,0.6), rgba(14,10,6,0.74))' }}
-        />
-        <div className="relative mx-auto max-w-4xl space-y-20 px-6 py-32 text-center">
-          {STORY.map((s, i) => (
-            <h2
-              key={i}
-              className="font-display text-canvas"
-              style={{ fontSize: 'var(--fs-display-md)', fontWeight: 300, lineHeight: 1.15 }}
-            >
-              {s.text}
-            </h2>
-          ))}
-        </div>
-      </section>
+      <StaticStory />
       {!reduce && <div className="motion-scene-animated"><AnimatedStory /></div>}
     </>
+  )
+}
+
+function StaticStory() {
+  const [opening, team, ...turn] = STORY
+
+  return (
+    <section aria-labelledby="home-story-heading" className="motion-scene-static bg-night text-canvas">
+      <Container className="py-14 sm:py-20">
+        <div className="grid items-center gap-7 sm:gap-10 md:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div className="max-w-xl">
+            <h2 id="home-story-heading" className="text-display-md text-canvas">
+              {opening.text}
+            </h2>
+            <p className="mt-5 max-w-sm font-sans text-body-lg leading-relaxed text-canvas/75">
+              {team.text}
+            </p>
+          </div>
+          <img
+            src={team.img}
+            alt={team.alt}
+            width={640}
+            height={853}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/10] w-full rounded-xl object-cover object-[50%_40%] grayscale md:aspect-[5/4]"
+          />
+        </div>
+        <ul role="list" className="mt-8 grid border-t border-canvas/20 sm:mt-10 sm:grid-cols-3">
+          {turn.map((beat) => (
+            <li
+              key={beat.img}
+              className="flex items-center gap-4 border-b border-canvas/20 py-4 last:border-b-0 sm:flex-col sm:items-start sm:border-b-0 sm:border-l sm:px-5 sm:py-6 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
+            >
+              <img
+                src={beat.img}
+                alt={beat.alt}
+                width={640}
+                height={853}
+                loading="lazy"
+                decoding="async"
+                className="aspect-square w-16 shrink-0 rounded-md object-cover grayscale sm:aspect-[16/9] sm:w-full"
+              />
+              <p className={`font-display text-body-lg leading-snug ${beat.accent ? 'text-brass-soft' : 'text-canvas'}`}>
+                {beat.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
   )
 }
 
