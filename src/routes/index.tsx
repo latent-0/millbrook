@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { motion, useReducedMotion, type Transition } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 import { Container, Eyebrow, Reveal, StatusBadge } from '../components/site'
 import { seo } from '../lib/seo'
 import { track } from '../lib/track'
@@ -82,20 +84,69 @@ function Home() {
 }
 
 function StartupCreditsBento() {
+  const [hovered, setHovered] = useState<number | null>(null)
+  const [hoverCandidate, setHoverCandidate] = useState<number | null>(null)
+  const [focused, setFocused] = useState<number | null>(null)
+  const pointerPosition = useRef<{ x: number; y: number } | null>(null)
+  const reducedMotion = useReducedMotion()
+  const featured = reducedMotion ? 1 : (focused ?? hovered ?? 1)
+  const [langfuse, linkup, brightData, nimble, sarvam] = STARTUP_CREDIT_LOGOS
+  const bentoLogos = [sarvam, linkup, brightData, nimble, langfuse]
+  const transition: Transition = { layout: { duration: 0.62, ease: [0.25, 0.8, 0.25, 1] } }
+
+  useEffect(() => {
+    if (hoverCandidate === null) return
+    const timer = window.setTimeout(() => setHovered(hoverCandidate), 100)
+    return () => window.clearTimeout(timer)
+  }, [hoverCandidate])
+
   return (
     <section aria-labelledby="startup-credits-bento">
       <Container className="py-12 sm:py-16">
-        <h2 id="startup-credits-bento" className="eyebrow mb-5 text-center sm:mb-7">Backed by</h2>
-        <ul className="credit-bento" role="list">
-          {STARTUP_CREDIT_LOGOS.map((logo, index) => (
-            <Reveal as="li" className="credit-bento__item" key={logo.alt} delay={index * 55}>
+        <h2 id="startup-credits-bento" className="eyebrow mb-5 sm:mb-7">Backed by</h2>
+        <ul
+          className="credit-bento"
+          role="list"
+          data-featured={featured}
+          onPointerMove={(event) => {
+            if (event.pointerType !== 'mouse' || reducedMotion) return
+            const { clientX: x, clientY: y } = event
+            if (pointerPosition.current?.x === x && pointerPosition.current.y === y) return
+            pointerPosition.current = { x, y }
+            const tile = (event.target as Element).closest<HTMLElement>('[data-bento-tile]')
+            setHoverCandidate(tile?.dataset.bentoTile ? Number(tile.dataset.bentoTile) : null)
+          }}
+          onPointerLeave={() => {
+            pointerPosition.current = null
+            setHoverCandidate(null)
+            setHovered(null)
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setFocused(null)
+          }}
+        >
+          {bentoLogos.map((logo, index) => (
+            <motion.li
+              className="credit-bento__item"
+              key={logo.alt}
+              data-active={featured === index + 1}
+              layout={!reducedMotion}
+              layoutDependency={featured}
+              transition={transition}
+              style={{ borderRadius: '0.875rem' }}
+            >
               <a
                 href={logo.program}
                 aria-label={`${logo.alt} startup program`}
                 className="credit-bento__tile"
                 data-dark={Boolean(logo.darkSrc)}
+                data-bento-tile={index + 1}
+                onFocus={(event) => setFocused(event.currentTarget.matches(':focus-visible') ? index + 1 : null)}
               >
-                <img
+                <motion.img
+                  layout={!reducedMotion}
+                  layoutDependency={featured}
+                  transition={transition}
                   src={logo.darkSrc ?? logo.src}
                   alt=""
                   width={logo.width}
@@ -104,12 +155,18 @@ function StartupCreditsBento() {
                   decoding="async"
                   className="credit-bento__logo"
                 />
-                <span aria-hidden="true" className="credit-bento__cue">
+                <motion.span
+                  aria-hidden="true"
+                  className="credit-bento__cue"
+                  layout={reducedMotion ? false : 'position'}
+                  layoutDependency={featured}
+                  transition={transition}
+                >
                   <span className="credit-bento__cue-text">Startup program</span>
-                  <span>↗</span>
-                </span>
+                  <span className="credit-bento__arrow">↗</span>
+                </motion.span>
               </a>
-            </Reveal>
+            </motion.li>
           ))}
         </ul>
       </Container>

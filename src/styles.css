@@ -62,21 +62,32 @@
   list-style: none;
 }
 
-.credit-bento__item:last-child {
-  grid-column: 1 / -1;
+@media (width < 48rem) {
+  .credit-bento__item:first-child {
+    grid-column: 1 / -1;
+  }
 }
+
+.credit-bento__item:first-child {
+  --wordmark-width: 13.5rem;
+  --wordmark-height: 3.6rem;
+}
+
+.credit-bento__item:nth-child(2) { --wordmark-width: 8rem; }
+.credit-bento__item:nth-child(4) { --wordmark-width: 10rem; }
+.credit-bento__item:nth-child(5) { --wordmark-width: 9rem; }
 
 .credit-bento__tile {
   --tile-base: transparent;
   --tile-ink: var(--color-ink);
   position: relative;
   display: grid;
-  min-block-size: 8.25rem;
+  min-block-size: 7.25rem;
   height: 100%;
   padding: 1.5rem 0.75rem 2.2rem;
   place-items: center;
   overflow: hidden;
-  border-radius: 0.875rem;
+  border-radius: inherit;
   background: var(--tile-base);
   color: var(--tile-ink);
 }
@@ -91,18 +102,12 @@
   outline-offset: -4px;
 }
 
-html.js .credit-bento__item.reveal:focus-within {
-  opacity: 1;
-  transform: none;
-  transition-delay: 0s !important;
-}
-
 .credit-bento__logo {
   display: block;
   width: auto;
   height: auto;
-  max-inline-size: min(84%, 10rem);
-  max-block-size: 2.5rem;
+  max-inline-size: min(96%, var(--wordmark-width, 9.5rem));
+  max-block-size: var(--wordmark-height, 2.5rem);
 }
 
 .credit-bento__cue {
@@ -130,50 +135,83 @@ html.js .credit-bento__item.reveal:focus-within {
     transition: opacity 250ms var(--ease-settle);
   }
 
-  .credit-bento__logo {
-    transition: transform 400ms var(--ease-settle);
+  .credit-bento__arrow {
+    transition: transform 250ms var(--ease-settle);
   }
 
-  .credit-bento__tile:is(:hover, :focus-visible) .credit-bento__logo {
-    transform: translateY(-3px);
+  .credit-bento__tile:is(:hover, :focus-visible) .credit-bento__arrow {
+    transform: translate(2px, -2px);
   }
 }
 
 @media (width >= 48rem) {
   .credit-bento {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 10rem);
+    grid-template-areas:
+      "sarvam linkup bright"
+      "sarvam nimble langfuse";
     gap: 0.875rem;
   }
 
-  .credit-bento__item,
-  .credit-bento__item:last-child {
-    grid-column: span 4;
-  }
-
-  .credit-bento__item:first-child {
-    grid-column: span 7;
-  }
-
-  .credit-bento__item:nth-child(2) {
-    grid-column: span 5;
-  }
+  .credit-bento__item:nth-child(1) { grid-area: sarvam; }
+  .credit-bento__item:nth-child(2) { grid-area: linkup; }
+  .credit-bento__item:nth-child(3) { grid-area: bright; }
+  .credit-bento__item:nth-child(4) { grid-area: nimble; }
+  .credit-bento__item:nth-child(5) { grid-area: langfuse; }
 
   .credit-bento__tile {
     min-block-size: 10rem;
   }
 
-  .credit-bento__item:nth-child(-n+2) .credit-bento__tile {
-    min-block-size: 13rem;
-  }
-
-  .credit-bento__item:nth-child(-n+2) .credit-bento__logo {
-    max-inline-size: min(72%, 13.5rem);
-    max-block-size: 3.5rem;
-  }
-
   .credit-bento__cue {
     right: 1.25rem;
     bottom: 1rem;
+  }
+
+  .credit-bento__item[data-active="true"] {
+    --wordmark-width: 14rem;
+    --wordmark-height: 3.75rem;
+    z-index: 1;
+  }
+}
+
+@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+  .credit-bento:is([data-featured="2"], [data-featured="4"]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  .credit-bento:is([data-featured="3"], [data-featured="5"]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  .credit-bento[data-featured="2"] {
+    grid-template-areas:
+      "sarvam linkup bright"
+      "nimble linkup langfuse";
+  }
+
+  .credit-bento[data-featured="3"] {
+    grid-template-areas:
+      "sarvam linkup bright"
+      "nimble langfuse bright";
+  }
+
+  .credit-bento[data-featured="4"] {
+    grid-template-areas:
+      "sarvam nimble bright"
+      "linkup nimble langfuse";
+  }
+
+  .credit-bento[data-featured="5"] {
+    grid-template-areas:
+      "sarvam linkup langfuse"
+      "nimble bright langfuse";
+  }
+
+  .credit-bento:not([data-featured="1"]) > :first-child {
+    --wordmark-width: 9rem;
+    --wordmark-height: 2.5rem;
   }
 }
 
