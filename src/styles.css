@@ -1,5 +1,182 @@
 @import "tailwindcss";
 
+.logo-cloud__viewport {
+  --logo-slot: 10.5rem;
+}
+
+.logo-cloud__group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+
+.logo-cloud__group[aria-hidden="true"] {
+  display: none;
+}
+
+.logo-cloud__slot {
+  display: grid;
+  inline-size: var(--logo-slot);
+  min-block-size: 3.5rem;
+  place-items: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-cloud__viewport {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .logo-cloud__track {
+    display: flex;
+    width: max-content;
+    animation: logo-cloud-scroll 32s linear infinite;
+    animation-direction: reverse;
+  }
+
+  .logo-cloud__viewport:hover .logo-cloud__track {
+    animation-play-state: paused;
+  }
+
+  .logo-cloud__group,
+  .logo-cloud__group[aria-hidden="true"] {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+  }
+}
+
+@keyframes logo-cloud-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.credit-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credit-bento__item:last-child {
+  grid-column: 1 / -1;
+}
+
+.credit-bento__tile {
+  --tile-base: transparent;
+  --tile-ink: var(--color-ink);
+  position: relative;
+  display: grid;
+  min-block-size: 8.25rem;
+  height: 100%;
+  padding: 1.5rem 0.75rem 2.2rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: var(--tile-base);
+  color: var(--tile-ink);
+}
+
+.credit-bento__tile[data-dark="true"] {
+  --tile-base: #000;
+  --tile-ink: #f7f7f7;
+}
+
+.credit-bento__tile:focus-visible {
+  outline: 2px solid var(--color-cognac-deep);
+  outline-offset: -4px;
+}
+
+html.js .credit-bento__item.reveal:focus-within {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s !important;
+}
+
+.credit-bento__logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-inline-size: min(84%, 10rem);
+  max-block-size: 2.5rem;
+}
+
+.credit-bento__cue {
+  position: absolute;
+  right: 0.875rem;
+  bottom: 0.65rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .credit-bento__cue-text {
+    opacity: 0;
+  }
+
+  .credit-bento__tile:is(:hover, :focus-visible) .credit-bento__cue-text {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .credit-bento__cue-text {
+    transition: opacity 250ms var(--ease-settle);
+  }
+
+  .credit-bento__logo {
+    transition: transform 400ms var(--ease-settle);
+  }
+
+  .credit-bento__tile:is(:hover, :focus-visible) .credit-bento__logo {
+    transform: translateY(-3px);
+  }
+}
+
+@media (width >= 48rem) {
+  .credit-bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .credit-bento__item,
+  .credit-bento__item:last-child {
+    grid-column: span 4;
+  }
+
+  .credit-bento__item:first-child {
+    grid-column: span 7;
+  }
+
+  .credit-bento__item:nth-child(2) {
+    grid-column: span 5;
+  }
+
+  .credit-bento__tile {
+    min-block-size: 10rem;
+  }
+
+  .credit-bento__item:nth-child(-n+2) .credit-bento__tile {
+    min-block-size: 13rem;
+  }
+
+  .credit-bento__item:nth-child(-n+2) .credit-bento__logo {
+    max-inline-size: min(72%, 13.5rem);
+    max-block-size: 3.5rem;
+  }
+
+  .credit-bento__cue {
+    right: 1.25rem;
+    bottom: 1rem;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /*  Rothenhall Partners  ·  design tokens                              */
 /*  Neo-classical editorial: warm paper, ink, brass. High whitespace. */

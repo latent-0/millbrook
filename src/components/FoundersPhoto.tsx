@@ -27,7 +27,7 @@ export function FoundersPhoto() {
           width={1920}
           height={1280}
           style={{ scale: zoom }}
-          className="aspect-[4/3] w-full object-cover object-[50%_30%] sm:aspect-[16/9]"
+          className="aspect-[4/3] w-full object-cover object-[50%_18%] sm:aspect-[16/9]"
         />
       </motion.div>
     </div>

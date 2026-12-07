@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Container, Eyebrow, Reveal, StatusBadge } from '../components/site'
-import { FreeToolsBlock } from '../components/FreeTools'
 import { seo } from '../lib/seo'
 import { track } from '../lib/track'
 import { Glyph } from '../components/ProductVisuals'
@@ -12,6 +11,7 @@ import { StatBlock } from '../components/StatBlock'
 import { DiagonalReveal } from '../components/DiagonalReveal'
 import { RiseText } from '../components/RiseText'
 import { FaqItem } from '../components/FaqItem'
+import { LogoCloud } from '../components/ui/logo-cloud-4'
 
 export const Route = createFileRoute('/')({
   head: () =>
@@ -44,10 +44,19 @@ const ENGAGEMENTS = [
   },
 ]
 
+const STARTUP_CREDIT_LOGOS = [
+  { src: '/brand/startup-credits/langfuse.svg', alt: 'Langfuse', width: 2255, height: 603, program: 'https://langfuse.com/startups', darkSrc: '/brand/startup-credits/langfuse-white.svg' },
+  { src: '/brand/startup-credits/linkup.svg', alt: 'Linkup', width: 599, height: 149, program: 'https://www.linkup.so/startups' },
+  { src: '/brand/startup-credits/bright-data.svg', alt: 'Bright Data', width: 160, height: 36, program: 'https://brightdata.com/ai/ai-startups-program' },
+  { src: '/brand/startup-credits/nimble.svg', alt: 'Nimble', width: 199, height: 28, program: 'https://www.nimbleway.com/startups' },
+  { src: '/brand/startup-credits/sarvam.svg', alt: 'Sarvam', width: 202, height: 32, program: 'https://www.sarvam.ai/startup-program', darkSrc: '/brand/startup-credits/sarvam-white.svg' },
+]
+
 function Home() {
   return (
     <>
       <HomeHero />
+      <StartupCreditsBento />
       <FirstStep />
       <NetworkStrip />
       <StoryScroll />
@@ -60,10 +69,51 @@ function Home() {
       <CommunityTeaser />
       {/* Our own products sit after the firm story: the Cores lead. */}
       <PlatformBlock />
-      <FreeToolsBlock placement="home" />
       <Faq />
       <ProofBand />
+      <section aria-labelledby="startup-credits" className="border-t border-line bg-paper">
+        <Container className="pb-8 pt-9 text-center sm:pb-10 sm:pt-11">
+          <h2 id="startup-credits" className="eyebrow mb-5">Backed by</h2>
+          <LogoCloud logos={STARTUP_CREDIT_LOGOS} />
+        </Container>
+      </section>
     </>
+  )
+}
+
+function StartupCreditsBento() {
+  return (
+    <section aria-labelledby="startup-credits-bento">
+      <Container className="py-12 sm:py-16">
+        <h2 id="startup-credits-bento" className="eyebrow mb-5 text-center sm:mb-7">Backed by</h2>
+        <ul className="credit-bento" role="list">
+          {STARTUP_CREDIT_LOGOS.map((logo, index) => (
+            <Reveal as="li" className="credit-bento__item" key={logo.alt} delay={index * 55}>
+              <a
+                href={logo.program}
+                aria-label={`${logo.alt} startup program`}
+                className="credit-bento__tile"
+                data-dark={Boolean(logo.darkSrc)}
+              >
+                <img
+                  src={logo.darkSrc ?? logo.src}
+                  alt=""
+                  width={logo.width}
+                  height={logo.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="credit-bento__logo"
+                />
+                <span aria-hidden="true" className="credit-bento__cue">
+                  <span className="credit-bento__cue-text">Startup program</span>
+                  <span>↗</span>
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </ul>
+      </Container>
+    </section>
   )
 }
 

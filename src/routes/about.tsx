@@ -30,15 +30,6 @@ export const Route = createFileRoute('/about')({
   component: About,
 })
 
-/* The model: the four Rothenhall Cores, in the same words as /cores. */
-const DISCIPLINES = CORES.map((c) => ({
-  n: c.n,
-  tag: c.scope,
-  title: c.name,
-  lead: c.headline,
-  points: c.capabilities,
-}))
-
 const STEPS = [
   {
     n: 'I',
@@ -304,7 +295,7 @@ function About() {
             </div>
             <div className="md:col-span-6 md:col-start-7 flex items-end">
               <Reveal delay={100}>
-                <p className="text-lead text-ink-80 dropcap">
+                <p className="text-lead border-l-2 border-cognac-deep pl-6 text-ink-80 dropcap sm:pl-8">
                   Marketing used to run in sequence: brand, then campaigns, then
                   sales. It now runs on four fronts at once, with AI under all of
                   them, and most founders are left to coordinate them alone. Rothenhall exists to take that work on
@@ -330,7 +321,13 @@ function About() {
                     Four founders, each accountable for a part of the company.
                   </p>
                 </div>
-                <p className="font-sans text-caption text-canvas/60">Kunal, Lokesh, Madan and Nitish</p>
+                <nav aria-label="Jump to a founder" className="flex flex-wrap gap-x-5 gap-y-2 font-sans text-caption text-canvas/70">
+                  {PEOPLE.map((person) => (
+                    <a key={person.key} href={`#${person.key === 'kunal' ? 'founder' : person.key}`} className="link-line hover:text-canvas">
+                      {person.name.split(' ')[0]}
+                    </a>
+                  ))}
+                </nav>
               </figcaption>
             </figure>
           </Reveal>
@@ -355,33 +352,24 @@ function About() {
           </div>
         </Container>
         <Container className="pb-8 sm:pb-12">
-          {DISCIPLINES.map((d) => (
-            <Reveal key={d.n}>
-              <div className="grid gap-8 border-t border-line py-16 sm:py-20 md:grid-cols-12">
-                <div className="md:col-span-5">
-                  <div className="flex items-baseline gap-5">
-                    <span className="font-display text-3xl text-brass">{d.n}</span>
-                    <span className="eyebrow">{d.tag}</span>
+          <div className="grid gap-3 pb-20 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+            {CORES.map((core) => (
+              <Reveal key={core.id}>
+                <Link
+                  to="/cores"
+                  hash={core.id}
+                  aria-label={`Explore the ${core.name}`}
+                  className="group flex h-full min-h-48 flex-col justify-between border border-line bg-paper p-6 transition-[border-color,background-color,transform] duration-300 ease-out hover:-translate-y-1 hover:border-brass hover:bg-canvas-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass motion-reduce:transform-none"
+                >
+                  <div>
+                    <span className="font-display text-2xl text-cognac-deep">{core.n}</span>
+                    <h3 className="mt-7 font-display text-title text-ink">{core.name}</h3>
                   </div>
-                  <h3 className="text-display-md mt-6">{d.title}</h3>
-                  <p className="text-lead mt-4 font-display text-ink-60">{d.lead}</p>
-                </div>
-                <div className="md:col-span-6 md:col-start-7 flex items-center">
-                  <ul className="w-full divide-y divide-line border-y border-line">
-                    {d.points.map((pt) => (
-                      <li
-                        key={pt}
-                        className="flex gap-4 py-5 font-sans text-body leading-relaxed text-ink-80"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brass" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </Reveal>
-          ))}
+                  <p className="mt-5 font-sans text-label leading-relaxed text-ink-60">{core.scope}</p>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </Container>
       </section>
 
@@ -396,15 +384,17 @@ function About() {
               </h2>
             </Reveal>
           </div>
-          <div className="mt-16 grid items-stretch gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
+          <div className="relative mt-16 grid gap-8 md:grid-cols-4 md:gap-6">
+            <span aria-hidden className="absolute left-0 right-0 top-4 hidden h-px bg-line-strong md:block" />
             {STEPS.map((s, i) => (
-              <Reveal key={s.n} delay={i * 70} className="bg-canvas">
-                <div className="h-full p-8">
-                  <span className="font-display text-3xl text-brass">{s.n}</span>
-                  <h3 className="mt-5 font-display" style={{ fontSize: 'var(--text-title)' }}>
+              <Reveal key={s.n} delay={i * 70}>
+                <div className="relative h-full border-l border-line-strong pl-6 pt-1 md:border-l-0 md:pl-0 md:pt-11">
+                  <span aria-hidden className="absolute -left-[5px] top-1 h-2.5 w-2.5 rounded-full bg-brass ring-4 ring-canvas-2 md:left-0 md:top-[12px]" />
+                  <span className="font-display text-label tracking-[0.16em] text-brass-deep">{s.n}</span>
+                  <h3 className="mt-4 font-display" style={{ fontSize: 'var(--text-title)' }}>
                     {s.title}
                   </h3>
-                  <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
+                  <p className="mt-3 pr-2 font-sans text-body leading-relaxed text-ink-60">
                     {s.body}
                   </p>
                 </div>
@@ -433,7 +423,7 @@ function About() {
             </div>
             <div className="md:col-span-6 md:col-start-7">
               <Reveal delay={100}>
-                <div className="divide-y divide-line border-y border-line">
+                <div className="divide-y divide-line border-y border-line border-l border-dashed border-l-line-strong pl-6 sm:pl-8">
                   {[
                     {
                       k: 'GEO / AEO specialists',
@@ -452,7 +442,7 @@ function About() {
                       v: 'Optimize for a search era that answer engines are replacing.',
                     },
                   ].map((r) => (
-                    <div key={r.k} className="py-6">
+                    <div key={r.k} className="relative py-6 before:absolute before:-left-[29px] before:top-9 before:h-1.5 before:w-1.5 before:rounded-full before:bg-brass sm:before:-left-[37px]">
                       <p className="text-lead font-display text-ink">{r.k}</p>
                       <p className="mt-2 font-sans text-body leading-relaxed text-ink-60">
                         {r.v}
@@ -460,7 +450,7 @@ function About() {
                     </div>
                   ))}
                 </div>
-                <p className="mt-8 font-sans text-body leading-relaxed text-ink-80">
+                <p className="mt-8 border-l-2 border-cognac-deep bg-canvas-2 px-6 py-5 font-sans text-body leading-relaxed text-ink-80 sm:px-8">
                   Rothenhall is the one seat that holds all of it, so there is no
                   gap between being found, being measured, and being sold.
                 </p>
@@ -479,15 +469,15 @@ function About() {
               <h2 className="text-display-lg mt-6"><RiseText>How Rothenhall works.</RiseText></h2>
             </Reveal>
           </div>
-          <div className="mt-16 grid items-stretch gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+          <div className="mt-14 divide-y divide-line border-y border-line">
             {PRINCIPLES.map((p, i) => (
-              <Reveal key={p.n} delay={i * 70} className="bg-canvas">
-                <div className="h-full p-8 sm:p-10">
-                  <span className="font-display text-3xl text-brass">{p.n}</span>
-                  <h3 className="mt-5 font-display" style={{ fontSize: 'var(--text-subhead)' }}>
+              <Reveal key={p.n} delay={i * 70}>
+                <div className="grid gap-4 py-8 sm:grid-cols-12 sm:gap-6 sm:py-10">
+                  <span className="font-display text-2xl text-brass sm:col-span-1">{p.n}</span>
+                  <h3 className="font-display sm:col-span-4" style={{ fontSize: 'var(--text-subhead)' }}>
                     {p.title}
                   </h3>
-                  <p className="mt-3 font-sans text-body leading-relaxed text-ink-60">
+                  <p className="font-sans text-body leading-relaxed text-ink-60 sm:col-span-6 sm:col-start-7">
                     {p.body}
                   </p>
                 </div>
@@ -513,11 +503,14 @@ function About() {
               <div className="divide-y divide-line border-y border-line">
                 {FOR.map((f, i) => (
                   <Reveal key={f.k} delay={i * 80}>
-                    <div className="py-7">
-                      <p className="text-lead font-display text-ink">{f.k}</p>
-                      <p className="mt-2 font-sans text-body leading-relaxed text-ink-60">
-                        {f.v}
-                      </p>
+                    <div className="grid gap-3 py-7 sm:grid-cols-[3rem_1fr] sm:gap-5">
+                      <span className="font-display text-xl text-brass">0{i + 1}</span>
+                      <div>
+                        <p className="text-lead font-display text-ink">{f.k}</p>
+                        <p className="mt-2 font-sans text-body leading-relaxed text-ink-60">
+                          {f.v}
+                        </p>
+                      </div>
                     </div>
                   </Reveal>
                 ))}
@@ -560,6 +553,15 @@ function About() {
                 <h2 className="text-display-md mt-6 text-canvas">
                   <RiseText>The closest thing to intellectual property this work can have.</RiseText>
                 </h2>
+                <svg aria-hidden viewBox="0 0 320 170" className="mt-10 w-full max-w-sm text-brass-soft/80">
+                  <path d="M34 86C34 45 69 20 111 20h100c42 0 75 24 75 63s-33 63-75 63h-96c-41 0-72-21-78-54" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                  <path d="m36 76-2 16 14-8" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="73" cy="20" r="3" fill="currentColor" />
+                  <circle cx="211" cy="20" r="3" fill="currentColor" />
+                  <circle cx="286" cy="83" r="3" fill="currentColor" />
+                  <circle cx="111" cy="146" r="3" fill="currentColor" />
+                  <path d="M73 20v24M211 20v24M286 83h-24M111 122v24" stroke="currentColor" strokeWidth="1" opacity=".45" />
+                </svg>
               </Reveal>
             </div>
             <div className="md:col-span-7 md:col-start-6">

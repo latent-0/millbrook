@@ -41,20 +41,20 @@ export function HomeHero() {
   })
 
   // The photo panel zooms out into a rounded card and locks at 65%.
-  const scale = useTransform(scrollYProgress, [0, 0.4], [1, reduce ? 1 : 0.65])
-  const radius = useTransform(scrollYProgress, [0, 0.4], [0, reduce ? 0 : 40])
+  const scale = useTransform(scrollYProgress, [0, 0.22], [1, reduce ? 1 : 0.65])
+  const radius = useTransform(scrollYProgress, [0, 0.22], [0, reduce ? 0 : 40])
 
   // The white text is clipped to the shrinking panel. Where the panel no
   // longer covers it, the cognac layer beneath shows through in real time.
-  const clipInset = useTransform(scrollYProgress, [0, 0.4], [0, reduce ? 0 : 17.5])
-  const clipRadius = useTransform(scrollYProgress, [0, 0.4], [0, reduce ? 0 : 26])
+  const clipInset = useTransform(scrollYProgress, [0, 0.22], [0, reduce ? 0 : 17.5])
+  const clipRadius = useTransform(scrollYProgress, [0, 0.22], [0, reduce ? 0 : 26])
   const clipPath = useMotionTemplate`inset(${clipInset}% round ${clipRadius}px)`
 
   return (
     <section
       ref={ref}
       className="relative bg-canvas"
-      style={{ marginTop: `-${HEADER}`, height: reduce ? '100svh' : '190vh' }}
+      style={{ marginTop: `-${HEADER}`, height: reduce ? '100svh' : '145svh' }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* Photo panel — scales + rounds */}
@@ -87,7 +87,7 @@ export function HomeHero() {
 
         {/* Text — full size. Cognac base shows wherever the panel has
             moved out from under the white copy clipped to the panel. */}
-        <div className="pointer-events-none absolute inset-0 z-10">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
           <HeadlineLayer color="var(--color-cognac-soft)" />
         </div>
         <motion.div
@@ -96,6 +96,7 @@ export function HomeHero() {
         >
           <HeadlineLayer color="var(--color-canvas)" />
         </motion.div>
+
       </div>
     </section>
   )
