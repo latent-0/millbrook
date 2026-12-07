@@ -1553,10 +1553,6 @@ html.js .dial:not(.is-in) .dial-needle {
   transform: rotate(135deg);
 }
 
-.motion-scene-static {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -1595,14 +1591,6 @@ html.js .dial:not(.is-in) .dial-needle {
 
   .home-hero {
     height: 100svh !important;
-  }
-
-  .motion-scene-animated {
-    display: none;
-  }
-
-  .motion-scene-static {
-    display: block;
   }
 
   .btn:not(:disabled):not([aria-disabled="true"]):is(:hover, :active) {

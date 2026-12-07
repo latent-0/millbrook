@@ -1,8 +1,5 @@
 import {
   motion,
-  useScroll,
-  useTransform,
-  useMotionTemplate,
   useInView,
   animate,
   type Variants,
@@ -11,7 +8,6 @@ import { useReducedMotion } from '../lib/reducedMotion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Container } from './site'
-import { RiseText } from './RiseText'
 
 const HEADER = '4.75rem'
 
@@ -364,187 +360,25 @@ export function ResearchHero() {
   )
 }
 
-/* ------------------------------------------------------------------ */
-/*  SlitReveal — the signature diagonal wipe, for the one big line     */
-/*  A dark panel opens along a diagonal as you scroll; the setup line   */
-/*  recolors to canvas in real time as the panel slides under it.       */
-/* ------------------------------------------------------------------ */
-
-const SLANT = 13
-
 export function SlitReveal() {
-  const reduce = useReducedMotion()
   return (
-    <>
-      <section className="motion-scene-static relative overflow-hidden bg-night text-canvas">
-        <Container width="narrow" className="space-y-14 py-20 text-center sm:py-28">
-          <div>
-            <p className="eyebrow eyebrow-light">The one move</p>
-            <h2 className="mt-5 text-display-md text-canvas">Half the answers never trigger a search.</h2>
-          </div>
-          <div>
-            <p className="eyebrow eyebrow-light">If you only did one thing</p>
-            <h2 className="mt-5 text-display-lg text-canvas">Write less about yourself. Get more written about you.</h2>
-            <p className="mx-auto mt-6 max-w-md font-sans text-body leading-relaxed text-canvas/70">
-              Memory is built from what others say about you. And when Claude does
-              search, it trusts other people’s pages over yours by two to one.
-            </p>
-          </div>
-        </Container>
-      </section>
-      {!reduce && <div className="motion-scene-animated"><AnimatedSlitReveal /></div>}
-    </>
-  )
-}
-
-function AnimatedSlitReveal() {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end end'],
-  })
-
-  const bandRaw = useTransform(scrollYProgress, [0, 0.55], [8, 135])
-  const leftTop = useTransform(bandRaw, (v) => 50 - v + SLANT)
-  const rightTop = useTransform(bandRaw, (v) => 50 + v + SLANT)
-  const rightBot = useTransform(bandRaw, (v) => 50 + v - SLANT)
-  const leftBot = useTransform(bandRaw, (v) => 50 - v - SLANT)
-  const clipPath = useMotionTemplate`polygon(${leftTop}% 0%, ${rightTop}% 0%, ${rightBot}% 100%, ${leftBot}% 100%)`
-
-  const lineOpacity = useTransform(scrollYProgress, [0.42, 0.6], [1, 0])
-  const setupOpacity = useTransform(scrollYProgress, [0.5, 0.64], [1, 0])
-
-  return (
-    <section ref={ref} className="relative bg-canvas-2" style={{ height: '230vh' }}>
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        {/* diagonal hatch backdrop */}
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(-72deg, rgba(154,122,74,0.12) 0px, rgba(154,122,74,0.12) 1px, transparent 1px, transparent 26px)',
-          }}
-        />
-
-        {/* the dark panel, clipped to the expanding diagonal band */}
-        <motion.div style={{ clipPath }} className="absolute inset-0">
-          <div
-            className="absolute inset-0 bg-night"
-            style={{
-              backgroundImage:
-                'radial-gradient(65% 60% at 70% 60%, rgba(168,92,48,0.22), rgba(20,18,13,0) 70%)',
-            }}
-          />
-          <div className="grain absolute inset-0 opacity-[0.06]" aria-hidden />
-        </motion.div>
-
-        {/* the two diagonal edge lines */}
-        <motion.svg
-          aria-hidden
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-full"
-          style={{ opacity: lineOpacity }}
-        >
-          <motion.line x1={leftTop} y1={0} x2={leftBot} y2={100} stroke="var(--color-cognac)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-          <motion.line x1={rightTop} y1={0} x2={rightBot} y2={100} stroke="var(--color-cognac)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-        </motion.svg>
-
-        {/* setup line: ink base, recolors to canvas where the panel covers it */}
-        <motion.div style={{ opacity: setupOpacity }} className="absolute inset-0">
-          <SlitLayer color="var(--color-ink)" eyebrowColor="var(--color-cognac)" align="start" eyebrow="The one move" text="Half the answers never trigger a search." />
-          <motion.div style={{ clipPath }} className="absolute inset-0">
-            <SlitLayer color="var(--color-canvas)" eyebrowColor="var(--color-brass-soft)" align="start" eyebrow="The one move" text="Half the answers never trigger a search." />
-          </motion.div>
-        </motion.div>
-
-        {/* payoff line: ink base plus the canvas copy clipped to the band, the
-            same dual-layer trick as the setup line. It used to ride a
-            scroll-linked opacity from 0 to 1, which left the headline
-            permanently invisible to anything that renders the page without
-            scrolling through it. */}
-        <div className="absolute inset-0">
-          <PayoffLayer color="var(--color-ink)" eyebrowColor="var(--color-cognac)" bodyColor="var(--color-ink-60)" />
-          <motion.div style={{ clipPath }} className="absolute inset-0">
-            <PayoffLayer color="var(--color-canvas)" eyebrowColor="var(--color-brass-soft)" bodyColor="var(--color-canvas)" bodyOpacity="text-canvas/70" />
-          </motion.div>
+    <section aria-labelledby="research-takeaway-heading" className="border-y border-night-line bg-night text-canvas">
+      <Container className="grid gap-8 py-16 sm:py-20 md:grid-cols-[0.8fr_1.2fr] md:items-stretch md:gap-0">
+        <div className="md:pr-10 lg:pr-16">
+          <p className="eyebrow eyebrow-light">The one move</p>
+          <h2 className="mt-5 text-display-md text-canvas">Half the answers never trigger a search.</h2>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function PayoffLayer({
-  color,
-  eyebrowColor,
-  bodyColor,
-  bodyOpacity = '',
-}: {
-  color: string
-  eyebrowColor: string
-  bodyColor: string
-  bodyOpacity?: string
-}) {
-  return (
-    <div className="flex h-full items-end">
-      <Container width="wide" className="pb-16 sm:pb-24">
-        <div className="ml-auto max-w-2xl text-right">
-          <p className="eyebrow" style={{ color: eyebrowColor }}>
-            If you only did one thing
-          </p>
-          <h2
-            className="mt-5 font-display"
-            style={{
-              color,
-              fontSize: 'var(--fs-display-lg)',
-              fontWeight: 300,
-              lineHeight: 1.06,
-              letterSpacing: '-0.02em',
-            }}
-          >
-            Write less about yourself.
-            <br />
-            Get more written about you.
+        <div className="border-t border-canvas/20 pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0 lg:pl-16">
+          <p className="eyebrow eyebrow-light">If you only did one thing</p>
+          <h2 id="research-takeaway-heading" className="mt-5 text-display-md text-canvas">
+            Write less about yourself. Get more written about you.
           </h2>
-          <p
-            className={`ml-auto mt-6 max-w-md font-sans text-body leading-relaxed ${bodyOpacity}`}
-            style={bodyOpacity ? undefined : { color: bodyColor }}
-          >
+          <p className="mt-6 max-w-lg font-sans text-body leading-relaxed text-canvas/70">
             Memory is built from what others say about you. And when Claude does
             search, it trusts other people’s pages over yours by two to one.
           </p>
         </div>
       </Container>
-    </div>
-  )
-}
-
-function SlitLayer({
-  color,
-  eyebrowColor,
-  eyebrow,
-  text,
-  align,
-}: {
-  color: string
-  eyebrowColor: string
-  eyebrow: string
-  text: string
-  align: 'start' | 'end'
-}) {
-  return (
-    <div className="flex h-full items-center">
-      <Container width="wide">
-        <div className={align === 'end' ? 'ml-auto max-w-xl text-right' : 'max-w-xl'}>
-          <p className="eyebrow" style={{ color: eyebrowColor }}>
-            {eyebrow}
-          </p>
-          <h2 className="text-display-lg mt-5" style={{ color, fontWeight: 300 }}>
-            <RiseText>{text}</RiseText>
-          </h2>
-        </div>
-      </Container>
-    </div>
+    </section>
   )
 }
