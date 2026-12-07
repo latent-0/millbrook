@@ -160,7 +160,29 @@ function CaseStudy() {
 
       {(e.bars || e.table) && <Evidence e={e} />}
       {e.flow && <Flow flow={e.flow} />}
-      <Swimlane lane={e.swimlane} />
+      {e.swimlane && <Swimlane lane={e.swimlane} />}
+
+      {e.quote && (
+        <section className="border-t border-line bg-canvas-2">
+          <Container width="narrow" className="py-20 sm:py-24 text-center">
+            <Reveal>
+              <figure>
+                <blockquote className="font-display text-ink" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.3 }}>
+                  &ldquo;{e.quote.text}&rdquo;
+                </blockquote>
+                <figcaption className="mt-6 font-sans text-caption text-ink-60">
+                  {e.quote.name}, {e.quote.role}
+                </figcaption>
+              </figure>
+              {e.report && (
+                <a href={e.report} target="_blank" rel="noopener" className="link-line mt-8 inline-block font-sans text-caption font-medium text-ink">
+                  Read the diagnostic brief <span aria-hidden="true">&rarr;</span>
+                </a>
+              )}
+            </Reveal>
+          </Container>
+        </section>
+      )}
 
       {/* Next */}
       <section className="border-t border-line">
@@ -307,7 +329,7 @@ function Flow({ flow }: { flow: NonNullable<Engagement['flow']> }) {
 
 const TONES = ['bg-cognac text-paper', 'bg-brass text-paper', 'bg-ink text-canvas', 'bg-canvas-2 text-ink', 'bg-paper text-ink border border-line']
 
-function Swimlane({ lane }: { lane: Engagement['swimlane'] }) {
+function Swimlane({ lane }: { lane: NonNullable<Engagement['swimlane']> }) {
   const cols = `9rem repeat(${lane.columns.length}, minmax(0, 1fr))`
   return (
     <section className="border-t border-line bg-canvas-2">

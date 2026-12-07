@@ -41,7 +41,10 @@ export type Engagement = {
   bars?: { title: string; rows: Array<{ label: string; value: string; pct: number }> }
   table?: { title: string; head: [string, string, string]; rows: Array<[string, string, string]> }
   flow?: { title: string; steps: Array<{ title: string; body: string }> }
-  swimlane: { title: string; columns: string[]; lanes: Lane[] }
+  swimlane?: { title: string; columns: string[]; lanes: Lane[] }
+  quote?: { text: string; name: string; role: string }
+  /** Published diagnostic brief, if there is one. */
+  report?: string
   images?: Array<{ src: string; alt: string; width: number; height: number }>
   next: Array<{ title: string; body: string }>
   note: string
@@ -343,6 +346,64 @@ export const ENGAGEMENTS: Engagement[] = [
       { title: 'Launch and measure', body: 'Production launch, a consultation booking route and a brand awareness baseline.' },
     ],
     note: 'Phase one is complete and the brand is not yet live, so no traffic, enquiries, conversion rates or patient outcomes are claimed.',
+  },
+  {
+    slug: 'day1tech',
+    client: 'DayOne Technologies',
+    sector: 'Custom AI software · United States and India',
+    period: 'September 2026',
+    headline: 'A capable firm that answer engines could barely read.',
+    summary: 'A visibility diagnostic, then a first phase of fixes to how search engines and AI assistants identify the company.',
+    cores: [{ id: 'visibility', did: 'Diagnostic, entity declaration, structured data and list placements' }],
+    stats: [
+      { value: '3', label: 'new leads after phase one, as reported by the client' },
+      { value: '62', label: 'AI Visibility Score out of 100 in our audit' },
+      { value: '~51', label: 'characters of content readable without JavaScript at audit' },
+    ],
+    situation: 'A technology operating partner building custom AI software, trading since 2016.',
+    complication: 'Almost all content sat behind JavaScript, the structured data did not declare the organisation, and the name collided with other products.',
+    resolution: 'Declare the entity, fix the structured data, earn list placements, and plan rendering as the next unlock.',
+    work: [
+      { title: 'Diagnose', points: ['AI crawler access checked and found open', 'Rendering, structured data and name collision identified'] },
+      { title: 'Repair', points: ['Company declared as an entity', 'Structured data corrected'] },
+      { title: 'Corroborate', points: ['Placements on third-party lists'] },
+    ],
+    quote: { text: 'This was a really great tool for us. After your recent fixes, we got 3 new leads.', name: 'Kim Vemula', role: 'DayOne Technologies' },
+    report: '/reports/day1tech',
+    next: [
+      { title: 'Server rendering', body: 'Make the page readable before any script runs.' },
+      { title: 'Re-measure', body: 'Score again against a recorded baseline.' },
+    ],
+    note: 'The lead count is reported by the client. The score is from our audit of public pages.',
+  },
+  {
+    slug: 'napkin',
+    client: 'Napkin',
+    sector: 'Creative AI studio · Dublin',
+    period: 'August 2026',
+    headline: 'A strong studio, invisible to AI search.',
+    summary: 'A visibility diagnostic that found why answer engines were not naming the studio, with a prioritised fix list.',
+    cores: [{ id: 'visibility', did: 'AI visibility diagnostic and fix list' }],
+    stats: [
+      { value: '43', label: 'AI Visibility Score out of 100 at diagnostic' },
+      { value: '3', label: 'fixable causes identified' },
+    ],
+    situation: 'A creative AI studio with strong work and a Dublin client base.',
+    complication: 'A network rule turned away AI crawlers, the name collided with a US tool, and the studio was absent from the lists assistants cite.',
+    resolution: 'Name each cause, show the evidence and order the fixes.',
+    work: [
+      { title: 'Access', points: ['Perplexity, Claude and ChatGPT crawlers found blocked at the network edge'] },
+      { title: 'Identity', points: ['Name collision with another company mapped'] },
+      { title: 'Presence', points: ['Gaps in third-party category lists identified'] },
+    ],
+    quote: { text: 'I think your tool could be good for ad agencies too. It shares some of the similarities of the research we\u2019re also interested in.', name: 'Laurence O\u2019Byrne', role: 'Founder, Napkin' },
+    report: '/reports/napkin',
+    next: [
+      { title: 'Open the door', body: 'Allow AI crawlers through the network rule.' },
+      { title: 'Disambiguate', body: 'Make the studio unmistakable as an entity.' },
+      { title: 'Get listed', body: 'Earn places on the lists assistants cite.' },
+    ],
+    note: 'A diagnostic engagement. No change in visibility or leads is claimed.',
   },
 ]
 

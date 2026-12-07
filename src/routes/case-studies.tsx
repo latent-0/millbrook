@@ -48,40 +48,16 @@ const METRICS = [
 
 const CASE_STUDIES = [
   {
-    slug: 'napkin',
-    client: 'Napkin',
-    tag: 'Creative AI studio, Dublin',
-    no: '01',
-    engagement: 'Diagnostic',
-    metric: '43 / 100',
-    metricLabel: 'AI Visibility Score',
-    result: 'A silent CDN rule was turning away Perplexity, Claude and ChatGPT.',
-    body: 'A strong studio, invisible to AI search. The diagnostic found the crawlers blocked at the network edge, an entity collision with a US tool of the same name, and no presence on the lists assistants cite. Three fixable problems, one they could not have known without us.',
-    report: '/reports/napkin',
-  },
-  {
     slug: 'betterwaves',
     client: 'BetterWaves',
     tag: 'AI wellbeing app',
-    no: '02',
+    no: '01',
     engagement: 'Diagnostic',
     metric: '14 / 100',
     metricLabel: 'AI Visibility Score',
     result: 'A real app with almost no web footprint to be found by.',
     body: 'A new app the assistants could not surface: no marketing site, a colliding name, and absent from every best-app guide. The diagnostic mapped the exact first moves to go from invisible to found.',
     report: '/reports/betterwaves',
-  },
-  {
-    slug: 'day1tech',
-    client: 'DayOne Technologies',
-    tag: 'Technology operating partner',
-    no: '03',
-    engagement: 'Diagnostic, then remediation',
-    metric: '55 → 62',
-    metricLabel: 'AI Visibility Score, +7 points',
-    result: 'AI visibility up 7 points and 3 new qualified leads from phase one.',
-    body: 'A capable firm whose content sat behind JavaScript the AI crawler cannot run, and whose name was ambiguous. We declared the entity, fixed the structured data, and earned list placements. Phase one lifted AI visibility and sourced three new leads. The audit flags rendering as the next unlock.',
-    report: '/reports/day1tech',
   },
 ]
 
@@ -315,7 +291,7 @@ function CaseStudies() {
             </Reveal>
           </div>
 
-          <div className="mt-16 grid items-stretch gap-6 lg:grid-cols-3">
+          <div className="mt-16 grid max-w-xl items-stretch gap-6">
             {CASE_STUDIES.map((cs, i) => (
               <Reveal key={cs.slug} delay={i * 80} className="h-full">
                 <div className="flex h-full flex-col rounded-2xl border border-line bg-paper p-8">
@@ -364,10 +340,7 @@ function CaseStudies() {
           </div>
 
           <p className="mt-8 max-w-3xl font-sans text-label leading-relaxed text-ink-45">
-            Napkin and BetterWaves engaged for the diagnostic. DayOne Technologies
-            engaged for the diagnostic and the first phase of remediation; the
-            movement shown reflects that engagement against the baseline captured
-            at kickoff.
+            BetterWaves engaged for the diagnostic only.
           </p>
         </Container>
       </section>
