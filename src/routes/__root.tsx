@@ -110,7 +110,7 @@ const founderSchema = {
   givenName: 'Kunal',
   jobTitle: 'Chief Executive Officer and Founder',
   url: `${SITE.url}/about#founder`,
-  image: `${SITE.url}/brand/founder.jpeg`,
+  image: `${SITE.url}/brand/team/kunal.jpg`,
   email: 'kunal@rothenhall.com',
   worksFor: { '@id': `${SITE.url}/#organization` },
   sameAs: [

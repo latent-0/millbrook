@@ -161,7 +161,7 @@ const PEOPLE: Person[] = [
       'He is the operating partner behind AEO, GTM, and RevOps for founders and funds, and researches how answer engines decide who gets recommended. The practice is that research turned into a repeatable operating standard.',
       'As CEO he sets the direction of the company, leads the research agenda and the client work, and is accountable for the standard we hold ourselves to.',
     ],
-    photo: '/brand/founder.jpeg',
+    photo: '/brand/team/kunal.jpg',
     linkedin: 'https://www.linkedin.com/in/kunalachintyareddy/',
     email: 'kunal@rothenhall.com',
     links: FOUNDER_LINKS,
