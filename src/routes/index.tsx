@@ -46,13 +46,17 @@ const ENGAGEMENTS = [
   },
 ]
 
+/* Bento order: three columns, two rows on desktop. The first tile is the
+   resting feature, so AWS leads. Each tile links to the company's main site. */
 const STARTUP_CREDIT_LOGOS = [
-  { src: '/brand/startup-credits/langfuse.svg', alt: 'Langfuse', width: 2255, height: 603, program: 'https://langfuse.com/startups' },
-  { src: '/brand/startup-credits/linkup.svg', alt: 'Linkup', width: 599, height: 149, program: 'https://www.linkup.so/startups' },
-  { src: '/brand/startup-credits/bright-data.svg', alt: 'Bright Data', width: 160, height: 36, program: 'https://brightdata.com/ai/ai-startups-program' },
-  { src: '/brand/startup-credits/nimble.svg', alt: 'Nimble', width: 199, height: 28, program: 'https://www.nimbleway.com/startups' },
-  { src: '/brand/startup-credits/sarvam.svg', alt: 'Sarvam', width: 202, height: 32, program: 'https://www.sarvam.ai/startup-program' },
+  { id: 'aws', src: '/brand/startup-credits/aws.svg', alt: 'AWS', width: 304, height: 182, href: 'https://aws.amazon.com' },
+  { id: 'sarvam', src: '/brand/startup-credits/sarvam.svg', alt: 'Sarvam', width: 202, height: 32, href: 'https://www.sarvam.ai' },
+  { id: 'linkup', src: '/brand/startup-credits/linkup.svg', alt: 'Linkup', width: 599, height: 149, href: 'https://www.linkup.so' },
+  { id: 'bright-data', src: '/brand/startup-credits/bright-data.svg', alt: 'Bright Data', width: 160, height: 36, href: 'https://brightdata.com' },
+  { id: 'nimble', src: '/brand/startup-credits/nimble.svg', alt: 'Nimble', width: 199, height: 28, href: 'https://www.nimbleway.com' },
+  { id: 'langfuse', src: '/brand/startup-credits/langfuse.svg', alt: 'Langfuse', width: 2255, height: 603, href: 'https://langfuse.com' },
 ]
+const BENTO_COLUMNS = 3
 
 function Home() {
   return (
@@ -84,8 +88,8 @@ function StartupCreditsBento() {
   const pointerPosition = useRef<{ x: number; y: number } | null>(null)
   const reducedMotion = useReducedMotion()
   const featured = reducedMotion ? 1 : (focused ?? hovered ?? 1)
-  const [langfuse, linkup, brightData, nimble, sarvam] = STARTUP_CREDIT_LOGOS
-  const bentoLogos = [sarvam, linkup, brightData, nimble, langfuse]
+  const featuredColumn = ((featured - 1) % BENTO_COLUMNS) + 1
+  const bentoLogos = STARTUP_CREDIT_LOGOS
   const transition: Transition = { layout: { duration: 0.62, ease: [0.25, 0.8, 0.25, 1] } }
 
   useEffect(() => {
@@ -102,6 +106,7 @@ function StartupCreditsBento() {
           className="credit-bento"
           role="list"
           data-featured={featured}
+          data-featured-col={featuredColumn}
           onPointerMove={(event) => {
             if (event.pointerType !== 'mouse' || reducedMotion) return
             const { clientX: x, clientY: y } = event
@@ -122,7 +127,8 @@ function StartupCreditsBento() {
           {bentoLogos.map((logo, index) => (
             <motion.li
               className="credit-bento__item"
-              key={logo.alt}
+              key={logo.id}
+              data-logo={logo.id}
               data-active={featured === index + 1}
               layout={!reducedMotion}
               layoutDependency={featured}
@@ -130,8 +136,8 @@ function StartupCreditsBento() {
               style={{ borderRadius: '0.875rem' }}
             >
               <a
-                href={logo.program}
-                aria-label={`${logo.alt} startup program`}
+                href={logo.href}
+                aria-label={`${logo.alt} website`}
                 className="credit-bento__tile"
                 data-bento-tile={index + 1}
                 onFocus={(event) => setFocused(event.currentTarget.matches(':focus-visible') ? index + 1 : null)}
@@ -155,7 +161,7 @@ function StartupCreditsBento() {
                   layoutDependency={featured}
                   transition={transition}
                 >
-                  <span className="credit-bento__cue-text">Startup program</span>
+                  <span className="credit-bento__cue-text">Visit site</span>
                   <span className="credit-bento__arrow">↗</span>
                 </motion.span>
               </a>
