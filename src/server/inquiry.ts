@@ -58,15 +58,9 @@ export const COMPANY_SIZE_OPTIONS = [
   'More than 200 people',
 ] as const
 
-/** Budget bands. No longer asked on the contact form (the site publishes no
-    prices); kept so older submissions and the forms sheet still validate. */
-export const BUDGET_OPTIONS = [
-  'Under $500',
-  '$500 to $1,000',
-  '$1,000 to $2,500',
-  '$2,500 or more',
-  'Not sure yet',
-] as const
+/** No longer asked on the contact form (the site publishes no prices); kept so
+    older submissions and the forms sheet still validate. */
+export const BUDGET_OPTIONS = ['Not sure yet'] as const
 
 export type InquiryInput = {
   name: string

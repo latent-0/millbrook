@@ -2,7 +2,6 @@ import { createServerFn } from '@tanstack/react-start'
 import { getRequestHeader } from '@tanstack/react-start/server'
 import { lookup } from 'node:dns/promises'
 import { isIP } from 'node:net'
-import { SERVICE_BY_ID } from '../lib/catalog'
 
 /**
  * "Read my website": fetches a company's public homepage, robots.txt, sitemap
@@ -282,7 +281,7 @@ export const scanSite = createServerFn({ method: 'POST' })
     /* ----------------------------- recommendations ---------------------------- */
     const R: (Recommendation & { p: number })[] = []
     const add = (id: string, why: string, p: number) => {
-      if (SERVICE_BY_ID.has(id) && !R.some((r) => r.id === id)) R.push({ id, why, p })
+      if (!R.some((r) => r.id === id)) R.push({ id, why, p })
     }
     add('aeo-baseline', `Every engagement starts here: how often AI names ${host} for the questions your buyers ask, and who wins instead.`, 100)
     if (blocked.length) add('geo-crawl', `Your robots.txt turns away ${blocked.slice(0, 3).join(', ')}, so those assistants cannot read the site.`, 95)
