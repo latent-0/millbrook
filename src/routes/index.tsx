@@ -101,7 +101,8 @@ function StartupCreditsBento() {
   return (
     <section aria-labelledby="startup-credits-bento" className="credit-bento-section">
       <Container className="py-12 sm:py-16">
-        <h2 id="startup-credits-bento" className="eyebrow mb-5 sm:mb-7">Backed by</h2>
+        <h2 id="startup-credits-bento" className="eyebrow mb-2">Fuelled by</h2>
+        <p className="mb-5 text-sm text-ink-45 sm:mb-7">Startup programmes and grants</p>
         <ul
           className="credit-bento"
           role="list"
