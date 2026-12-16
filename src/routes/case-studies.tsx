@@ -10,7 +10,7 @@ export const Route = createFileRoute('/case-studies')({
   head: () =>
     seo({
       path: '/case-studies',
-      title: 'Case Studies · Operating Engagements · Rothenhall Partners',
+      title: 'AI Marketing and SEO Case Studies · Rothenhall Partners',
       description:
         'Operating engagements with Heapvue, Palm Regal Resort, Faydo, Shrey IVF, DayOne Technologies and Napkin, with results and diagnostic evidence.',
     }),

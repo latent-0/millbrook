@@ -310,6 +310,7 @@ export function ResearchHero() {
                       style={i === 2 ? { color: 'var(--color-cognac-soft)' } : undefined}
                     >
                       {line}
+                      {i < TITLE_LINES.length - 1 ? ' ' : null}
                     </motion.span>
                   ))}
                 </motion.h1>

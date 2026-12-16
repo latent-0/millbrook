@@ -27,6 +27,9 @@ export type Engagement = {
   slug: string
   client: string
   sector: string
+  /** What the work was, in searchers' words. Used in the page title, which
+      Google also uses for Dynamic Search Ads and AI Max headlines. */
+  focus: string
   period: string
   headline: string
   summary: string
@@ -53,6 +56,7 @@ export type Engagement = {
 export const ENGAGEMENTS: Engagement[] = [
   {
     slug: 'palm-regal',
+    focus: 'AI Concierge and Direct Booking',
     client: 'Palm Regal Resort',
     sector: 'Hospitality · Gopalpur on Sea',
     period: '30 October to 3 December 2026',
@@ -126,6 +130,7 @@ export const ENGAGEMENTS: Engagement[] = [
   },
   {
     slug: 'heapvue',
+    focus: 'B2B Paid Acquisition and Technical SEO',
     client: 'Heapvue',
     sector: 'B2B software',
     period: '4 October to 3 November 2026',
@@ -207,6 +212,7 @@ export const ENGAGEMENTS: Engagement[] = [
   },
   {
     slug: 'faydo',
+    focus: 'Instagram Growth and Paid Social',
     client: 'Faydo',
     sector: 'Consumer fintech',
     period: '21 September to 22 October 2026',
@@ -281,6 +287,7 @@ export const ENGAGEMENTS: Engagement[] = [
   },
   {
     slug: 'shrey-ivf',
+    focus: 'Fertility Clinic Brand Identity',
     client: 'Shrey IVF',
     sector: 'Fertility care · Ahmedabad',
     period: '6 November to 1 December 2026',
@@ -349,6 +356,7 @@ export const ENGAGEMENTS: Engagement[] = [
   },
   {
     slug: 'day1tech',
+    focus: 'AI Search Visibility (GEO)',
     client: 'DayOne Technologies',
     sector: 'Custom AI software · United States and India',
     period: 'September 2026',
@@ -378,6 +386,7 @@ export const ENGAGEMENTS: Engagement[] = [
   },
   {
     slug: 'napkin',
+    focus: 'AI Search Visibility Diagnostic',
     client: 'Napkin',
     sector: 'Creative AI studio · Dublin',
     period: 'August 2026',

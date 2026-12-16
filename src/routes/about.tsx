@@ -8,7 +8,7 @@ export const Route = createFileRoute('/about')({
   head: () => ({
     ...seo({
       path: '/about',
-      title: 'About · The Operating Model · Rothenhall Partners',
+      title: 'About Rothenhall Partners · AI Marketing Firm, Bengaluru and Edinburgh',
       description:
         'Rothenhall Partners is an India-first AI marketing firm, organised around four Cores, Growth, Visibility, Creative and AI, and run as one accountable partnership. A venture by DayOne Venture Partners.',
     }),

@@ -12,7 +12,7 @@ export const Route = createFileRoute('/cores')({
   head: () =>
     seo({
       path: '/cores',
-      title: 'The Rothenhall Cores · Rothenhall Partners',
+      title: 'Growth, SEO and GEO, Creative and AI Marketing · Rothenhall Partners',
       description:
         'Rothenhall Partners is an AI marketing firm organised around four Cores: Growth, Visibility, Creative and AI. Clients engage one Core or several under a single mandate, with one accountable partner.',
     }),

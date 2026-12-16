@@ -122,6 +122,9 @@ function HeadlineLayer({ color, reduce }: { color: string; reduce: boolean }) {
         {TITLE_LINES.map((line, i) => (
           <motion.span key={i} data-motion-reveal variants={titleLine} className="block">
             {line}
+            {/* A trailing space keeps the words apart in the page text that
+                search engines and Google Ads read, e.g. "marketing for". */}
+            {i < TITLE_LINES.length - 1 ? ' ' : null}
           </motion.span>
         ))}
       </motion.h1>

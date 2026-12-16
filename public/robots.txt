@@ -5,6 +5,18 @@
 User-agent: *
 Allow: /
 
+# --- Google Search and Google Ads ---
+# AdsBot ignores the * group, so it is named here. It crawls the site to build
+# Dynamic Search Ads and AI Max headlines and to choose landing pages.
+User-agent: Googlebot
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
 # --- AI answer-engine, assistant, and search crawlers (explicitly welcomed) ---
 
 # OpenAI

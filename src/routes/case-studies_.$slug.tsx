@@ -16,7 +16,7 @@ export const Route = createFileRoute('/case-studies_/$slug')({
     e
       ? seo({
           path: `/case-studies/${e.slug}`,
-          title: `${e.client} Case Study · Rothenhall Partners`,
+          title: `${e.client} Case Study: ${e.focus} · Rothenhall Partners`,
           description: `${e.headline} ${e.summary}`,
         })
       : {},

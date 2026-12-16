@@ -16,7 +16,7 @@ export const Route = createFileRoute('/contact')({
   head: () =>
     seo({
       path: '/contact',
-      title: 'Contact · Start a Conversation · Rothenhall Partners',
+      title: 'Book an AI Visibility Diagnostic · Contact Rothenhall Partners',
       description:
         'Talk to Rothenhall Partners about AI answer-engine visibility (AEO/GEO), go-to-market, and revenue operations for your company or portfolio, in India, Europe or the US. Email office@rothenhall.com.',
     }),

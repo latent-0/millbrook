@@ -19,7 +19,7 @@ export const Route = createFileRoute('/')({
   head: () =>
     seo({
       path: '/',
-      title: 'Rothenhall Partners · The AI Marketing Firm',
+      title: 'AI Marketing Firm for SEO, GEO and Paid Media · Rothenhall Partners',
       description:
         'Rothenhall Partners is an AI marketing firm. Four Cores, Growth, Visibility, Creative and AI, run as one partnership for founders and the investors behind them, from Bengaluru and Edinburgh.',
     }),
