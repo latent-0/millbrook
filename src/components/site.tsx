@@ -674,6 +674,17 @@ export function Footer() {
         <div className="mt-6 flex flex-col justify-between gap-3 font-sans text-label text-canvas/55 sm:flex-row">
           <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>© {new Date().getFullYear()} Rothenhall Partners. All rights reserved.</span>
+            <span>
+              A venture by{' '}
+              <a
+                href="https://dayoneventurepartners.com"
+                target="_blank"
+                rel="noopener"
+                className="link-line text-canvas/70 hover:text-canvas"
+              >
+                DayOne Venture Partners
+              </a>
+            </span>
             <Link to="/terms" className="link-line text-canvas/60 hover:text-canvas">
               Terms
             </Link>

@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { FoundersPhoto } from '../components/FoundersPhoto'
 import { Container, Eyebrow, Reveal } from '../components/site'
 import { seo } from '../lib/seo'
 import { CORES } from '../lib/cores'
@@ -9,23 +8,10 @@ export const Route = createFileRoute('/about')({
   head: () => ({
     ...seo({
       path: '/about',
-      title: 'About · The Founders and the Operating Model · Rothenhall Partners',
+      title: 'About · The Operating Model · Rothenhall Partners',
       description:
-        'Rothenhall Partners is an India-first AI marketing firm, organised around four Cores and run by its four founders: Kunal Achintya Reddy (CEO), Lokesh Yarramallu (COO and CPO), Madan Gopal (CTO) and Nitish Reddy Yatham (CFO).',
+        'Rothenhall Partners is an India-first AI marketing firm, organised around four Cores, Growth, Visibility, Creative and AI, and run as one accountable partnership. A venture by DayOne Venture Partners.',
     }),
-    scripts: PEOPLE.filter((p) => p.schema).map((p) => ({
-      type: 'application/ld+json',
-      children: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Person',
-        name: p.name,
-        jobTitle: p.role,
-        email: p.email,
-        url: 'https://www.rothenhall.com/about#team',
-        worksFor: { '@id': 'https://www.rothenhall.com/#organization' },
-        sameAs: [p.linkedin],
-      }),
-    })),
   }),
   component: About,
 })
@@ -91,193 +77,6 @@ const FOR = [
   },
 ]
 
-const FOUNDER_LINKS = [
-  {
-    label: 'Kunal on LinkedIn',
-    href: 'https://www.linkedin.com/in/kunalachintyareddy/',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden>
-        <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.64h.06c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Kunal on Google Scholar',
-    href: 'https://scholar.google.com/citations?user=8ajuQHEAAAAJ&hl=en',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden>
-        <path d="M12 3 1 9l11 6 7-3.82V17h2V9.9L23 9zM5 13.18V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.82l-7 3.82z" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Email Kunal',
-    href: 'mailto:kunal@rothenhall.com',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="18" height="18" aria-hidden>
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m3.5 7 8.5 6 8.5-6" />
-      </svg>
-    ),
-  },
-]
-
-
-/* The leadership team. Portraits live in public/brand/team and public/brand. */
-type Person = {
-  key: string
-  name: string
-  role: string
-  /** The small uppercase line under the name. */
-  title: string
-  lead: string
-  body: string[]
-  photo: string
-  linkedin: string
-  email: string
-  /** Icon links. Defaults to LinkedIn and email. */
-  links?: typeof FOUNDER_LINKS
-  /** Whether to emit Person structured data for this page (Kunal has his own in the root). */
-  schema: boolean
-}
-
-const PEOPLE: Person[] = [
-  {
-    key: 'kunal',
-    name: 'Kunal Achintya Reddy',
-    role: 'Chief Executive Officer',
-    title: 'CEO, Rothenhall Partners',
-    lead: 'Kunal co-founded Rothenhall to close the gap the AI boom opened: a new front page made of AI answers, and lean teams with no way to appear in it.',
-    body: [
-      'He is the operating partner behind AEO, GTM, and RevOps for founders and funds, and researches how answer engines decide who gets recommended. The practice is that research turned into a repeatable operating standard.',
-      'As CEO he sets the direction of the company, leads the research agenda and the client work, and is accountable for the standard we hold ourselves to.',
-    ],
-    photo: '/brand/team/kunal.jpg',
-    linkedin: 'https://www.linkedin.com/in/kunalachintyareddy/',
-    email: 'kunal@rothenhall.com',
-    links: FOUNDER_LINKS,
-    schema: false,
-  },
-  {
-    key: 'lokesh',
-    name: 'Lokesh Yarramallu',
-    role: 'Chief Operations and People Officer',
-    title: 'COO and CPO, Rothenhall Partners',
-    lead: 'Lokesh runs how Rothenhall works day to day, and looks after the people who do the work.',
-    body: [
-      'He owns the operating rhythm of every engagement: how a client is onboarded, how the work is planned, delivered and reported each week, and how each deliverable is held to its written definition of done.',
-      'He also looks after the team itself, from hiring and onboarding to training, workload and culture, so the standard stays the same as Rothenhall grows. He works alongside our CTO on the technical side, which keeps delivery and the platform moving together.',
-    ],
-    photo: '/brand/team/lokesh.jpg',
-    linkedin: 'https://www.linkedin.com/in/lokeshyarramallu/',
-    email: 'lokesh@rothenhall.com',
-    schema: true,
-  },
-  {
-    key: 'madan',
-    name: 'Madan Gopal',
-    role: 'Chief Technology Officer',
-    title: 'CTO, Rothenhall Partners',
-    lead: 'Madan owns the technical side of Rothenhall.',
-    body: [
-      'He is responsible for our platform, Cailyx and Motion, and for the systems and data behind it. Cailyx is what our measurement and audits run on: how we measure how AI engines describe a company, and how each fix is tested on the live site before it is marked done.',
-      'He also owns the security and reliability of everything we build, including this website. Lokesh assists on technical delivery, so engineering and operations stay in step.',
-    ],
-    photo: '/brand/team/madan.jpg',
-    linkedin: 'https://www.linkedin.com/in/madan-gopal-35a9a4250/',
-    email: 'madan@rothenhall.com',
-    schema: true,
-  },
-  {
-    key: 'nitish',
-    name: 'Nitish Reddy Yatham',
-    role: 'Chief Financial Officer',
-    title: 'CFO, Rothenhall Partners',
-    lead: 'Nitish looks after Rothenhall’s finances.',
-    body: [
-      'He owns how the company is funded, priced and run financially: pricing and margins across regions, budgeting and cost control, invoicing and collections, and tax and compliance, including VAT and GST.',
-      'He also owns the financial reporting that keeps us honest about what each engagement costs and returns, and the commercial terms we sign with clients.',
-    ],
-    photo: '/brand/team/nitish.jpg',
-    linkedin: 'https://www.linkedin.com/in/nitish-reddy-yatham/',
-    email: 'nitish@rothenhall.com',
-    schema: true,
-  },
-]
-
-const IN_ICON = (
-  <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden>
-    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.64h.06c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z" />
-  </svg>
-)
-const MAIL_ICON = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="18" height="18" aria-hidden>
-    <rect x="3" y="5" width="18" height="14" rx="2" />
-    <path d="m3.5 7 8.5 6 8.5-6" />
-  </svg>
-)
-
-/** One founder, in the same layout for all four: a morphing portrait on one
-    side and the words on the other, alternating sides down the page. */
-function PersonRow({ p, flip, index }: { p: Person; flip: boolean; index: number }) {
-  const first = p.name.split(' ')[0]
-  const links =
-    p.links ??
-    ([
-      { label: `${first} on LinkedIn`, href: p.linkedin, icon: IN_ICON },
-      { label: `Email ${first}`, href: `mailto:${p.email}`, icon: MAIL_ICON },
-    ] as typeof FOUNDER_LINKS)
-  return (
-    <div id={p.key === 'kunal' ? 'founder' : p.key} className="grid scroll-mt-24 gap-14 md:grid-cols-12 md:items-center">
-      <div className={`md:col-span-5 ${flip ? 'md:order-2 md:col-start-8' : ''}`}>
-        <Reveal>
-          <div
-            className="blob-founder group relative mx-auto flex aspect-[4/5] w-full max-w-md items-center justify-center overflow-hidden bg-canvas-2"
-            style={{ boxShadow: '0 40px 80px -46px rgba(26, 23, 18, 0.5)', animationDelay: `-${index * 4}s` }}
-          >
-            <img
-              src={p.photo}
-              alt={`${p.name}, ${p.role}, Rothenhall Partners`}
-              width={800}
-              height={1000}
-              loading="lazy"
-              className="wipe absolute inset-0 h-full w-full object-cover object-center grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 motion-safe:group-hover:scale-[1.03] motion-reduce:transition-none"
-            />
-          </div>
-        </Reveal>
-      </div>
-      <div className={`md:col-span-6 ${flip ? 'md:order-1 md:col-start-1' : 'md:col-start-7'}`}>
-        <Reveal delay={100}>
-          <Eyebrow>{p.role}</Eyebrow>
-          <h3 className="text-display-md mt-6">{p.name}</h3>
-          <p className="mt-3 font-sans text-caption uppercase tracking-[0.16em] text-cognac-deep">{p.title}</p>
-          <p className="mt-7 text-lead text-ink-80">{p.lead}</p>
-          {p.body.map((b) => (
-            <p key={b} className="mt-5 font-sans text-body leading-relaxed text-ink-60">
-              {b}
-            </p>
-          ))}
-          <div className="mt-8 flex items-center gap-3">
-            {links.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                aria-label={l.label}
-                title={l.label}
-                target={l.href.startsWith('mailto:') ? undefined : '_blank'}
-                rel={l.href.startsWith('mailto:') ? undefined : 'me noopener noreferrer'}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink-45 transition-colors hover:border-cognac hover:text-cognac-deep"
-              >
-                {l.icon}
-              </a>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-    </div>
-  )
-}
-
 function About() {
   return (
     <>
@@ -304,33 +103,6 @@ function About() {
               </Reveal>
             </div>
           </div>
-        </Container>
-      </section>
-
-      {/* The four founders, in one frame. Placed straight after the thesis so
-          the reader meets the people before the model. */}
-      <section aria-labelledby="founders-photo" className="bg-night text-canvas">
-        <Container width="wide" className="py-14 sm:py-20">
-          <Reveal>
-            <figure>
-              <FoundersPhoto />
-              <figcaption className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <p id="founders-photo" className="eyebrow eyebrow-light">The founders</p>
-                  <p className="mt-3 font-display text-canvas" style={{ fontSize: 'var(--text-subhead)', lineHeight: 1.15 }}>
-                    Four founders, each accountable for a part of the company.
-                  </p>
-                </div>
-                <nav aria-label="Jump to a founder" className="flex flex-wrap gap-x-5 gap-y-2 font-sans text-caption text-canvas/70">
-                  {PEOPLE.map((person) => (
-                    <a key={person.key} href={`#${person.key === 'kunal' ? 'founder' : person.key}`} className="link-line hover:text-canvas">
-                      {person.name.split(' ')[0]}
-                    </a>
-                  ))}
-                </nav>
-              </figcaption>
-            </figure>
-          </Reveal>
         </Container>
       </section>
 
@@ -516,29 +288,6 @@ function About() {
                 ))}
               </div>
             </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Leadership team */}
-      <section id="team" className="scroll-mt-24 border-t border-line">
-        <Container className="py-24 sm:py-32">
-          <div className="max-w-3xl">
-            <Reveal>
-              <Eyebrow>The team</Eyebrow>
-              <h2 className="text-display-md mt-6"><RiseText>Four founders, one standard.</RiseText></h2>
-              <p className="mt-6 font-sans text-body leading-relaxed text-ink-60">
-                Rothenhall is run by its four founders. Each owns a part of the
-                company, so there is always one person accountable for it, and
-                you can write to any of them directly.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="mt-16 space-y-24 sm:space-y-32">
-            {PEOPLE.map((p, i) => (
-              <PersonRow key={p.key} p={p} flip={i % 2 === 1} index={i} />
-            ))}
           </div>
         </Container>
       </section>

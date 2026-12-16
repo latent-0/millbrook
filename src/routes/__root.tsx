@@ -111,8 +111,7 @@ const founderSchema = {
   name: 'Kunal Achintya Reddy',
   givenName: 'Kunal',
   jobTitle: 'Chief Executive Officer and Founder',
-  url: `${SITE.url}/about#founder`,
-  image: `${SITE.url}/brand/team/kunal.jpg`,
+  url: 'https://www.linkedin.com/in/kunalachintyareddy/',
   email: 'kunal@rothenhall.com',
   worksFor: { '@id': `${SITE.url}/#organization` },
   sameAs: [
